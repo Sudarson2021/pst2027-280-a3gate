@@ -1,0 +1,264 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tabularx,graphicx,tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage{microtype}
+\ifdefined\pdfinfoomitdate
+  \pdfinfoomitdate=1
+  \pdftrailerid{}
+  \pdfsuppressptexinfo=15
+\fi
+\usepackage[hidelinks,pdfauthor={},pdfsubject={},pdfkeywords={}]{hyperref}
+\definecolor{trustblue}{RGB}{28,68,105}
+\definecolor{agentamber}{RGB}{155,95,16}
+\definecolor{stategreen}{RGB}{26,102,78}
+\title{An ACK Is Not Applied State: Evidence-Bound Admission and
+Verified Actuation for LLM-Agent Control of O-RAN}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+An agentic controller can recommend a radio-resource change from authentic but stale telemetry, copied evidence or a peer's unsupported claim. A safe-envelope check establishes admissibility under a policy. A RIC Control Acknowledge reports the response to a control request. Exact-action authority and the resulting scheduler state require separate evidence. A3Gate uses a typed evidence graph, a single-use capability bound to the exact command and state version, and independent read-back to reconcile the expected and observed outcome. Its state contract governs permission for subsequent commands in a single-cell, supervisory O-RAN workflow.
+\end{abstract}
+
+\section{Introduction and Motivation}
+
+Agentic network management separates a task into roles that retrieve evidence, propose actions, challenge recommendations and reconcile disagreement. This decomposition can help organise decision-making, but it also creates additional opportunities for an unsupported claim to acquire apparent credibility. A critic may repeat the planner's assertion rather than independently check it. An arbiter may interpret agreement as permission even when all agents depend on the same corrupted observation.
+
+The problem is particularly important when a recommendation can change radio resources. Consider an agent proposing a PRB-quota change after observing low throughput. Even if its output is valid JSON and carries a recorded model identity, the measurement may be stale, its evidence may concern a different cell, or an approval may have been obtained for a different quota. A correctly acknowledged command may also differ from the configuration actually applied at the distributed unit. These are distinct failures: input integrity, authorisation and applied-state consistency must not be collapsed into a single confidence score.
+
+A substituted command can be individually safe; the violation is in the binding, not the value. This is an instance of the confused-deputy problem \cite{hardy}. Every pre-dispatch safety check is conditioned on the believed state, and a controller that treats an ACK as application silently voids that condition. Agreement across agents does not establish evidence support. Prior work describes an external policy ladder for untrusted proposals \cite{prior}. A3Gate binds authorisation to the evidence and exact action, then reconciles the expected and observed outcome (Fig.~\ref{fig:architecture}).
+
+\section{Background and Threat Model}
+O-RAN separates supervisory policy through the SMO and Non-RT RIC from actuation through the Near-RT RIC. An xApp runs at the Near-RT RIC. E2 connects the RIC and the radio node. A RIC Control Request carries the action and a RIC Control Acknowledge (ACK) reports the response. E2SM-RC defines radio-control services and E2SM-KPM reports key performance measurements. The study considers one cell, one physical resource block (PRB) quota control and a supervisory workflow operating on a seconds-to-minutes time scale outside the per-slot scheduler.
+
+\subsection{Single use case and trusted boundary}
+
+Let $x_t$ denote the last independently verified configuration of the target resource at state version $v_t$. A proposal $a$ requests a new quota $q'$ for a named cell and slice or scheduler object. The intended control is E2SM-RC Control Style~2, Action~6. The mapping from encoded quota fields to scheduler limits depends on the deployed build. We initially permit one in-flight action per target, simplifying concurrency and reconciliation.
+
+The trusted computing base comprises the policy and key registry, an evidence-binding service, graph validator, deterministic gate, capability issuer/verifier, restricted actuation adapter, durable replay registry and independent read-back collector. The planned bench connects srsUE to an OCUDU gNB over ZeroMQ, with Open5GS and an OSC Near-RT RIC. The reference deployment assigns RC actuation to a single restricted xApp. The DU scheduler trace follows a different path from the E2 agent, and UE-side observations come from a separate process. KPM shares the E2 agent and provides corroboration. VERIFIED requires qualified DU or UE evidence. Human and privileged approval keys are assumed uncompromised. A trusted signer binds what its adapter observed; it does not attest to undisclosed internal execution by a hosted model.
+
+Every LLM role, retrieved text and model-provided rationale is untrusted. An orchestrator such as n8n or LangGraph may schedule calls and holds neither unrestricted E2 credentials nor capability-signing keys. Its compromise may cause omission or denial of service; it must not create execution authority. Removing an agent-to-actuator arrow from a diagram is insufficient: process permissions, network access and credential isolation must enforce the boundary.
+
+\subsection{Attacker capabilities and exclusions}
+
+The primary attacker controls one or more model outputs or a compromised reasoning adapter, and may inject retrieved instructions, replay observations, substitute target identifiers, suppress peer criticism or submit syntactically valid unsafe proposals. We test manipulation both after evidence binding and at a permitted but untrusted source before binding. The former is an integrity attack; the latter may remain correctly signed and requires source corroboration or conservative refusal. This distinction prevents a hash check from being misrepresented as a truth detector.
+
+The attacker can coordinate agents and attempt to exhaust validation or approval resources. It cannot forge trusted signatures, alter the policy registry, bypass the restricted actuator or compromise the authoritative read-back collector. Cryptographic breaks, compromise of trusted observers or the DU host, and general Byzantine consensus are outside scope. Writes through an unmediated xApp or O1 are outside prevention scope. Their observable effects are within detection scope. Source-level KPI poisoning requires corroboration across observers.
+
+\subsection{Security invariants}
+\begin{enumerate}
+\item[P1.] Every dispatch uses an unexpired capability with the exact command digest, target, current policy and state versions, and an unused nonce at reservation.
+\item[P2.] A principal with a proposing role cannot sign a required approval.
+\item[P3.] Mandatory events exist, are typed, authenticated, fresh and bound to the same run and target.
+\item[P4.] A capability authorises at most one dispatch and expires on time, policy or state invalidation.
+\item[P5.] UNKNOWN and DIVERGED block untrusted dispatch.
+\end{enumerate}
+
+\section{Design}
+
+\subsection{Typed evidence graph}
+
+For run $r$, the event graph is $G_r=(V_r,E_r)$ with typed nodes and typed dependency edges. Nodes represent bound observations, policy snapshots, agent invocations, proposals, structured claim items, critiques, decisions, approvals, commands and outcomes. An edge points from an earlier dependency to the event that consumes it. An agent registry is separate from the event DAG: cyclic discussions between agents are represented by successive invocation events, not cycles between mutable agent nodes.
+
+Each event contains a run identifier, event type, producer principal and role, target identifier, schema version, policy digest, payload digest, typed parent references, sequence number, clock-domain identifier, nonce and validity metadata. Model invocation records additionally bind the prompt, input/output digests, adapter build, provider identifier and reported model version or access date. Provider self-reported identity is recorded as such, not treated as remote attestation.
+
+Let $B(e)$ be the complete event body excluding its final hash and signature. The event commitment is
+
+\begin{equation}
+h_e=\operatorname{SHA256}(D\parallel\operatorname{JCS}(B(e))),
+\end{equation}
+
+Here $D$ separates the protocol/version domain and JCS is canonical JSON serialization \cite{jcs}. Canonicalisation rejects duplicate keys and unsupported numbers, represents large counters as validated decimal strings, and normalises typed parent ordering. Registered Ed25519 keys authenticate the commitments \cite{ed25519}.
+
+Monotonic timestamps are comparable only within the same boot and clock domain. Cross-host causality therefore uses verified parent links and a trusted collector sequence; bounded receipt-age policies handle freshness. UTC timestamps aid interpretation but do not establish a global causal order. After restart, a new boot epoch prevents accidental comparison with old monotonic values.
+
+The graph validator requires all mandatory role events and parents to be present, type-compatible and bound to the same target/run, except explicitly permitted immutable policy references. An append-only service with restricted writes records events before admission. Hashes detect changes relative to a retained commitment; they do not independently prevent deletion of an unanchored log suffix. Durable gate records and retained checkpoints are therefore required for the stated audit guarantee.
+
+\subsection{Agent interaction contracts}
+The planner proposes the exact action and provides structured claims. Each claim binds a metric, value, comparator and observation reference. The reference monitor evaluates these fields against the referenced payload. The critic records specific objections using the same frozen evidence bundle. The arbiter references every unresolved objection, and an omission blocks validation. A revised proposal requires a new candidate. Authority resides with the reference monitor.
+
+\subsection{Graph validation, policy and approval}
+
+Define the structural predicate
+
+\begin{equation}
+V(G_r)=I\land S\land P\land F\land R\land D_s\land C\land O,
+\end{equation}
+
+where $I$ authenticates producer identities and signatures, $S$ enforces the schema, $P$ checks typed parent closure, $F$ bounds evidence age, $R$ checks role permissions, $D_s$ enforces distinct approval and proposal principals, $C$ checks claims against bound observations, and $O$ preserves unresolved objections. A failed term blocks the run and produces a reason code.
+
+The gate maps the proposed action and current context to the predecessor's four policy classes. HUMAN requires an operator signature; PRIVILEGED requires the configured human and separate privileged approvals; NEVER cannot execute. Approvals refer to a decision-candidate digest and exact action rather than free-form text. A material change to target, quota, evidence, policy or state invalidates the candidate and requires a new check. This prevents approval reuse and avoids a circular dependency between the gate decision and the approval event.
+
+Once approval is sufficient, dispatch eligibility is
+
+\begin{align}
+E(a,r,t)={}&V(G_r)\land\operatorname{Allowed}(a,\pi_t)\nonumber\\
+&\land\operatorname{Approvals}(a,G_r,\pi_t)\nonumber\\
+&\land\operatorname{FreshState}(v_t)\land\operatorname{Safe}(x_t,a).
+\end{align}
+
+$\operatorname{Allowed}$ requires the current policy to allow the exact action. $\operatorname{Approvals}$ validates each required role and signature over the candidate digest. $\operatorname{FreshState}$ requires a fresh VERIFIED state at the expected version. $\operatorname{Safe}$ applies the admissible configuration test in (4).
+
+\subsection{Action capability and race prevention}
+
+The gate issues a signed, short-lived, single-use capability binding the run, graph root, exact command digest, target, policy digest, expected state version, approval digests, expiry and nonce. At dispatch the restricted adapter checks signature, expiry, command digest and target, and current policy and state versions, in that order. It commits nonce reservation and entry to PENDING in one durable transaction before transmission.
+
+A crash between local reservation and remote execution makes the outcome uncertain. We do not claim that a local nonce provides exactly-once execution across E2. Retries use an idempotency identifier where supported; otherwise the target remains UNKNOWN until read-back resolves the outcome. Another actor's concurrent modification also invalidates the expected version. These rules prevent a check-then-use race from bypassing the graph's admission decision.
+
+\subsection{Authoritative state and bounded control}
+
+The adapter records the expected configuration and transaction identifiers before dispatch. ACK receipt leaves PENDING in force. Under sustained demand, verification compares the maximum observed PRB allocation per slot in a window $W$ with the expected scheduler cap. Qualified DU or UE observations that match within tolerance $\delta$ support VERIFIED. Sustained overshoot with qualified observation supports DIVERGED. Insufficient observations or demand at the PENDING timeout yield UNKNOWN. In a quiescent, one-writer experiment, evidence supports correlation of the observed effect with the command within the stated window. Recovery uses a separate trusted budget and requires fresh evidence and recovery checks. Time and a new model recommendation cannot restore authority. Out-of-domain proposals are vetoed without clamping.
+
+For a precisely defined admissible state set $\mathcal S$, the checker requires
+
+\begin{equation}
+x_t\in\mathcal S\quad\wedge\quad f(x_t,a)\in\mathcal S.
+\end{equation}
+
+This yields only a conditional configuration-invariance argument: the initial state must be verified, $f$ must faithfully describe application, and all writers must be mediated. It does not prove QoS safety under arbitrary traffic. Minimum reserved quota, cumulative movement and dwell-time constraints will be explicit policy parameters. Their sufficiency must be tested on trajectories, including repeated individually admissible proposals.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  >=Latex,font=\small,
+  box/.style={draw,rounded corners,align=center,text width=32mm,minimum height=9mm,fill=white},
+  trusted/.style={box,draw=trustblue,fill=trustblue!5},
+  agent/.style={box,draw=agentamber,fill=agentamber!7,text width=48mm},
+  radio/.style={box,draw=stategreen,fill=stategreen!5},
+  flow/.style={->,thick,draw=trustblue},
+  obs/.style={->,dashed,draw=stategreen},
+  edge/.style={font=\scriptsize,fill=white,inner sep=1.5pt}]
+\node[agent] (agents) at (2.4,1.65) {Planner, critic, arbiter\\No actuation credentials};
+\node[trusted] (bind) at (0,0) {Evidence collector\\Observation signing key};
+\node[trusted] (gate) at (4.1,0) {Reference monitor\\Capability signing key};
+\node[trusted] (adapter) at (8.2,0) {Restricted adapter\\RIC credentials};
+\node[radio] (e2) at (12.7,0) {OSC Near-RT RIC\\E2 and OCUDU};
+\node[trusted] (read) at (4.1,-2.05) {Reconciler\\Verified state and version};
+\node[radio] (du) at (8.2,-1.50) {DU scheduler trace};
+\node[radio] (ue) at (8.2,-2.60) {UE grants or traffic};
+\node[radio] (kpm) at (12.7,-2.60) {KPM corroboration};
+\node[trusted] (human) at (7.2,1.65) {Human approvers\\Separate signing keys};
+\draw[flow] (bind.north) -- node[edge,above,sloped]{1 Bind run} (agents.west);
+\draw[flow] (agents.south) -- node[edge,above,sloped]{2 Record events} (gate.north);
+\draw[flow] (bind) -- node[edge,above]{3 Check} (gate);
+\draw[flow] (human.south west) -- node[edge,above,sloped]{4 Approve} (gate.north east);
+\draw[flow] (gate) -- node[edge,above]{4 Issue} (adapter);
+\draw[flow] (adapter.15) -- node[edge,above]{5 Request} (e2.165);
+\draw[flow] (e2.195) -- node[edge,below]{5 ACK} (adapter.345);
+\draw[obs] (du.west) -- (read.east);
+\draw[obs] (ue.west) -- (read.east);
+\draw[obs] (kpm.south) -- ++(0,-.32) -| (read.south);
+\draw[flow] (read) -- node[edge,right]{6 Reconcile} (gate);
+\begin{scope}[on background layer]
+\node[draw=trustblue,rounded corners,fit=(bind)(gate)(adapter),inner sep=3mm,
+      label={[font=\scriptsize,text=trustblue]below left:Trusted admission boundary}] {};
+\end{scope}
+\end{tikzpicture}
+\caption{A3Gate control path. The six steps bind evidence, validate admission, dispatch through E2 and reconcile independent observations.}
+\label{fig:architecture}
+\end{figure*}
+
+\subsection{End-to-end execution protocol}
+
+Figure~\ref{fig:architecture} separates untrusted reasoning from admission and observed outcome. Each run follows six steps:
+
+\begin{enumerate}
+
+\item Bind the target, source bundle, current policy and verified state version to a fresh run identifier.
+
+\item Record planner, critic and arbiter invocations as immutable events; a revised proposal creates a new candidate.
+
+\item Validate graph closure, freshness and role separation; evaluate the exact action against the deterministic policy.
+
+\item Collect any required approvals over the candidate digest and issue a short-lived execution capability.
+
+\item Revalidate state and policy at dispatch, durably reserve the nonce, and record the command and ACK without declaring success.
+
+\item Reconcile independent read-back with the expected transition; either commit a new verified state or block further untrusted dispatch.
+
+\end{enumerate}
+
+The execution graph remains open for outcome events after admission. The capability binds the immutable admission subgraph; later ACK and APPLY records extend it without changing the root that was authorised.
+
+\begin{table}[t]
+\centering
+\caption{Allowed state transitions for one target}
+\label{tab:states}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+State & Entered when & Leaves to & Dispatch \\
+\midrule
+VERIFIED & Fresh match & PENDING on reservation, UNKNOWN on expiry, DIVERGED on mismatch & Valid capability \\
+PENDING & Durable reservation & VERIFIED on match, DIVERGED on mismatch, UNKNOWN on timeout or restart uncertainty & Blocked \\
+UNKNOWN & Evidence insufficient & VERIFIED on reconciliation, DIVERGED on mismatch & Recovery only \\
+DIVERGED & Qualified mismatch & VERIFIED after checked recovery, UNKNOWN if evidence expires & Recovery only \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Pending state is entered before transmission, atomically with the durable dispatch reservation. Restart restores that reservation as uncertain until reconciled. Returning from UNKNOWN or DIVERGED requires fresh trusted read-back and explicit recovery checks; elapsed time or a new model recommendation cannot restore authority.
+
+\subsection{Security analysis}
+P1 follows from command and target matching at the restricted adapter under trusted keys and complete mediation. Role separation and graph validation enforce P2 and P3 under an authentic registry and a trusted collector clock. Durable nonce reservation and version and expiry checks enforce P4 at release under durable registry integrity. The state check implements P5 for the monitor's known state. Observation delays limit containment when an external change occurs between observations. Fail-closed admission can incur denial of autonomy when evidence is missing or disagreement persists. Separate budgets preserve a checked recovery path.
+
+\section{Implementation}
+The trust boundary separates the reasoning roles from RIC credentials and the capability signing key. The reference deployment assigns RIC control to a restricted xApp and places the reasoning roles behind a separate process and network boundary.
+
+\section{Evaluation}
+\subsection{Setup and measurements}
+The workload exercises one PRB-quota control under downlink demand. Measurements distinguish request transmission, ACK or Failure, observed effect and verification. The comparison arms use paired inputs, policies and approval material and include envelope, audit and versioned gates as patterns. The ablations isolate graph enforcement and read-back gating.
+
+\subsection{ACK versus application}
+The initial comparison pairs E2AP requests and responses with independent observations during benign quota changes. Divergence trials document where the observed effect differs from the acknowledged request.
+
+\subsection{Admission and model checking}
+The admission comparison uses a shared property oracle across the reference monitor, baseline patterns and ablations. A separate bounded state model represents release, version changes, durable reservation and observation delay.
+
+\subsection{Verification and containment}
+Calibration selects the read-back window, tolerance and pending deadline on separate data. The evaluation compares detection and verification latency, false divergence, dispatches based on incorrect believed state and time during which automatic dispatch is enabled.
+
+\subsection{Model study}
+Matched scenarios from recorded KPM inputs compare the agent workflow across model configurations. Dispatcher violations, agent recommendation accuracy, unsupported-claim laundering, utility and latency are measured separately.
+
+\subsection{Overhead}
+Stage profiling separates graph and capability checks, durable writes, E2 traffic and outcome verification. Runtime is compared with model latency and the time scale of supervisory control.
+
+\section{Related Work}
+Typed dependencies build on provenance concepts formalised in PROV-DM \cite{prov}. PRGA checks captured policy and resource versions and leases before release. On its scripted OAI RFsim REST path, it implements atomic conditional writes and independently reads back PRB masks. PRGA adopts a non-adversarial model \cite{prga}. A3Gate couples independently observed E2 outcomes to subsequent dispatch authority and enforces run-scoped binding of evidence and approvals.
+
+\section{Limitations and Ethics}
+The study scope is a single cell, ZeroMQ transport without over-the-air RF and one control knob. A signed observation authenticates its provenance. Truth depends on source integrity and corroboration, including when several agents see the same false observation. The configuration envelope does not establish QoS adequacy. Complete mediation is limited to the reference deployment.
+
+\begin{thebibliography}{9}
+\bibitem{hardy}
+N. Hardy, \emph{The confused deputy (or why capabilities might have been invented)},
+ACM SIGOPS Operating Systems Review, vol. 22, no. 4, pp. 36--38, 1988.
+
+\bibitem{prior}
+Anonymous authors, \emph{Prior work on policy-governed LLM-agent control},
+manuscript under review, 2026. Title withheld for double-blind review.
+
+\bibitem{jcs}
+A. Rundgren, B. Jordan, and S. Erdtman,
+\emph{JSON Canonicalization Scheme (JCS)}, RFC 8785, 2020.
+
+\bibitem{ed25519}
+S. Josefsson and I. Liusvaara, \emph{Edwards-Curve Digital Signature Algorithm (EdDSA)},
+RFC 8032, 2017.
+
+\bibitem{prov}
+L. Moreau and P. Missier, Eds., \emph{PROV-DM: The PROV Data Model},
+W3C Recommendation, 2013.
+
+\bibitem{prga}
+Z. Liu, Y. Ma, and R. Tafazolli, \emph{Executor-side progressive risk-gated
+actuation for agentic AI in wireless supervisory control},
+arXiv:2605.02697v2, 2026.
+
+\end{thebibliography}
+
+\end{document}
