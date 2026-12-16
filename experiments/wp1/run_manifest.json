@@ -1,0 +1,19 @@
+{
+  "run_id": null,
+  "exhibit_ids": [],
+  "campaign_role": null,
+  "protocol_or_preregistration_sha256": null,
+  "source_commits": {},
+  "image_digests": {},
+  "configuration_sha256": null,
+  "start_utc": null,
+  "end_utc": null,
+  "host_and_hardware": {},
+  "software_versions": {},
+  "model_versions_and_access_dates": {},
+  "clock_mapping_and_error_ns": {},
+  "observer_and_traffic_settings": {},
+  "planned_attempts": null,
+  "artifact_sha256": {},
+  "regeneration_command": null
+}
