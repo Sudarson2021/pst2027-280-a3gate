@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.key
+*.pem
+*.aux
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+manuscript/*.log
+manuscript/*.out
+evidence/raw/
+*.pcap
+*.pcapng
+evidence/wp1/raw/
