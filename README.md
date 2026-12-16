@@ -20,3 +20,14 @@ Research progress and experiment preparation for IEEE PST 2027.
 4. Close G1 when the observed quota steps, matched evidence and source-linked ACK semantics are available. Record blockers and remediation separately.
 
 For each future update, add the date, work package, verified outcome, evidence reference and the next action.
+
+## Project files
+
+| File or folder | Contents |
+|---|---|
+| [Progress log](docs/progress.md) | Verified preparation, evidence gaps, and the next checks |
+| [Experiment runbook](docs/experiment-runbook.md) | Work packages, acceptance criteria, and experiment sequence |
+| [Supervisor item tracker](docs/supervisor-items.md) | Status of all 48 review and experiment items |
+| [WP1 tools and templates](experiments/wp1/) | Manifest, ACK semantics template, CSV schemas, offline summariser, and synthetic checks |
+| [WP1 evidence index](evidence/wp1/) | Inventory and review status for earlier lab artifacts |
+| [Anonymised IEEEtran working draft](manuscript/A3Gate_IEEEtran_Working_Draft.tex) | LaTeX source for the current working draft |
