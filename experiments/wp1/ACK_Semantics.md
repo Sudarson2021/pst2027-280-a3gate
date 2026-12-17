@@ -1,20 +1,12 @@
 # WP1 ACK semantics record
 
-**Status:** awaiting lab evidence  
-**Date, run ID, bench and config hash:**  
-**Code and container identities:**  
-**Protocol revisions and advertised RC RAN function:**  
+**16 December 2026.** The benign G1 campaign recorded 30 matched ACKs and 30 sustained DU effects on one cell and one test UE. See the [aggregate lab review](../../evidence/wp1/g1_results_20261216.json).
 
-| Path | Deployed file and function | Evidence or observation |
-|---|---|---|
-| xApp encoder and target binding | | Style, action, scope identifiers |
-| Actual OCUDU decoder and RC handler | | Units, accepted bounds, min/max/dedicated support |
-| Scheduler mapping and rounding | | Per-UE or per-slice effect, denominator, rounding and observable cap |
-| DU callback / scheduler first consumes change | | Where the application takes effect |
-| E2 ACK/Failure emitted | | Return condition and relative order in code |
-| DU, UE and KPM observer inventory | | Actual fields, sample resolution, clock and caveats |
+| Stage | Deployment evidence |
+|---|---|
+| E2 setup and encoding | The RIC accepted E2SM-RC Function 3. The pinned OSC RIC encoder sends Style 2 / Action 6 and binds the request to the CU-side F1AP UE identifier. [Encoder](https://github.com/srsran/oran-sc-ric/blob/621ade26251f69a4ad079ba98bb708d8e5aeeb98/xApps/python/lib/e2sm_rc_module.py#L121-L183) |
+| DU mapping | The handler resolves the UE. The DU derives per-UE grant-size limits from the minimum and maximum ratios and truncates fractional PRBs. The calculated maximums were 10, 26 and 52 PRBs. The largest observed grant at 100% was 48 PRBs. [DU procedure](https://gitlab.com/ocudu/ocudu/-/blob/050a2bb72e1d794cd60570d809987c1fcda3e54b/lib/du/du_high/du_manager/procedures/du_ue_ric_configuration_procedure.cpp#L73) |
+| ACK generation | The E2 procedure awaits successful execution before returning the requested ACK. The slot event applies the UE reconfiguration before notifying completion. The first supporting grant is a separately logged observation. [E2 procedure](https://gitlab.com/ocudu/ocudu/-/blob/050a2bb72e1d794cd60570d809987c1fcda3e54b/lib/e2/procedures/e2_ric_control_procedure.cpp#L29) · [Scheduler event](https://gitlab.com/ocudu/ocudu/-/blob/050a2bb72e1d794cd60570d809987c1fcda3e54b/lib/scheduler/ue_scheduling/ue_event_manager.cpp#L299) |
+| Observers | The DU info log provides UTC timestamps, UE and C-RNTI, `newtx` and half-open RB ranges. UE iperf3 intervals were retained for throughput analysis. KPM remains a corroborating signal. [Scheduler log reference](https://docs.ocudu.org/user_manual/outputs/scheduler_logs/) |
 
-**Benign sequence:** Record offered rate, receiver rate/loss, effective cap and each Request/ACK or Failure frame.  
-**30-command campaign:** Record the denominator before running, response counts, matched independent effects, missing effects, nearest-rank time quantiles and timing uncertainty.  
-**Artifact paths and SHA-256:** Record pcap, traffic logs, DU/UE/KPM logs, config, frozen schedule, normalized observations and summary.  
-**G1 decision:** Record whether quota steps reproduce and whether source and timing evidence support the ACK interpretation. Record blockers, their first observed dates and the next gate.
+The request and ACK join uses reversed IP/port pairs, direction-specific SCTP verification tags, RAN Function ID, RIC Requestor ID and RIC Instance ID. The first supporting grant starts three populated 100 ms windows whose peak new-transmission grants meet the expected band. The confirmation time is tracked separately. The latency estimate uses same-host pcap and DU log timestamps. Timestamp placement uncertainty and observer overhead remain open. G1 measures the benign control effect on this bench. The full R1 variant/divergence evaluation and WP2 verification rule remain open.
