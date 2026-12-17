@@ -213,7 +213,9 @@ The trust boundary separates the reasoning roles from RIC credentials and the ca
 The workload exercises one PRB-quota control under downlink demand. Measurements distinguish request transmission, ACK or Failure, observed effect and verification. The comparison arms use paired inputs, policies and approval material and include envelope, audit and versioned gates as patterns. The ablations isolate graph enforcement and read-back gating.
 
 \subsection{ACK versus application}
-The initial comparison pairs E2AP requests and responses with independent observations during benign quota changes. Divergence trials document where the observed effect differs from the acknowledged request.
+In a single-cell ZeroMQ setup with one UE, we ran ten cycles of E2SM-RC maximum-ratio settings of 20\%, 50\%, and 100\% under a 35~Mbit/s offered UDP downlink. All 30 scheduled requests received matching E2AP ACKs and all 30 exhibited sustained effects in the DU grant log. The steady peak new downlink grants at those settings were 10, 26, and 48 PRBs in every cycle. The 100\% setting allowed up to 52 PRBs in the deployed configuration.
+
+The median request-to-ACK latency was 0.825~ms (p95 1.662~ms). From the ACK to the first supporting logged grant, the median was 0.667~ms (p95 1.845~ms). The review identified that grant using three consecutive populated 100~ms windows that met the expected peak band for the requested setting. We used the packet and scheduler timestamps on the same host and the nearest-rank p95. This benign campaign reports scheduler observations on the tested setup. The broader variant and divergence evaluation uses additional trials with matched DU and UE observations.
 
 \subsection{Admission and model checking}
 The admission comparison uses a shared property oracle across the reference monitor, baseline patterns and ablations. A separate bounded state model represents release, version changes, durable reservation and observation delay.
