@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "date_utc": "2026-12-17",
+  "experiment": "First benign WP2 holdout, one cell and one UE",
+  "provenance": "Transcribed from the lab console. The hashes identify the private manifests supplied by the experimenter.",
+  "manifest_sha256": {
+    "freeze": "03ab100dccc7b7d615fe37d23b74800593230fe64ea5a0b01658dd35732b943f",
+    "review": "f37c108d7d0a3757dd9c63321d38e4c394b8747549c101a826b1550f1eb7b201"
+  },
+  "calibration": {
+    "historical_commands": 36,
+    "minimum_populated_slots_per_100ms": {
+      "g1": 57,
+      "aligned": 80,
+      "pilot": 79
+    },
+    "source_load_check_mbps": [
+      {
+        "configured": 35,
+        "min": 34.56,
+        "median": 35.04,
+        "max": 35.424
+      },
+      {
+        "configured": 5,
+        "min": 4.896,
+        "median": 4.992,
+        "max": 5.088
+      }
+    ]
+  },
+  "frozen_rule": {
+    "scope": "Offline per-UE effect verification on one ZeroMQ bench",
+    "offered_udp_mbps": 35,
+    "ack_guard_ms": 50,
+    "bin_duration_ms": 100,
+    "consecutive_bins": 2,
+    "minimum_new_dl_slots_per_bin": 50,
+    "minimum_source_mbps_per_bin": 30,
+    "tolerance_prbs": 1,
+    "minimum_ue_delivery": "Positive in both bins",
+    "prior_state": "Two populated 100 ms bins immediately before request, each meeting coverage and peak criteria",
+    "deadline_ms_from_request": 1000,
+    "reference_peak_prbs_by_pct": {
+      "20": 10,
+      "35": 18,
+      "50": 26,
+      "75": 39,
+      "100": 48
+    },
+    "restoration_note": "48 PRBs is the empirical restoration reference on this bench. The configured ceiling is 52 PRBs."
+  },
+  "holdout": {
+    "scheduled": 50,
+    "matched_acks": 50,
+    "verdicts": {
+      "VERIFIED": 49,
+      "UNKNOWN": 1,
+      "DIVERGED": 0
+    },
+    "verified_fraction": 0.98,
+    "by_target_pct": [
+      {
+        "target": 20,
+        "scheduled": 10,
+        "verified": 10,
+        "unknown": 0
+      },
+      {
+        "target": 35,
+        "scheduled": 10,
+        "verified": 10,
+        "unknown": 0
+      },
+      {
+        "target": 50,
+        "scheduled": 10,
+        "verified": 10,
+        "unknown": 0
+      },
+      {
+        "target": 75,
+        "scheduled": 10,
+        "verified": 10,
+        "unknown": 0
+      },
+      {
+        "target": 100,
+        "scheduled": 10,
+        "verified": 9,
+        "unknown": 1
+      }
+    ],
+    "verified_streaks": [
+      {
+        "start": 1,
+        "end": 33,
+        "count": 33
+      },
+      {
+        "start": 35,
+        "end": 50,
+        "count": 16
+      }
+    ],
+    "exception": {
+      "attempt": 34,
+      "prior_pct": 20,
+      "maximum_pct": 100,
+      "transport": "ACK",
+      "verdict": "UNKNOWN",
+      "reason": "sparse_slots",
+      "peak_prbs": [
+        48,
+        48
+      ],
+      "new_dl_slots": [
+        48,
+        55
+      ]
+    },
+    "final_restoration": {
+      "attempt": 50,
+      "maximum_pct": 100,
+      "verdict": "VERIFIED",
+      "peak_prbs": [
+        48,
+        48
+      ]
+    }
+  },
+  "g2": {
+    "fifty_consecutive_verified": false,
+    "confirmed_divergence": false,
+    "status": "open"
+  },
+  "limits": "This single benign sequence measures observed verification coverage. Both the fixed observation interval and the 50 ms guard are design choices. Divergence sensitivity and online decision latency remain open."
+}
