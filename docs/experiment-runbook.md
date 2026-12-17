@@ -1,10 +1,10 @@
 # PST 2027 [280] experiment runbook
 
-**Status on 17 December 2026.** WP1/G1 is complete on the single-cell, single-UE lab bench. The aligned benign R1 run adds three matched E2 transactions and their DU and UE time series. The full R1 variant matrix and acknowledged divergence remain open. [G1 evidence](../evidence/wp1/g1_results_20261216.json) · [Aligned R1 evidence](../evidence/wp1/r1_benign_20261217.json)
+**Status on 17 December 2026.** WP1/G1 is complete on the single-cell, single-UE lab bench. The aligned benign R1 run adds three matched E2 transactions and their DU and UE time series. The benign R1 matrix covered 20 directed variants with 20 matched ACKs and 20 sustained DU effects. The acknowledged-divergence evaluation remains open. [G1 evidence](../evidence/wp1/g1_results_20261216.json) · [Aligned R1 evidence](../evidence/wp1/r1_benign_20261217.json) · [Benign matrix](../evidence/wp1/r1_benign_matrix_20261217.json)
 
 **Venue.** Run [280] as a PST 2027 Security-track regular-paper project. The supervisor’s internal dates are **12 March 2027** for the full draft and **8 April 2027** for submission. The official deadline is **10 April 2027**. The regular-paper target is 10 IEEE two-column pages including references and appendices. The CFP requires double-blind review. The conference is 25–27 August in Sheffield. [Official PST CFP](https://pstnet.ca/pst2027/callforpapers.html)
 
-**Current priority.** Report the completed G1 campaign and the aligned benign exhibit at the **18 December 2026** checkpoint. Prepare the full R1 variant table and review any acknowledged mismatch with an independent observation at the **8 January** check. Keep the G1 timing sample and the separate benign figure tied to their own evidence.
+**Current priority.** Report the completed G1 campaign and the aligned benign exhibit at the **18 December 2026** checkpoint. Present the benign R1 variant table and review any acknowledged mismatch with an independent observation at the **8 January** check. Keep the G1 timing sample and the separate benign figure tied to their own evidence.
 
 ## 1. WP1 / G1 execution order
 
