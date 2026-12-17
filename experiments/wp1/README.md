@@ -35,3 +35,5 @@ python3 experiments/wp1/export_r1_series.py "$RUN_DIR" \
 ```
 
 DU bins and control markers share the first E2 request as time zero. UE throughput uses the receiver's native interval clock. The aligned UE columns stay blank until both `--ue-zero-offset-s` and `--ue-alignment-uncertainty-ms` are supplied from an independently measured alignment. Set the offset to the receiver interval origin minus the first E2 request time, in seconds. Empty DU bins carry a zero grant count and an empty peak. These files can support the benign portion of R1. The control-variant and divergence evaluations require their own evidence.
+
+The [17 December benign R1 evidence](../../evidence/wp1/r1_benign_20261217.json) contains the three derived CSV streams and their hashes. For that run, the plotted UE series comes from UDP payload arrivals at the UE tunnel on the same host packet clock as E2. The separate iperf3 interval series keeps its native time basis. The [manuscript vector](../../manuscript/R1_Benign_Quota_Timeline.tex) renders the aligned data.
