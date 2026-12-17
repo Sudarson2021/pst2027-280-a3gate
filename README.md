@@ -12,10 +12,11 @@ Research progress and experiment preparation for IEEE PST 2027.
 | Earlier lab artifacts | August Milestone 03 archive and September KPM capture identified. Contents and checksums await verification. |
 | Live WP1 / G1 | Complete on the single-cell, single-UE ZeroMQ bench. 30 matched ACKs and 30 sustained DU effects. [Aggregate evidence](evidence/wp1/g1_results_20261216.json) |
 | R1 benign exhibit | Complete. A separate three-command run aligns 100 ms DU grant peaks and UE payload arrivals on the lab host clock. [Derived evidence](evidence/wp1/r1_benign_20261217.json) · [Vector figure source](manuscript/R1_Benign_Quota_Timeline.tex) |
+| R1 benign variant matrix | Complete. 20 directed changes, 20 matched ACKs and 20 sustained DU effects. [Derived evidence](evidence/wp1/r1_benign_matrix_20261217.json) |
 
 ## Next milestone
 
-Complete the R1 control-variant matrix and review an acknowledged mismatch with an independently observed outcome. Carry the verified observation fields into WP2 calibration and evaluate the rule on held-out runs.
+Review an acknowledged mismatch with an independently observed outcome to complete R1. Carry the verified observation fields into WP2 calibration and evaluate the rule on held-out runs.
 
 ## Project files
 
