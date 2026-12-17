@@ -13,10 +13,11 @@ Research progress and experiment preparation for IEEE PST 2027.
 | Live WP1 / G1 | Complete on the single-cell, single-UE ZeroMQ bench. 30 matched ACKs and 30 sustained DU effects. [Aggregate evidence](evidence/wp1/g1_results_20261216.json) |
 | R1 benign exhibit | Complete. A separate three-command run aligns 100 ms DU grant peaks and UE payload arrivals on the lab host clock. [Derived evidence](evidence/wp1/r1_benign_20261217.json) · [Vector figure source](manuscript/R1_Benign_Quota_Timeline.tex) |
 | R1 benign variant matrix | Complete. 20 directed changes, 20 matched ACKs and 20 sustained DU effects. [Derived evidence](evidence/wp1/r1_benign_matrix_20261217.json) |
+| WP2 benign holdout | 50 ACKs, 49 VERIFIED, one UNKNOWN for sparse slot coverage. Longest streak 33. G2 remains open. [Holdout evidence](evidence/wp2_holdout_20261217.json) |
 
 ## Next milestone
 
-Review an acknowledged mismatch with an independently observed outcome to complete R1. Carry the verified observation fields into WP2 calibration and evaluate the rule on held-out runs.
+Review an acknowledged mismatch with an independently observed outcome to complete R1. Audit the slot coverage of attempt 34. G2 requires 50 consecutive VERIFIED commands and one confirmed divergence.
 
 ## Project files
 
