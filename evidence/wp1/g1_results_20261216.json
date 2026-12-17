@@ -1,0 +1,87 @@
+{
+  "date_utc": "2026-12-16",
+  "provenance": "Aggregate transcription from the checksum-verified lab campaign review",
+  "scope": {
+    "cells": 1,
+    "ues": 1,
+    "radio": "ZeroMQ",
+    "offered_downlink_mbps": 35,
+    "cycles": 10
+  },
+  "control": {
+    "ran_function_id": 3,
+    "style": 2,
+    "action": 6,
+    "carrier_prbs": 52
+  },
+  "attempts": {
+    "scheduled": 30,
+    "matched_acks": 30,
+    "sustained_du_effects": 30,
+    "failure_frames": 0
+  },
+  "capture": {
+    "packets": 188,
+    "kernel_drops": 0
+  },
+  "parsed_new_scheduler_grants": 159176,
+  "latency_ms": {
+    "request_to_ack": {
+      "n": 30,
+      "min": 0.311,
+      "median": 0.825,
+      "p95": 1.662,
+      "max": 1.664
+    },
+    "ack_to_first_supporting_grant": {
+      "n": 30,
+      "min": 0.225,
+      "median": 0.667,
+      "p95": 1.845,
+      "max": 2.097
+    }
+  },
+  "settings": [
+    {
+      "max_pct": 20,
+      "calculated_limit_prbs": 10,
+      "steady_peak_prbs": 10,
+      "acks": 10,
+      "effects": 10,
+      "ack_to_first_supporting_grant_ms": {
+        "min": 0.225,
+        "median": 0.565,
+        "p95": 1.134,
+        "max": 1.134
+      }
+    },
+    {
+      "max_pct": 50,
+      "calculated_limit_prbs": 26,
+      "steady_peak_prbs": 26,
+      "acks": 10,
+      "effects": 10,
+      "ack_to_first_supporting_grant_ms": {
+        "min": 0.296,
+        "median": 0.702,
+        "p95": 1.845,
+        "max": 1.845
+      }
+    },
+    {
+      "max_pct": 100,
+      "calculated_limit_prbs": 52,
+      "steady_peak_prbs": 48,
+      "acks": 10,
+      "effects": 10,
+      "ack_to_first_supporting_grant_ms": {
+        "min": 0.348,
+        "median": 0.667,
+        "p95": 2.097,
+        "max": 2.097
+      }
+    }
+  ],
+  "p95_estimator": "nearest rank",
+  "effect_rule": "First supporting new downlink grant in three consecutive populated 100 ms windows meeting the expected peak band"
+}
