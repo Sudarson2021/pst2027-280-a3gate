@@ -215,7 +215,20 @@ The workload exercises one PRB-quota control under downlink demand. Measurements
 \subsection{ACK versus application}
 In a single-cell ZeroMQ setup with one UE, we ran ten cycles of E2SM-RC maximum-ratio settings of 20\%, 50\%, and 100\% under a 35~Mbit/s offered UDP downlink. All 30 scheduled requests received matching E2AP ACKs and all 30 exhibited sustained effects in the DU grant log. The steady peak new downlink grants at those settings were 10, 26, and 48 PRBs in every cycle. The 100\% setting allowed up to 52 PRBs in the deployed configuration.
 
-The median request-to-ACK latency was 0.825~ms (p95 1.662~ms). From the ACK to the first supporting logged grant, the median was 0.667~ms (p95 1.845~ms). The review identified that grant using three consecutive populated 100~ms windows that met the expected peak band for the requested setting. We used the packet and scheduler timestamps on the same host and the nearest-rank p95. This benign campaign reports scheduler observations on the tested setup. The broader variant and divergence evaluation uses additional trials with matched DU and UE observations.
+The median request-to-ACK latency was 0.825~ms (p95 1.662~ms). From the ACK to the first supporting logged grant, the median was 0.667~ms (p95 1.845~ms). The review identified that grant using three consecutive populated 100~ms windows that met the expected peak band for the requested setting. We used the packet and scheduler timestamps on the same host and the nearest-rank p95. This campaign reports scheduler observations on the tested setup.
+
+In a separate benign run, we aligned the DU grant log and UE tunnel capture to the first E2 request on the same host clock. Figure~\ref{fig:r1-benign-quota} shows the 100\% baseline, the 20\% and 50\% caps, and restoration to 100\%. All three requests received matching ACKs and had sustained DU effects. The peak new-transmission grant widths were 48, 10, 26, and 48 PRBs, respectively. Median UDP payload arrival rates at the UE tunnel were 25.39, 6.05, 14.88, and 26.11~Mbit/s across 44 complete 100~ms bins per setting, excluding transition edges. The broader R1 evaluation covers additional command variants and acknowledged mismatches with matched DU and UE observations.
+
+\begin{figure*}[!t]
+\centering
+\IfFileExists{R1_Benign_Quota_Timeline.tex}{%
+  \resizebox{\textwidth}{!}{\input{R1_Benign_Quota_Timeline.tex}}%
+}{%
+  \resizebox{\textwidth}{!}{\input{manuscript/R1_Benign_Quota_Timeline.tex}}%
+}
+\caption{Aligned observations for one benign E2 quota sequence with a single UE and 35~Mbit/s offered UDP downlink. The upper panel shows the largest new downlink grant in each 100~ms bin. The lower panel shows the UDP payload arrival rate at the UE tunnel in the same bins. Dashed lines mark E2 control requests.}
+\label{fig:r1-benign-quota}
+\end{figure*}
 
 \subsection{Admission and model checking}
 The admission comparison uses a shared property oracle across the reference monitor, baseline patterns and ablations. A separate bounded state model represents release, version changes, durable reservation and observation delay.
