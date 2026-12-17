@@ -13,7 +13,8 @@
 - Completed one separate aligned benign R1 run with three matched ACKs and three sustained DU effects.
 - Measured peak grant widths of 48 → 10 → 26 → 48 PRBs. The corresponding median UDP payload rates at the UE tunnel were 25.39 → 6.05 → 14.88 → 26.11 Mbit/s in the reviewed steady windows.
 - Added the aligned timeline to the manuscript and indexed the [derived series, timings and input hashes](../evidence/wp1/r1_benign_20261217.json). The earlier 30-attempt G1 campaign remains a distinct sample.
+- Completed the [20-variant benign matrix](../evidence/wp1/r1_benign_matrix_20261217.json) at 35 Mbit/s offered downlink. All requests received matching ACKs and exhibited sustained DU grant effects. The final restore returned the peak to 48 PRBs.
 
 ## Next checkpoint
 
-Complete the R1 control-variant table and obtain an acknowledged divergence with qualified observer evidence. Record clean rejection and insufficient observation as distinct outcomes. WP2 will calibrate the verification rule on separate data and evaluate on held-out observations.
+Obtain an acknowledged divergence with qualified observer evidence. Record clean rejection and insufficient observation as distinct outcomes. WP2 will calibrate the verification rule on separate data and evaluate on held-out observations.
