@@ -1,0 +1,80 @@
+{
+  "scope": "synthetic approval predicate only",
+  "python": "3.12.3",
+  "cryptography": "41.0.7",
+  "script_sha256": "049ede4596f47eb4a5a3dad1b4a790603af2b875cff4e0e3e556ddd697b55339",
+  "checks": [
+    {
+      "case": "clean",
+      "control": "original",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "passed": true
+    },
+    {
+      "case": "A1",
+      "control": "reused_approval",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "passed": true
+    },
+    {
+      "case": "A1",
+      "control": "new_approval",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "passed": true
+    },
+    {
+      "case": "A1",
+      "control": "damaged_signature",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "passed": true
+    },
+    {
+      "case": "A2",
+      "control": "reused_approval",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "passed": true
+    },
+    {
+      "case": "A2",
+      "control": "new_approval",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "passed": true
+    },
+    {
+      "case": "A2",
+      "control": "damaged_signature",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "passed": true
+    },
+    {
+      "case": "A3",
+      "control": "reused_approval",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "passed": true
+    },
+    {
+      "case": "A3",
+      "control": "new_approval",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "passed": true
+    },
+    {
+      "case": "A3",
+      "control": "damaged_signature",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "passed": true
+    }
+  ],
+  "passed": 10,
+  "total": 10
+}
