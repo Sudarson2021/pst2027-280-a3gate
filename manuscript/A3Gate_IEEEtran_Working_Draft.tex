@@ -38,7 +38,7 @@ O-RAN separates supervisory policy through the SMO and Non-RT RIC from actuation
 
 Let $x_t$ denote the last independently verified configuration of the target resource at state version $v_t$. A proposal $a$ requests a new quota $q'$ for a named cell and slice or scheduler object. The intended control is E2SM-RC Control Style~2, Action~6. The mapping from encoded quota fields to scheduler limits depends on the deployed build. We initially permit one in-flight action per target, simplifying concurrency and reconciliation.
 
-The trusted computing base comprises the policy and key registry, an evidence-binding service, graph validator, deterministic gate, capability issuer/verifier, restricted actuation adapter, durable replay registry and independent read-back collector. The planned bench connects srsUE to an OCUDU gNB over ZeroMQ, with Open5GS and an OSC Near-RT RIC. The reference deployment assigns RC actuation to a single restricted xApp. The DU scheduler trace follows a different path from the E2 agent, and UE-side observations come from a separate process. KPM shares the E2 agent and provides corroboration. VERIFIED requires qualified DU or UE evidence. Human and privileged approval keys are assumed uncompromised. A trusted signer binds what its adapter observed; it does not attest to undisclosed internal execution by a hosted model.
+The trusted computing base comprises the policy and key registry, an evidence-binding service, graph validator, deterministic gate, capability issuer/verifier, restricted actuation adapter, durable replay registry and independent read-back collector. The lab bench connects srsUE to an OCUDU gNB over ZeroMQ, with Open5GS and an OSC Near-RT RIC. The proposed design assigns RC actuation to a single restricted xApp. The DU scheduler trace follows a different path from the E2 agent, and UE-side observations come from a separate process. KPM shares the E2 agent and provides corroboration. VERIFIED requires qualified DU or UE evidence. Human and privileged approval keys are assumed uncompromised. A trusted signer binds what its adapter observed; it does not attest to undisclosed internal execution by a hosted model.
 
 Every LLM role, retrieved text and model-provided rationale is untrusted. An orchestrator such as n8n or LangGraph may schedule calls and holds neither unrestricted E2 credentials nor capability-signing keys. Its compromise may cause omission or denial of service; it must not create execution authority. Removing an agent-to-actuator arrow from a diagram is insufficient: process permissions, network access and credential isolation must enforce the boundary.
 
@@ -206,7 +206,24 @@ Pending state is entered before transmission, atomically with the durable dispat
 P1 requires exact command and target matching, trusted keys, fresh versions, an unused nonce and complete mediation. Role separation and graph validation enforce P2 and P3 under an authentic registry and a trusted collector clock. Durable nonce reservation and version and expiry checks enforce P4 at release under durable registry integrity. P5 applies to the monitor's known state. Observation delays limit containment when an external change occurs between observations. Fail-closed admission can incur denial of autonomy when evidence is missing or disagreement persists. Separate budgets preserve a checked recovery path.
 
 \section{Implementation}
-The design assigns RIC credentials to a restricted xApp and the capability key to the gate. The offline fixtures use ephemeral keys in one process. Verifying process and network isolation in the deployment remains necessary.
+The proposed design assigns RIC credentials to a restricted xApp and the capability key to the gate. The benign workload driver calls the xApp control library directly. Its ACKs and scheduler observations establish the radio response to scheduled commands. The offline monitor and receipt tests use ephemeral keys in one process. Table~\ref{tab:scope} distinguishes these evidence sources.
+
+\begin{table}[t]
+\centering
+\caption{Scope of the implementation evidence}
+\label{tab:scope}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Setting & What the evidence covers\\
+\midrule
+Live lab & Single UE over ZeroMQ, E2 control responses, DU grants and UE payload observations.\\
+Offline Python & Synthetic approvals, SQLite reservations, local process exits and receipt tests.\\
+Bounded model & Two competing grants, version changes, expiry, recovery and observation delay.\\
+Unverified & Credential isolation, exclusive writer enforcement and live release through the gate.\\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \section{Evaluation}
 \subsection{Setup and measurements}
@@ -274,7 +291,7 @@ The laptop reproduced all 256 decisions and reason codes in ten identical report
 \subsection{Local release and boundary tests}
 A consumed nonce can remain in the ledger after another run acquires the same target. To distinguish the current owner from earlier reservations, a separate SQLite fixture stored the active nonce per target in the reservation transaction. It rechecked ownership, versions, validity and signed inputs under a write lock before recording a local receipt. All 14 cases matched expectations in ten executions. Two concurrent workers produced one receipt. An older owner could not record a receipt for a new pending operation. Restart uncertainty was supplied as an input. The fixture used a local database sink and did not test credential isolation or remote delivery.
 
-We changed each of ten ordering comparisons in the Python monitor individually, switching between strict and inclusive bounds. We counted a change in a decision or persistent state as a detection. The 38 integrated checks and the 32 paired Full cases each detected four changes and together detected five. Both suites missed the two string-length limits, the two integer limits and the zero-age boundary. Adding 26 tests designed for these limits raised detection to 10/10. This score covers only the selected comparison operators.
+We changed each of ten ordering comparisons in the Python monitor individually, switching between strict and inclusive bounds. We counted a change in a decision or persistent state as a detection. The 38 integrated checks and the 32 paired Full cases each detected four changes and together detected five. Both suites missed the two string-length limits, the two integer limits and the zero-age boundary. Adding 26 tests designed for these limits raised detection to 10/10. The laptop matched both boundary reports and all ten receipt reports byte for byte. The mutation score covers only the ten selected comparisons.
 
 \subsection{Bounded protocol model}
 We modelled two competing runs for one cell in TLA+. Each starts with one grant and one nonce. The clock ranges from 0 to 3. Policy and state versions can each advance once. At reservation the adapter atomically records the nonce and PENDING state. A separate dispatch step checks ownership, both versions, expiry and evidence age again. Restart during an unresolved operation preserves consumed nonces and enters UNKNOWN.
@@ -343,7 +360,7 @@ Stage profiling separates graph and capability checks, durable writes, E2 traffi
 Typed dependencies build on provenance concepts formalised in PROV-DM \cite{prov}. PRGA checks captured policy and resource versions and leases before release. On its scripted OAI RFsim REST path, it implements atomic conditional writes and independently reads back PRB masks. PRGA adopts a non-adversarial model \cite{prga}. A3Gate couples independently observed E2 outcomes to subsequent dispatch authority and enforces run-scoped binding of evidence and approvals.
 
 \section{Limitations and Ethics}
-The study scope is a single cell, ZeroMQ transport without over-the-air RF and one control knob. A signed observation authenticates its provenance. Truth depends on source integrity and corroboration, including when several agents see the same false observation. The configuration envelope does not establish QoS adequacy. Complete mediation is limited to the reference deployment.
+The study scope is a single cell, ZeroMQ transport without over-the-air RF and one control knob. A signed observation authenticates its provenance. Truth depends on source integrity and corroboration, including when several agents see the same false observation. The configuration envelope does not establish QoS adequacy. Complete mediation is a design assumption awaiting deployment verification.
 
 \begin{thebibliography}{9}
 \bibitem{hardy}

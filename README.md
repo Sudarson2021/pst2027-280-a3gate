@@ -18,9 +18,11 @@ Research progress and experiment preparation for IEEE PST 2027.
 | WP3 paired pilot | [Eight arms on 32 synthetic cases](docs/wp3-paired-pilot.md). The offline monitor blocked all 24 specified violations and admitted all eight controls. [Per-case results](evidence/wp3_paired_20261218.json) |
 | WP7 formal pilot | [Bounded TLA+ model](docs/wp7-bounded-pilot.md). TLC checked 2,112 distinct states. An external change can remain unobserved at dispatch. [Searches and counterexamples](evidence/wp7/r3_pilot/summary.json) |
 | WP7 implementation pilot | [Ten Python boundary changes](docs/wp7-mutation-plan.md). Existing suites detected 5/10, rising to 10/10 with targeted tests. [Report](evidence/wp7/boundaries_20261218.json) |
-| WP3 local release | [14 local receipt checks](docs/wp3-release-audit.md) matched. Live credential isolation and E2 release remain unverified. |
+| WP3 local release | [14 local receipt checks](docs/wp3-release-audit.md) matched. [Laptop replication](evidence/wp7/local_replication_20261218.json) matched. Live credential isolation and gated E2 release remain unverified. |
 
 ## Next milestone
+
+[Review the two archived drivers and the current lab configuration](docs/wp3-release-audit.md#read-only-review-of-the-lab-setup). Record credential isolation separately from the evidence of radio behaviour.
 
 Run 2 meets the benign sequence requirement for G2. R1 and G2 still need an acknowledged divergence supported by independent observations. [Compare the two private runs locally](docs/experiment-runbook.md#wp2-replication).
 

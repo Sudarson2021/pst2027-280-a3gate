@@ -71,8 +71,14 @@ The [plan at 24042bf](wp7-mutation-plan.md) fixed ten ordering operators in the 
 
 The [local recording fixture](wp3-release-audit.md) matched all 14 cases in ten byte-identical development runs. Historical ledger membership was insufficient to establish active ownership. A separate current-owner record allowed the test to distinguish the two. Concurrent attempts left one local receipt. No E2 command was sent.
 
+### Laptop replication and deployment scope
+
+At `a05ced0` the [laptop report](../evidence/wp7/local_replication_20261218.json) confirmed two matching boundary reports, ten matching receipt reports and the earlier TLC manifest. The reconstructed 15-entry manifest matches SHA-256 `0de8f7ad8ee21e6e711a4c3baa8820635457daf50306ef034c5e3a8586f1cb29`. The script grouped JSON files before text files and the matching order placed receipt-10 before receipt-1. This checks consistency with the supplied output. Raw laptop files remain local.
+
+The original benign writer directly invokes the control library. The manuscript distinguishes the live observations from the proposed restricted writer and synthetic release tests. The [read-only review](wp3-release-audit.md#read-only-review-of-the-lab-setup) has six offline tests. Laptop archive and current container results are pending.
+
 ## Next checkpoint
 
-Reproduce the boundary and local receipt reports on the laptop. Review the actual restricted adapter and deployment isolation against the evidence checklist. The wider R2 comparison, mutation coverage and observed R5 containment remain open. The current fixture uses fixed schemas and a logical clock. Its 100 ms evidence age and 50 ms capability lifetime are test inputs only. Full graph handling, general canonicalisation, credential isolation and E2 dispatch remain open.
+Compare the two archived source pairs and image IDs with the known lab setup. Obtain a role map and verify the restricted adapter separately. The wider R2 comparison, mutation coverage and observed R5 containment remain open. The current fixture uses fixed schemas and a logical clock. Its 100 ms evidence age and 50 ms capability lifetime are test inputs only. Full graph handling, general canonicalisation, credential isolation and E2 dispatch remain open.
 
 For each planned R1 scenario, record the E2 response, evidence quality and independently observed outcome. G2 remains open pending a confirmed acknowledged divergence. Keep rejections and insufficient observations separate.

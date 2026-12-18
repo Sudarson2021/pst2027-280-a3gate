@@ -20,3 +20,33 @@ The ten identical executions are repeatability evidence for 14 selected cases. T
 2. Review the deployment configuration for distinct service identities, key ownership and allowed communication paths. Keep raw configuration, credentials, tokens and private identifiers off GitHub. Mark a missing observation unknown.
 3. Use a local recording sink for controlled permitted and denied handoffs. Retain request IDs, decisions and counts. Check that a rejected request never reaches that sink and that recovery requires a new trusted observation.
 4. For an authorised lab deployment, keep release, E2 response, applied-state evidence and subsequent containment separate. The TLA+ observation-gap witness and these local receipts cannot supply a live acknowledged divergence.
+
+## Read-only review of the lab setup
+
+The [review script](../experiments/wp3_deployment_review.py) checks two specific archived holdouts and the current configuration of the known xApp runner and E2 termination. The [lab wrapper](../experiments/wp3_review_lab.sh) first checks the 15-file WP7 manifest against the laptop digest. It writes a new private folder and never starts an xApp, changes a container, sends a radio command or tests network reachability.
+
+### Historical evidence
+
+The supplied WP2 kit uses a scheduled writer that calls the xApp control library directly. It has no WP3 approval, reservation or receipt step in its own send routine. An ACK from those runs cannot demonstrate enforcement of the proposed restricted adapter. The reference hashes are:
+
+| Source | SHA-256 |
+|---|---|
+| WP2 writer | `abdcd0e0eb341f255c003ebe3fb44b221d7d71eb95c0bd564293526f1c25cebe` |
+| First collector | `05d22ec95bae18315c940f30d3592e58733b7774b60c0ae2ad07963788e0eab5` |
+| Second collector, reconstructed using the two reported replacement process IDs | `2927012ad10d749cfbc57fe0b6b85a42eb40c0cf372ef7f9929b6f9477b2c868` |
+
+The review checks the published freeze and review digests, their link, the archived writer and collector files, the capture manifest and the capture metadata it authenticates. It checks this subset only. It does not reload packet captures or rerun the experiments. A different hash never establishes the presence of a restricted adapter.
+
+| Result | Interpretation |
+|---|---|
+| VERIFIED_SUBSET and WP2_DIRECT | The archived source pair matches the reviewed scheduled driver. The metadata contains one image ID per named service. |
+| VERIFIED_SUBSET and UNCLASSIFIED | The files match the run's own manifests but differ from the reviewed source pair. Inspect the difference locally. |
+| INCOMPLETE_OR_MISMATCH | Required evidence is missing, ambiguous or inconsistent. Preserve the original files and investigate before claiming a match. |
+
+### Current evidence
+
+Only two fixed names in Docker project `ric-m2` are considered. The CLI is directed to the local Unix socket. It requests selected state, image, project, user declaration, privileged mode, read-only root and Docker network membership fields. The program saves image IDs in private JSON, discards network IDs after comparison and prints only categorical results. It does not request environment variables, key files, mount paths, command lines or application logs.
+
+Image equality says nothing about writable layers, mounted code or scripts supplied at run time. A configured user is distinct from a measured process identity. A shared Docker network does not establish permitted traffic or access to credentials. An unavailable service, inaccessible daemon, rootless socket or unconfirmed project leaves the affected comparison unknown. The two inspections are sequential snapshots.
+
+This review does not discover or certify a writer, a signing service or a reasoning process. The final isolation verdict stays UNVERIFIED. A later assessment needs an identified adapter revision, explicit role assignments and independent evidence of permitted and denied handoffs. Keep the private JSON and raw logs on the lab machine. Share only the printed summary.

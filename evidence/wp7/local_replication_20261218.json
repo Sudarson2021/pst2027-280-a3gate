@@ -1,0 +1,31 @@
+{
+  "source": "Laptop terminal report, reconstructed manifest and published deterministic outputs. No private file access.",
+  "commit": "a05ced05be2ffe7a3d6c77b67642171796f9a49d",
+  "environment_utc": "2026-12-18T21:57:41Z",
+  "python": "3.12.3",
+  "sqlite": "3.45.1",
+  "cryptography": "41.0.7",
+  "prior_tlc_manifest_verified_by_laptop": true,
+  "reported_local_manifest_sha256": "0de8f7ad8ee21e6e711a4c3baa8820635457daf50306ef034c5e3a8586f1cb29",
+  "reconstruction": "The local script lists the JSON group first, then text files. The digest matches with receipt-10 ordered before receipt-1. Environment and TLC verification text came from the supplied console. The review text was regenerated from the exact reports.",
+  "manifest_entry_count": 15,
+  "boundary_report": {
+    "file": "boundaries_20261218.json",
+    "sha256": "251cae88bfc9a9b9c6d1baa5712031562f6c2abfb92b01ddeeae326f491ce948",
+    "identical_copies": 2,
+    "detected_of_ten": {
+      "integrated": 4,
+      "paired": 4,
+      "existing_union": 5,
+      "boundary": 10,
+      "augmented_union": 10
+    }
+  },
+  "local_receipts": {
+    "file": "../wp3_release_fixture_20261218.json",
+    "sha256": "e71081a983c1bb6cb37c42eb4d72c292fe0c022cc0515675bea508fd5dae8a8f",
+    "identical_copies": 10,
+    "cases_matched": 14
+  },
+  "limits": "Repeated synthetic cases. No live adapter, key isolation, remote execution or deployment test."
+}
