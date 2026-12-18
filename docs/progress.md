@@ -17,6 +17,13 @@
 - Replayed 36 calibration commands with distinct DU slots and qualified source demand at 5 and 35 Mbit/s. The frozen rule requires 50 populated slots per 100 ms bin and at least 30 Mbit/s at the source in each of two bins after a 50 ms guard.
 - Recorded [the first WP2 holdout](../evidence/wp2_holdout_20261217.json). All 50 commands received ACKs. The reviewer verified 40/40 capped settings and 9/10 restorations. Attempt 34 reached 48 PRBs twice with 48 and 55 populated slots. Its UNKNOWN verdict splits the verified streaks into 33 and 16. The final restoration was VERIFIED.
 
+## 18 December 2026
+
+- The second preflight stopped before capture when the UE tunnel was unreachable. After radio recovery, the schedule and reviewer matched the first run. Only two process ID checks in the collector changed.
+- [Replication 2](../evidence/wp2_replication_20261218.json) verified 50 consecutive acknowledged commands, including all ten restorations. Both runs ended with a verified 100% restoration.
+- The [coverage audit](../experiments/audit_wp2.py) reproduced the scored observations for command 34 in each run. Both peaks reached 48 PRBs in each run. The populated slot counts were 48 and 55 in run 1, then 94 and 97 in run 2. Run 1 retains its UNKNOWN verdict.
+- Across the two runs, 80/80 caps and 19/20 restorations verified. Both sequences used the same order on one bench. G2's benign criterion is met.
+
 ## Next checkpoint
 
-Obtain an acknowledged divergence with qualified observer evidence. Record clean rejection and insufficient observation as distinct outcomes. Run the [read-only coverage audit](../experiments/audit_wp2.py) on the private freeze directory. Preserve this result and record any replication as a separate run. G2 remains open.
+Compare the two frozen result sets locally. For each planned R1 scenario, record the E2 response, evidence quality and independently observed outcome. G2 remains open pending a confirmed acknowledged divergence. Keep rejections and insufficient observations separate.
