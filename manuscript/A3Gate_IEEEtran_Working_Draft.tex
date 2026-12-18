@@ -238,7 +238,26 @@ The admission comparison uses a shared property oracle across the reference moni
 \subsection{Verification and containment}
 We calibrated the DU observation rule on 36 earlier commands and checked source demand in separate 5 and 35~Mbit/s trials. We then froze the rule and ran the same 50-command sequence twice on one single-UE bench, with ten commands per setting in each run. The radio restarted and the UE reattached between runs. We checked the prior grant band and slot coverage in two 100~ms bins before dispatch. After a 50~ms guard from the ACK, the offline reviewer scored two consecutive 100~ms bins. Each required at least 50 slots carrying new UE downlink data, at least 30~Mbit/s offered UDP traffic, positive UE delivery and a peak within one PRB of the reference. The observation window ended 250~ms after the ACK by design.
 
-All 100 requests received matching ACKs. The reviewer verified 49/50 commands in the first run (longest streak 33) and all 50 consecutively in the second. Command 34 restored the setting from 20\% to 100\%. In both runs, each scored bin reached 48 PRBs. The first run had 48 and 55 populated slots, so the first bin missed the minimum by two and the verdict remained UNKNOWN. The second run had 94 and 97 populated slots and the verdict was VERIFIED. Overall, 80/80 capped commands and 19/20 restorations verified. Neither run yielded a DIVERGED verdict. These counts describe coverage for a repeated sequence on one bench. Detection sensitivity and online decision latency remain unmeasured.
+All 100 requests received matching ACKs. Table~\ref{tab:wp2-holdouts} reports transport timing for every request, including the one with insufficient evidence of application. The longest sequence of VERIFIED commands was 33 in the first run and 50 in the second.
+
+\begin{table}[t]
+\centering
+\caption{Benign holdouts on one bench. Request-to-ACK times are in milliseconds. The 95th percentile uses the nearest rank.}
+\label{tab:wp2-holdouts}
+\footnotesize
+\begin{tabular}{@{}lccrrr@{}}
+\toprule
+& & & \multicolumn{3}{c}{Request to ACK (ms)}\\
+\cmidrule(l){4-6}
+Run & ACKs & VERIFIED & Median & p95 & Max.\\
+\midrule
+1 & 50 & 49/50 & 0.8300 & 2.983 & 4.452\\
+2 & 50 & 50/50 & 0.8165 & 1.979 & 2.674\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Command 34 requested restoration from 20\% to 100\%. In both runs, each scored bin reached 48 PRBs. The first run had 48 and 55 populated slots, so the first bin missed the minimum by two and the verdict remained UNKNOWN. The second run had 94 and 97 populated slots and the verdict was VERIFIED. Overall, 80/80 capped commands and 19/20 restorations verified. Neither run yielded a DIVERGED verdict. These counts describe coverage for a repeated sequence on one bench. Detection sensitivity and online decision latency remain unmeasured.
 
 \subsection{Model study}
 Matched scenarios from recorded KPM inputs compare the agent workflow across model configurations. Dispatcher violations, agent recommendation accuracy, unsupported-claim laundering, utility and latency are measured separately.
