@@ -233,7 +233,9 @@ We then tested each of the 20 directed changes between maximum ratios of 20\%, 3
 \end{figure*}
 
 \subsection{Admission and model checking}
-The admission comparison uses a shared property oracle across the reference monitor, baseline patterns and ablations. A separate bounded state model represents release, version changes, durable reservation and observation delay.
+We tested the approval check in isolation using synthetic candidates and fresh Ed25519 keys. An approval for the original candidate passed. Changing only the run identifier, maximum quota (20\% to 35\%) or target invalidated that approval. For each change, a fresh approval passed and a damaged signature failed. All ten checks gave the expected verdicts on both Python installations. These fixtures test the binding of signed fields. They do not establish single use of an unchanged approval or enforcement at dispatch.
+
+The planned admission comparison uses a shared property oracle across the reference monitor, baseline patterns and ablations. A separate bounded state model will represent release, version changes, durable reservation and observation delay.
 
 \subsection{Verification and containment}
 We calibrated the DU observation rule on 36 earlier commands and checked source demand in separate 5 and 35~Mbit/s trials. We then froze the rule and ran the same 50-command sequence twice on one single-UE bench, with ten commands per setting in each run. The radio restarted and the UE reattached between runs. We checked the prior grant band and slot coverage in two 100~ms bins before dispatch. After a 50~ms guard from the ACK, the offline reviewer scored two consecutive 100~ms bins. Each required at least 50 slots carrying new UE downlink data, at least 30~Mbit/s offered UDP traffic, positive UE delivery and a peak within one PRB of the reference. The observation window ended 250~ms after the ACK by design.
