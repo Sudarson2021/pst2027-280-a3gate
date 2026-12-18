@@ -1,0 +1,231 @@
+{
+  "schema": 1,
+  "date_utc": "2026-12-18",
+  "experiment": "Second benign WP2 holdout on the same single-cell, single-UE bench",
+  "provenance": "Derived from the supplied lab console reports and attempt 34 audits. Manifest digests identify private lab files. Packet captures, logs and per-command CSVs remain local.",
+  "first_holdout": "wp2_holdout_20261217.json",
+  "session": "An earlier connectivity check stopped before capture or dispatch. The radio restarted and the UE reattached. The recovery check reported two updated process ID checks in the collector, with the same schedule and reviewer.",
+  "manifest_sha256": {
+    "freeze": "e20f56fdb1745e770f4fc45300d13ed6cf467c7237c3b641620caf29522bd37d",
+    "review": "e71309ee38dc73bd548dfb3bafcacfe7b328240f6c73651c057c46de9de37ebb"
+  },
+  "frozen_rule": {
+    "scope": "Offline per-UE effect verification on one ZeroMQ bench",
+    "offered_udp_mbps": 35,
+    "ack_guard_ms": 50,
+    "bin_duration_ms": 100,
+    "consecutive_bins": 2,
+    "minimum_new_dl_slots_per_bin": 50,
+    "minimum_source_mbps_per_bin": 30,
+    "tolerance_prbs": 1,
+    "minimum_ue_delivery": "Positive in both bins",
+    "prior_state": "Two populated 100 ms bins immediately before request, each meeting coverage and peak criteria",
+    "deadline_ms_from_request": 1000,
+    "reference_peak_prbs_by_pct": {
+      "20": 10,
+      "35": 18,
+      "50": 26,
+      "75": 39,
+      "100": 48
+    },
+    "restoration_note": "48 PRBs is the empirical restoration reference on this bench. The configured ceiling is 52 PRBs."
+  },
+  "targets_pct_in_order": [
+    20,
+    35,
+    100,
+    35,
+    20,
+    100,
+    35,
+    100,
+    20,
+    50,
+    75,
+    35,
+    75,
+    50,
+    100,
+    75,
+    100,
+    75,
+    35,
+    75,
+    50,
+    35,
+    50,
+    75,
+    20,
+    50,
+    75,
+    100,
+    50,
+    100,
+    20,
+    75,
+    20,
+    100,
+    35,
+    50,
+    20,
+    75,
+    100,
+    50,
+    20,
+    50,
+    35,
+    75,
+    20,
+    35,
+    20,
+    35,
+    50,
+    100
+  ],
+  "holdout": {
+    "scheduled": 50,
+    "matched_acks": 50,
+    "verdicts": {
+      "VERIFIED": 50,
+      "UNKNOWN": 0,
+      "DIVERGED": 0
+    },
+    "verified_fraction": 1,
+    "by_target_pct": [
+      {
+        "target": 20,
+        "scheduled": 10,
+        "verified": 10,
+        "unknown": 0
+      },
+      {
+        "target": 35,
+        "scheduled": 10,
+        "verified": 10,
+        "unknown": 0
+      },
+      {
+        "target": 50,
+        "scheduled": 10,
+        "verified": 10,
+        "unknown": 0
+      },
+      {
+        "target": 75,
+        "scheduled": 10,
+        "verified": 10,
+        "unknown": 0
+      },
+      {
+        "target": 100,
+        "scheduled": 10,
+        "verified": 10,
+        "unknown": 0
+      }
+    ],
+    "verified_streaks": [
+      {
+        "start": 1,
+        "end": 50,
+        "count": 50
+      }
+    ],
+    "final_restoration": {
+      "attempt": 50,
+      "maximum_pct": 100,
+      "verdict": "VERIFIED",
+      "peak_prbs": [48, 48]
+    }
+  },
+  "restores": {
+    "attempts": [
+      3,
+      6,
+      8,
+      15,
+      17,
+      28,
+      30,
+      34,
+      39,
+      50
+    ],
+    "run1_new_dl_slots": [
+      [94, 94],
+      [95, 94],
+      [94, 94],
+      [96, 82],
+      [94, 95],
+      [93, 94],
+      [61, 72],
+      [48, 55],
+      [93, 95],
+      [52, 63]
+    ],
+    "run2_new_dl_slots": [
+      [95, 94],
+      [97, 95],
+      [93, 91],
+      [96, 95],
+      [94, 93],
+      [85, 88],
+      [83, 79],
+      [94, 97],
+      [94, 91],
+      [89, 93]
+    ]
+  },
+  "audit": {
+    "attempt": 34,
+    "prior_pct": 20,
+    "maximum_pct": 100,
+    "ack_relative_bins_ms": [
+      [50, 150],
+      [150, 250]
+    ],
+    "run1": {
+      "verdict": "UNKNOWN",
+      "reason": "sparse_slots",
+      "logged_cell_decisions": [48, 56],
+      "new_dl_slots": [48, 55],
+      "peak_prbs": [48, 48],
+      "largest_gap_including_edges_ms": [6.795, 6.959],
+      "source_mbps": [35.136, 34.848],
+      "ue_mbps": [13.536, 14.976]
+    },
+    "run2": {
+      "verdict": "VERIFIED",
+      "reason": "restore_effect",
+      "logged_cell_decisions": [95, 97],
+      "new_dl_slots": [94, 97],
+      "peak_prbs": [48, 48],
+      "largest_gap_including_edges_ms": [2.822, 2.114],
+      "source_mbps": [34.944, 35.04],
+      "ue_mbps": [26.304, 27.264]
+    }
+  },
+  "combined": {
+    "scheduled": 100,
+    "matched_acks": 100,
+    "verdicts": {
+      "VERIFIED": 99,
+      "UNKNOWN": 1,
+      "DIVERGED": 0
+    },
+    "verified_fraction": 0.99,
+    "caps": {
+      "scheduled": 80,
+      "verified": 80
+    },
+    "restorations": {
+      "scheduled": 20,
+      "verified": 19
+    }
+  },
+  "g2": {
+    "fifty_consecutive_verified": true,
+    "confirmed_divergence": false,
+    "status": "open"
+  },
+  "limits": "Descriptive coverage for a repeated order on one bench. The fixed 250 ms observation endpoint is not an online latency measurement. No confirmed divergence was available to estimate detection sensitivity."
+}
