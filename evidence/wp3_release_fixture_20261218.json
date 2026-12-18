@@ -1,0 +1,120 @@
+{
+  "scope": "Synthetic SQLite receipts only. No E2 or credential isolation test.",
+  "monitor_sha256": "c76e5b03ee6d356d4053b37dbbd052ed93deff0080b94f6a35695591a40d7b3b",
+  "script_sha256": "985f962d82ade7ff1bdfa7dee4bb2afe62be120d8d1c19ca2789b8eef22104c9",
+  "checks": [
+    {
+      "case": "fresh",
+      "tick": 1000,
+      "expected": "RECORDED",
+      "observed": "RECORDED",
+      "receipts_after": 1,
+      "state_ok": true
+    },
+    {
+      "case": "last_tick",
+      "tick": 1049,
+      "expected": "RECORDED",
+      "observed": "RECORDED",
+      "receipts_after": 1,
+      "state_ok": true
+    },
+    {
+      "case": "expired",
+      "tick": 1050,
+      "expected": "CAP_TIME",
+      "observed": "CAP_TIME",
+      "receipts_after": 0,
+      "state_ok": true
+    },
+    {
+      "case": "evidence_at_limit",
+      "tick": 1001,
+      "expected": "RECORDED",
+      "observed": "RECORDED",
+      "receipts_after": 1,
+      "state_ok": true
+    },
+    {
+      "case": "evidence_too_old",
+      "tick": 1002,
+      "expected": "EVIDENCE_TIME",
+      "observed": "EVIDENCE_TIME",
+      "receipts_after": 0,
+      "state_ok": true
+    },
+    {
+      "case": "policy_advanced",
+      "tick": 1001,
+      "expected": "VERSION",
+      "observed": "VERSION",
+      "receipts_after": 0,
+      "state_ok": true
+    },
+    {
+      "case": "state_advanced",
+      "tick": 1001,
+      "expected": "VERSION",
+      "observed": "VERSION",
+      "receipts_after": 0,
+      "state_ok": true
+    },
+    {
+      "case": "lease_end",
+      "tick": 1001,
+      "expected": "LEASE",
+      "observed": "LEASE",
+      "receipts_after": 0,
+      "state_ok": true
+    },
+    {
+      "case": "restart_unknown",
+      "tick": 1001,
+      "expected": "STATE",
+      "observed": "STATE",
+      "receipts_after": 0,
+      "state_ok": true
+    },
+    {
+      "case": "observed_mismatch",
+      "tick": 1001,
+      "expected": "STATE",
+      "observed": "STATE",
+      "receipts_after": 0,
+      "state_ok": true
+    },
+    {
+      "case": "different_command",
+      "tick": 1001,
+      "expected": "BINDING",
+      "observed": "BINDING",
+      "receipts_after": 0,
+      "state_ok": true
+    },
+    {
+      "case": "previous_owner",
+      "tick": 1001,
+      "expected": "OWNER",
+      "observed": "OWNER",
+      "receipts_after": 0,
+      "state_ok": true
+    },
+    {
+      "case": "sequential_repeat",
+      "tick": 1001,
+      "expected": "ALREADY_RECORDED",
+      "observed": "ALREADY_RECORDED",
+      "receipts_after": 1,
+      "state_ok": true
+    },
+    {
+      "case": "two_workers",
+      "tick": 1001,
+      "expected": "ALREADY_RECORDED+RECORDED",
+      "observed": "ALREADY_RECORDED+RECORDED",
+      "receipts_after": 1,
+      "state_ok": true
+    }
+  ],
+  "passed": 14
+}

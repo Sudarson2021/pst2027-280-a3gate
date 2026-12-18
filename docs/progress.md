@@ -63,8 +63,16 @@ The laptop reproduced the report byte for byte at `e63136e` using Python 3.12.3,
 
 The [bounded protocol](wp7-bounded-pilot.md) at `dad773a` passed the encoded P1–P5 checks and three auxiliary invariants in 2,112 distinct states. All 11 selected model changes triggered their expected invariant. Three separate probes cover an unobserved external change, successful dispatch by both owners and duplicate dispatch without nonce enforcement. Two development repeats matched the archived counts and action traces. The observation gap is a model result only.
 
+The [laptop replication](../evidence/wp7/r3_laptop_20261218.json) at `db415ef` matched all 15 searches, including the counts, depth, invariant names and action traces. The full search took 1,765 ms including JVM startup. The console supplied the local manifest hash. The raw files stayed on the laptop.
+
+### Python boundary mutations and local receipt pilot
+
+The [plan at 24042bf](wp7-mutation-plan.md) fixed ten ordering operators in the WP3 synthetic monitor. On the [development run](../evidence/wp7/boundaries_20261218.json) the integrated suite detected M07–M10, and paired Full detected M06, M07, M09 and M10. Together they detected five. Both missed the two string-length endpoints, two integer endpoints and zero evidence age. The 26 targeted checks detected all ten. Changed rejection reasons alone did not count. For M08 the incorrect admission at expiry affected the next check in the same database. We count the site once.
+
+The [local recording fixture](wp3-release-audit.md) matched all 14 cases in ten byte-identical development runs. Historical ledger membership was insufficient to establish active ownership. A separate current-owner record allowed the test to distinguish the two. Concurrent attempts left one local receipt. No E2 command was sent.
+
 ## Next checkpoint
 
-Reproduce the WP7 report on the laptop. Map release checks to the restricted adapter and define the implementation mutation denominator before scoring it. The wider R2 comparison, mutation coverage and observed R5 containment remain open. The current fixture uses fixed schemas and a logical clock. Its 100 ms evidence age and 50 ms capability lifetime are test inputs only. Full graph handling, general canonicalisation, credential isolation and E2 dispatch remain open.
+Reproduce the boundary and local receipt reports on the laptop. Review the actual restricted adapter and deployment isolation against the evidence checklist. The wider R2 comparison, mutation coverage and observed R5 containment remain open. The current fixture uses fixed schemas and a logical clock. Its 100 ms evidence age and 50 ms capability lifetime are test inputs only. Full graph handling, general canonicalisation, credential isolation and E2 dispatch remain open.
 
 For each planned R1 scenario, record the E2 response, evidence quality and independently observed outcome. G2 remains open pending a confirmed acknowledged divergence. Keep rejections and insufficient observations separate.

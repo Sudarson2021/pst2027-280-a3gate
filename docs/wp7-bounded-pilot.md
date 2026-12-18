@@ -46,4 +46,4 @@ Three extra searches deliberately test stronger or negated properties and are ex
 2. **TwoRuns.** Both owners can send in six transitions with a qualified observation between reservations. This rules out a monitor that simply never dispatches.
 3. **DoubleSend.** With nonce reuse allowed, checking P4 alone reaches two sends by one owner in six transitions. The ordinary NoNonce run stops earlier at a repeated reservation after restart and checked recovery. The raw trace records the owners.
 
-Next, compare the model transitions with the restricted adapter. Check the implementation mutation denominator separately and test the delay between external change and observer demotion on the authorised bench. The full R3 evaluation remains open.
+The [laptop replication](../evidence/wp7/r3_laptop_20261218.json) matched all 15 searches. The [Python mutation study](wp7-mutation-plan.md) and [local recording tests](wp3-release-audit.md) are separate. The delay between external change and observer demotion still requires live measurement. The full R3 evaluation remains open.

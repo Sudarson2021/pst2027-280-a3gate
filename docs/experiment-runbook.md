@@ -53,6 +53,16 @@ bash experiments/wp7/reproduce.sh "$HOME/Downloads/ric-graded-assurance/evidence
 
 Keep the implementation mutation results and the live R1 and R5 observations separate from this pilot.
 
+### Python boundary mutations and local receipt checks
+
+Run from the checkout root. The [mutation plan](wp7-mutation-plan.md) fixes the sites, controls and scoring. The [release audit](wp3-release-audit.md) distinguishes SQLite behaviour from deployment evidence. This step needs Python with cryptography and uses no radio or Docker operations.
+
+```bash
+bash experiments/wp7/reproduce_boundaries.sh "$HOME/Downloads/ric-graded-assurance/evidence"
+```
+
+The wrapper checks both scripts and reference reports, runs the boundary comparison twice and the receipt fixture ten times, and retains private JSON and a manifest in a new directory. A second optional argument points to the original 18 December laptop TLC directory. This verifies the specific previously reported local manifest digest and its listed files before the new tests.
+
 **Venue.** Run [280] as a PST 2027 Security-track regular-paper project. The supervisor’s internal dates are **12 March 2027** for the full draft and **8 April 2027** for submission. The official deadline is **10 April 2027**. The regular-paper target is 10 IEEE two-column pages including references and appendices. The CFP requires double-blind review. The conference is 25–27 August in Sheffield. [Official PST CFP](https://pstnet.ca/pst2027/callforpapers.html)
 
 **Current priority.** Report G1, the aligned benign R1 exhibit and both WP2 holdouts at the **18 December 2026** checkpoint. For **8 January 2027**, review the three planned scenarios against the response and independent observations. Only a confirmed acknowledged divergence satisfies the outstanding G2 criterion. Keep rejections, missing evidence and synthetic examples separate.

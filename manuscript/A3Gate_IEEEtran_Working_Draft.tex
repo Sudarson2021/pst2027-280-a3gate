@@ -206,7 +206,7 @@ Pending state is entered before transmission, atomically with the durable dispat
 P1 requires exact command and target matching, trusted keys, fresh versions, an unused nonce and complete mediation. Role separation and graph validation enforce P2 and P3 under an authentic registry and a trusted collector clock. Durable nonce reservation and version and expiry checks enforce P4 at release under durable registry integrity. P5 applies to the monitor's known state. Observation delays limit containment when an external change occurs between observations. Fail-closed admission can incur denial of autonomy when evidence is missing or disagreement persists. Separate budgets preserve a checked recovery path.
 
 \section{Implementation}
-The trust boundary separates the reasoning roles from RIC credentials and the capability signing key. The reference deployment assigns RIC control to a restricted xApp and places the reasoning roles behind a separate process and network boundary.
+The design assigns RIC credentials to a restricted xApp and the capability key to the gate. The offline fixtures use ephemeral keys in one process. Verifying process and network isolation in the deployment remains necessary.
 
 \section{Evaluation}
 \subsection{Setup and measurements}
@@ -271,10 +271,15 @@ When the request ID stayed fixed, B3 and B4 admitted all four changes with the o
 
 The laptop reproduced all 256 decisions and reason codes in ten identical reports. We count each case once.
 
+\subsection{Local release and boundary tests}
+A consumed nonce can remain in the ledger after another run acquires the same target. To distinguish the current owner from earlier reservations, a separate SQLite fixture stored the active nonce per target in the reservation transaction. It rechecked ownership, versions, validity and signed inputs under a write lock before recording a local receipt. All 14 cases matched expectations in ten executions. Two concurrent workers produced one receipt. An older owner could not record a receipt for a new pending operation. Restart uncertainty was supplied as an input. The fixture used a local database sink and did not test credential isolation or remote delivery.
+
+We changed each of ten ordering comparisons in the Python monitor individually, switching between strict and inclusive bounds. We counted a change in a decision or persistent state as a detection. The 38 integrated checks and the 32 paired Full cases each detected four changes and together detected five. Both suites missed the two string-length limits, the two integer limits and the zero-age boundary. Adding 26 tests designed for these limits raised detection to 10/10. This score covers only the selected comparison operators.
+
 \subsection{Bounded protocol model}
 We modelled two competing runs for one cell in TLA+. Each starts with one grant and one nonce. The clock ranges from 0 to 3. Policy and state versions can each advance once. At reservation the adapter atomically records the nonce and PENDING state. A separate dispatch step checks ownership, both versions, expiry and evidence age again. Restart during an unresolved operation preserves consumed nonces and enters UNKNOWN.
 
-TLC 2.19 generated 9,873 states and explored 2,112 distinct states to depth 16 in 1.25\,s including JVM startup. It found no violation of the bounded P1--P5 checks or the ledger, ownership and PENDING invariants. Table~\ref{tab:bounded} reports the first failure after each model change. With nonce reuse enabled, checking P4 alone also exposed a repeated dispatch in six transitions. These results assume atomic local updates and abstract event validation. They do not establish liveness or implementation correctness.
+TLC 2.19 generated 9,873 states and explored 2,112 distinct states to depth 16 in 1.25\,s including JVM startup. A laptop replication took 1.765\,s and matched the counts, depths, invariant outcomes and action sequences across all 15 searches. TLC found no violation of the bounded P1--P5 checks or the ledger, ownership and PENDING invariants. Table~\ref{tab:bounded} reports the first failure after each model change. With nonce reuse enabled, checking P4 alone also exposed a repeated dispatch in six transitions. These results assume atomic local updates and abstract event validation. They do not establish liveness or implementation correctness.
 
 \begin{table}[t]
 \centering

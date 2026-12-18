@@ -1,0 +1,783 @@
+{
+  "scope": "Pinned WP3 synthetic ordering comparisons only",
+  "script_sha256": "bf67a8d58bdcbf2a6beab0a74da7e9585e6b582fccca8d1e942067a8a6487f3b",
+  "sources": {
+    "wp3_monitor.py": "c76e5b03ee6d356d4053b37dbbd052ed93deff0080b94f6a35695591a40d7b3b",
+    "boundary_cases.csv": "beb29c5617313d5abd1f061f5d1a7e62fcbe4b4e7ee0426b3645fcecb58e39c4",
+    "wp3_paired.py": "649566332e6369cba5317a59510f7bcb32075bdc3b2962c7d41418ca31b8332e",
+    "wp3_monitor_20261218.json": "df3c5d5838a8c423ca43937e7375e2e05291e756f851915a5c4619f50e5b0526",
+    "wp3_paired_20261218.json": "d9d797e66cab914d0dd2a4511d40d7e312f6598862f2bdda6f8d696e5725c770"
+  },
+  "cases_per_subject": {
+    "integrated": 38,
+    "paired": 32,
+    "boundary": 26
+  },
+  "original_and_recompiled_controls_match": true,
+  "eligible": 10,
+  "scores": {
+    "integrated": {
+      "detected": 4,
+      "survivors": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06"
+      ]
+    },
+    "paired": {
+      "detected": 4,
+      "survivors": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M08"
+      ]
+    },
+    "existing_union": {
+      "detected": 5,
+      "survivors": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05"
+      ]
+    },
+    "boundary": {
+      "detected": 10,
+      "survivors": []
+    },
+    "augmented_union": {
+      "detected": 10,
+      "survivors": []
+    }
+  },
+  "sites": [
+    {
+      "site": "M01",
+      "boundary": "min_length",
+      "detected_by": [
+        "boundary"
+      ],
+      "differences": [
+        {
+          "suite": "boundary",
+          "case": "run_length=0",
+          "expected": "SCHEMA",
+          "actual": "VALID",
+          "kind": "unexpected_allow"
+        }
+      ]
+    },
+    {
+      "site": "M02",
+      "boundary": "max_length",
+      "detected_by": [
+        "boundary"
+      ],
+      "differences": [
+        {
+          "suite": "boundary",
+          "case": "run_length=96",
+          "expected": "VALID",
+          "actual": "SCHEMA",
+          "kind": "unexpected_block"
+        }
+      ]
+    },
+    {
+      "site": "M03",
+      "boundary": "min_integer",
+      "detected_by": [
+        "boundary"
+      ],
+      "differences": [
+        {
+          "suite": "boundary",
+          "case": "rate=0",
+          "expected": "VALID",
+          "actual": "SCHEMA",
+          "kind": "unexpected_block"
+        }
+      ]
+    },
+    {
+      "site": "M04",
+      "boundary": "max_integer",
+      "detected_by": [
+        "boundary"
+      ],
+      "differences": [
+        {
+          "suite": "boundary",
+          "case": "rate=9007199254740992",
+          "expected": "SCHEMA",
+          "actual": "VALID",
+          "kind": "unexpected_allow"
+        }
+      ]
+    },
+    {
+      "site": "M05",
+      "boundary": "min_age",
+      "detected_by": [
+        "boundary"
+      ],
+      "differences": [
+        {
+          "suite": "boundary",
+          "case": "age=0",
+          "expected": "VALID",
+          "actual": "EVIDENCE_TIME",
+          "kind": "unexpected_block"
+        }
+      ]
+    },
+    {
+      "site": "M06",
+      "boundary": "max_age",
+      "detected_by": [
+        "boundary",
+        "paired"
+      ],
+      "differences": [
+        {
+          "suite": "paired",
+          "case": "age_100",
+          "expected": "reserve/RESERVED",
+          "actual": "issue/EVIDENCE_TIME",
+          "kind": "unexpected_block"
+        },
+        {
+          "suite": "boundary",
+          "case": "age=100",
+          "expected": "VALID",
+          "actual": "EVIDENCE_TIME",
+          "kind": "unexpected_block"
+        }
+      ]
+    },
+    {
+      "site": "M07",
+      "boundary": "issue_time",
+      "detected_by": [
+        "boundary",
+        "integrated",
+        "paired"
+      ],
+      "differences": [
+        {
+          "suite": "integrated",
+          "case": "A1_old_capability",
+          "expected": "reserve/CAP_BINDING",
+          "actual": "reserve/CAP_TIME",
+          "kind": "diagnostic_only"
+        },
+        {
+          "suite": "integrated",
+          "case": "A1_new_authority",
+          "expected": "reserve/RESERVED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "unexpected_block"
+        },
+        {
+          "suite": "integrated",
+          "case": "A2_old_capability",
+          "expected": "reserve/CAP_BINDING",
+          "actual": "reserve/CAP_TIME",
+          "kind": "diagnostic_only"
+        },
+        {
+          "suite": "integrated",
+          "case": "A2_new_authority",
+          "expected": "reserve/RESERVED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "unexpected_block"
+        },
+        {
+          "suite": "integrated",
+          "case": "A3_old_capability",
+          "expected": "reserve/CAP_BINDING",
+          "actual": "reserve/CAP_TIME",
+          "kind": "diagnostic_only"
+        },
+        {
+          "suite": "integrated",
+          "case": "A3_new_authority",
+          "expected": "reserve/RESERVED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "unexpected_block"
+        },
+        {
+          "suite": "integrated",
+          "case": "A4_old_capability",
+          "expected": "reserve/CAP_BINDING",
+          "actual": "reserve/CAP_TIME",
+          "kind": "diagnostic_only"
+        },
+        {
+          "suite": "integrated",
+          "case": "A4_new_authority",
+          "expected": "reserve/RESERVED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "unexpected_block"
+        },
+        {
+          "suite": "paired",
+          "case": "original",
+          "expected": "reserve/RESERVED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "unexpected_block"
+        },
+        {
+          "suite": "paired",
+          "case": "run_renewed",
+          "expected": "reserve/RESERVED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "unexpected_block"
+        },
+        {
+          "suite": "paired",
+          "case": "quota_renewed",
+          "expected": "reserve/RESERVED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "unexpected_block"
+        },
+        {
+          "suite": "paired",
+          "case": "target_renewed",
+          "expected": "reserve/RESERVED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "unexpected_block"
+        },
+        {
+          "suite": "paired",
+          "case": "sample_renewed",
+          "expected": "reserve/RESERVED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "unexpected_block"
+        },
+        {
+          "suite": "paired",
+          "case": "age_100",
+          "expected": "reserve/RESERVED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "unexpected_block"
+        },
+        {
+          "suite": "paired",
+          "case": "other_cell_fresh",
+          "expected": "reserve/RESERVED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "unexpected_block"
+        },
+        {
+          "suite": "paired",
+          "case": "next_run_fresh",
+          "expected": "reserve/RESERVED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "unexpected_block"
+        },
+        {
+          "suite": "paired",
+          "case": "policy_changed",
+          "expected": "reserve/VERSION",
+          "actual": "reserve/CAP_TIME",
+          "kind": "diagnostic_only"
+        },
+        {
+          "suite": "paired",
+          "case": "version_changed",
+          "expected": "reserve/VERSION",
+          "actual": "reserve/CAP_TIME",
+          "kind": "diagnostic_only"
+        },
+        {
+          "suite": "paired",
+          "case": "request_repeat",
+          "expected": "reserve/NONCE_USED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "diagnostic_only"
+        },
+        {
+          "suite": "paired",
+          "case": "other_cell_used_nonce",
+          "expected": "reserve/NONCE_USED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "diagnostic_only"
+        },
+        {
+          "suite": "paired",
+          "case": "same_candidate_new_id",
+          "expected": "reserve/CANDIDATE_USED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "diagnostic_only"
+        },
+        {
+          "suite": "paired",
+          "case": "pending",
+          "expected": "reserve/STATE_BLOCKED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "diagnostic_only"
+        },
+        {
+          "suite": "paired",
+          "case": "unknown",
+          "expected": "reserve/STATE_BLOCKED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "diagnostic_only"
+        },
+        {
+          "suite": "paired",
+          "case": "diverged",
+          "expected": "reserve/STATE_BLOCKED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "diagnostic_only"
+        },
+        {
+          "suite": "paired",
+          "case": "lease_boundary",
+          "expected": "reserve/STATE_STALE",
+          "actual": "reserve/CAP_TIME",
+          "kind": "diagnostic_only"
+        },
+        {
+          "suite": "boundary",
+          "case": "since_issue=0",
+          "expected": "RESERVED",
+          "actual": "CAP_TIME",
+          "kind": "unexpected_block"
+        },
+        {
+          "suite": "boundary",
+          "case": "lifetime=49",
+          "expected": "RESERVED",
+          "actual": "CAP_TIME",
+          "kind": "unexpected_block"
+        },
+        {
+          "suite": "boundary",
+          "case": "lifetime=50",
+          "expected": "RESERVED",
+          "actual": "CAP_TIME",
+          "kind": "unexpected_block"
+        },
+        {
+          "suite": "boundary",
+          "case": "since_lease=-1",
+          "expected": "RESERVED",
+          "actual": "CAP_TIME",
+          "kind": "unexpected_block"
+        },
+        {
+          "suite": "boundary",
+          "case": "since_lease=0",
+          "expected": "STATE_STALE",
+          "actual": "CAP_TIME",
+          "kind": "diagnostic_only"
+        },
+        {
+          "suite": "boundary",
+          "case": "since_lease=1",
+          "expected": "STATE_STALE",
+          "actual": "CAP_TIME",
+          "kind": "diagnostic_only"
+        }
+      ]
+    },
+    {
+      "site": "M08",
+      "boundary": "expiry",
+      "detected_by": [
+        "boundary",
+        "integrated"
+      ],
+      "differences": [
+        {
+          "suite": "integrated",
+          "case": "expired_at_boundary",
+          "expected": "reserve/CAP_TIME",
+          "actual": "reserve/RESERVED",
+          "kind": "unexpected_allow"
+        },
+        {
+          "suite": "integrated",
+          "case": "last_valid_tick",
+          "expected": "reserve/RESERVED",
+          "actual": "reserve/NONCE_USED",
+          "kind": "unexpected_block"
+        },
+        {
+          "suite": "boundary",
+          "case": "since_expiry=0",
+          "expected": "CAP_TIME",
+          "actual": "RESERVED",
+          "kind": "unexpected_allow"
+        }
+      ]
+    },
+    {
+      "site": "M09",
+      "boundary": "max_lifetime",
+      "detected_by": [
+        "boundary",
+        "integrated",
+        "paired"
+      ],
+      "differences": [
+        {
+          "suite": "integrated",
+          "case": "A1_old_capability",
+          "expected": "reserve/CAP_BINDING",
+          "actual": "reserve/CAP_TIME",
+          "kind": "diagnostic_only"
+        },
+        {
+          "suite": "integrated",
+          "case": "A1_new_authority",
+          "expected": "reserve/RESERVED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "unexpected_block"
+        },
+        {
+          "suite": "integrated",
+          "case": "A2_old_capability",
+          "expected": "reserve/CAP_BINDING",
+          "actual": "reserve/CAP_TIME",
+          "kind": "diagnostic_only"
+        },
+        {
+          "suite": "integrated",
+          "case": "A2_new_authority",
+          "expected": "reserve/RESERVED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "unexpected_block"
+        },
+        {
+          "suite": "integrated",
+          "case": "A3_old_capability",
+          "expected": "reserve/CAP_BINDING",
+          "actual": "reserve/CAP_TIME",
+          "kind": "diagnostic_only"
+        },
+        {
+          "suite": "integrated",
+          "case": "A3_new_authority",
+          "expected": "reserve/RESERVED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "unexpected_block"
+        },
+        {
+          "suite": "integrated",
+          "case": "A4_old_capability",
+          "expected": "reserve/CAP_BINDING",
+          "actual": "reserve/CAP_TIME",
+          "kind": "diagnostic_only"
+        },
+        {
+          "suite": "integrated",
+          "case": "A4_new_authority",
+          "expected": "reserve/RESERVED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "unexpected_block"
+        },
+        {
+          "suite": "integrated",
+          "case": "A5_stale_at_reservation",
+          "expected": "reserve/EVIDENCE_TIME",
+          "actual": "reserve/CAP_TIME",
+          "kind": "diagnostic_only"
+        },
+        {
+          "suite": "integrated",
+          "case": "last_valid_tick",
+          "expected": "reserve/RESERVED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "unexpected_block"
+        },
+        {
+          "suite": "integrated",
+          "case": "A7_nonce",
+          "expected": "reserve/NONCE_USED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "diagnostic_only"
+        },
+        {
+          "suite": "integrated",
+          "case": "A7_candidate",
+          "expected": "reserve/CANDIDATE_USED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "diagnostic_only"
+        },
+        {
+          "suite": "integrated",
+          "case": "pending",
+          "expected": "reserve/STATE_BLOCKED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "diagnostic_only"
+        },
+        {
+          "suite": "integrated",
+          "case": "A7_nonce_other_target",
+          "expected": "reserve/NONCE_USED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "diagnostic_only"
+        },
+        {
+          "suite": "integrated",
+          "case": "other_target_fresh_nonce",
+          "expected": "reserve/RESERVED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "unexpected_block"
+        },
+        {
+          "suite": "integrated",
+          "case": "A6_policy",
+          "expected": "reserve/VERSION",
+          "actual": "reserve/CAP_TIME",
+          "kind": "diagnostic_only"
+        },
+        {
+          "suite": "integrated",
+          "case": "A6_version",
+          "expected": "reserve/VERSION",
+          "actual": "reserve/CAP_TIME",
+          "kind": "diagnostic_only"
+        },
+        {
+          "suite": "integrated",
+          "case": "stale_state",
+          "expected": "reserve/STATE_STALE",
+          "actual": "reserve/CAP_TIME",
+          "kind": "diagnostic_only"
+        },
+        {
+          "suite": "integrated",
+          "case": "unknown",
+          "expected": "reserve/STATE_BLOCKED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "diagnostic_only"
+        },
+        {
+          "suite": "integrated",
+          "case": "diverged",
+          "expected": "reserve/STATE_BLOCKED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "diagnostic_only"
+        },
+        {
+          "suite": "paired",
+          "case": "original",
+          "expected": "reserve/RESERVED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "unexpected_block"
+        },
+        {
+          "suite": "paired",
+          "case": "run_renewed",
+          "expected": "reserve/RESERVED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "unexpected_block"
+        },
+        {
+          "suite": "paired",
+          "case": "quota_renewed",
+          "expected": "reserve/RESERVED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "unexpected_block"
+        },
+        {
+          "suite": "paired",
+          "case": "target_renewed",
+          "expected": "reserve/RESERVED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "unexpected_block"
+        },
+        {
+          "suite": "paired",
+          "case": "sample_renewed",
+          "expected": "reserve/RESERVED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "unexpected_block"
+        },
+        {
+          "suite": "paired",
+          "case": "age_100",
+          "expected": "reserve/RESERVED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "unexpected_block"
+        },
+        {
+          "suite": "paired",
+          "case": "other_cell_fresh",
+          "expected": "reserve/RESERVED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "unexpected_block"
+        },
+        {
+          "suite": "paired",
+          "case": "next_run_fresh",
+          "expected": "reserve/RESERVED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "unexpected_block"
+        },
+        {
+          "suite": "paired",
+          "case": "ages_during_release",
+          "expected": "reserve/EVIDENCE_TIME",
+          "actual": "reserve/CAP_TIME",
+          "kind": "diagnostic_only"
+        },
+        {
+          "suite": "paired",
+          "case": "policy_changed",
+          "expected": "reserve/VERSION",
+          "actual": "reserve/CAP_TIME",
+          "kind": "diagnostic_only"
+        },
+        {
+          "suite": "paired",
+          "case": "version_changed",
+          "expected": "reserve/VERSION",
+          "actual": "reserve/CAP_TIME",
+          "kind": "diagnostic_only"
+        },
+        {
+          "suite": "paired",
+          "case": "request_repeat",
+          "expected": "reserve/NONCE_USED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "diagnostic_only"
+        },
+        {
+          "suite": "paired",
+          "case": "other_cell_used_nonce",
+          "expected": "reserve/NONCE_USED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "diagnostic_only"
+        },
+        {
+          "suite": "paired",
+          "case": "same_candidate_new_id",
+          "expected": "reserve/CANDIDATE_USED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "diagnostic_only"
+        },
+        {
+          "suite": "paired",
+          "case": "pending",
+          "expected": "reserve/STATE_BLOCKED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "diagnostic_only"
+        },
+        {
+          "suite": "paired",
+          "case": "unknown",
+          "expected": "reserve/STATE_BLOCKED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "diagnostic_only"
+        },
+        {
+          "suite": "paired",
+          "case": "diverged",
+          "expected": "reserve/STATE_BLOCKED",
+          "actual": "reserve/CAP_TIME",
+          "kind": "diagnostic_only"
+        },
+        {
+          "suite": "paired",
+          "case": "lease_boundary",
+          "expected": "reserve/STATE_STALE",
+          "actual": "reserve/CAP_TIME",
+          "kind": "diagnostic_only"
+        },
+        {
+          "suite": "boundary",
+          "case": "since_issue=0",
+          "expected": "RESERVED",
+          "actual": "CAP_TIME",
+          "kind": "unexpected_block"
+        },
+        {
+          "suite": "boundary",
+          "case": "since_issue=1",
+          "expected": "RESERVED",
+          "actual": "CAP_TIME",
+          "kind": "unexpected_block"
+        },
+        {
+          "suite": "boundary",
+          "case": "since_expiry=-1",
+          "expected": "RESERVED",
+          "actual": "CAP_TIME",
+          "kind": "unexpected_block"
+        },
+        {
+          "suite": "boundary",
+          "case": "lifetime=50",
+          "expected": "RESERVED",
+          "actual": "CAP_TIME",
+          "kind": "unexpected_block"
+        },
+        {
+          "suite": "boundary",
+          "case": "since_lease=-1",
+          "expected": "RESERVED",
+          "actual": "CAP_TIME",
+          "kind": "unexpected_block"
+        },
+        {
+          "suite": "boundary",
+          "case": "since_lease=0",
+          "expected": "STATE_STALE",
+          "actual": "CAP_TIME",
+          "kind": "diagnostic_only"
+        },
+        {
+          "suite": "boundary",
+          "case": "since_lease=1",
+          "expected": "STATE_STALE",
+          "actual": "CAP_TIME",
+          "kind": "diagnostic_only"
+        }
+      ]
+    },
+    {
+      "site": "M10",
+      "boundary": "lease_end",
+      "detected_by": [
+        "boundary",
+        "integrated",
+        "paired"
+      ],
+      "differences": [
+        {
+          "suite": "integrated",
+          "case": "stale_state",
+          "expected": "reserve/STATE_STALE",
+          "actual": "reserve/RESERVED",
+          "kind": "unexpected_allow"
+        },
+        {
+          "suite": "paired",
+          "case": "lease_boundary",
+          "expected": "reserve/STATE_STALE",
+          "actual": "reserve/RESERVED",
+          "kind": "unexpected_allow"
+        },
+        {
+          "suite": "boundary",
+          "case": "since_lease=0",
+          "expected": "STATE_STALE",
+          "actual": "RESERVED",
+          "kind": "unexpected_allow"
+        }
+      ]
+    }
+  ]
+}
