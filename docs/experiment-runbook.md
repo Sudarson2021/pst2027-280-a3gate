@@ -1,12 +1,22 @@
 # PST 2027 [280] experiment runbook
 
-**Status on 17 December 2026.** WP1/G1 is complete on the single-cell, single-UE lab bench. The aligned benign R1 run adds three matched E2 transactions and their DU and UE time series. The benign R1 matrix covered 20 directed variants with 20 matched ACKs and 20 sustained DU effects. The acknowledged-divergence evaluation remains open. [G1 evidence](../evidence/wp1/g1_results_20261216.json) · [Aligned R1 evidence](../evidence/wp1/r1_benign_20261217.json) · [Benign matrix](../evidence/wp1/r1_benign_matrix_20261217.json)
+**Status on 18 December 2026.** WP1/G1 is complete on the single-cell, single-UE lab bench. The aligned benign R1 run adds three matched E2 transactions and their DU and UE time series. The benign R1 matrix covered 20 directed variants with 20 matched ACKs and 20 sustained DU effects. The acknowledged-divergence evaluation remains open. [G1 evidence](../evidence/wp1/g1_results_20261216.json) · [Aligned R1 evidence](../evidence/wp1/r1_benign_20261217.json) · [Benign matrix](../evidence/wp1/r1_benign_matrix_20261217.json)
 
-**WP2 holdout 1.** [The frozen rule](../evidence/wp2_holdout_20261217.json) verified 49 of 50 acknowledged commands. Attempt 34 lacked two populated slots in the first scored bin. Run `python3 -IB experiments/audit_wp2.py "$FREEZE_DIR" --attempt 34` on the lab machine with the private freeze directory. Compare logged cell decisions, slots carrying new UE data, timing gaps and traffic. Only the two marked bins determine the frozen verdict. Treat any subsequent threshold sweep as exploratory and retain all runs. G2 remains open.
+### WP2 replication
+
+[Run 1](../evidence/wp2_holdout_20261217.json) verified 49/50. [Run 2](../evidence/wp2_replication_20261218.json) verified 50/50 with the same order and scoring rule after radio recovery. Both audits reproduced the scored bins for command 34. Its first bin in run 1 had 48 populated slots against a minimum of 50. Retain that UNKNOWN and report the two sequences separately.
+
+Run this read-only comparison from the repository root with the two private run directories. It checks the manifests and the recorded verdicts against the published results. It also reports request-to-ACK timing using nearest-rank p95. To replay a specific pair of scored bins, run `python3 -IB experiments/audit_wp2.py "$RUN1" --attempt 34` and repeat with `"$RUN2"`.
+
+```bash
+python3 -IB experiments/compare_wp2.py "$RUN1" "$RUN2"
+```
+
+The 250 ms ACK-relative observation endpoint is fixed. Measure decision time separately for R4. Preserve both sequences and label any threshold sweep exploratory.
 
 **Venue.** Run [280] as a PST 2027 Security-track regular-paper project. The supervisor’s internal dates are **12 March 2027** for the full draft and **8 April 2027** for submission. The official deadline is **10 April 2027**. The regular-paper target is 10 IEEE two-column pages including references and appendices. The CFP requires double-blind review. The conference is 25–27 August in Sheffield. [Official PST CFP](https://pstnet.ca/pst2027/callforpapers.html)
 
-**Current priority.** Report the completed G1 campaign and the aligned benign exhibit at the **18 December 2026** checkpoint. Present the benign R1 variant table and review any acknowledged mismatch with an independent observation at the **8 January** check. Keep the G1 timing sample and the separate benign figure tied to their own evidence.
+**Current priority.** Report G1, the aligned benign R1 exhibit and both WP2 holdouts at the **18 December 2026** checkpoint. For **8 January 2027**, review the three planned scenarios against the response and independent observations. Only a confirmed acknowledged divergence satisfies the outstanding G2 criterion. Keep rejections, missing evidence and synthetic examples separate.
 
 ## 1. WP1 / G1 execution order
 
