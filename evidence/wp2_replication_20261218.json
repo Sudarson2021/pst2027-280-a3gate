@@ -240,6 +240,74 @@
       "verified": 19
     }
   },
+  "exploratory_sensitivity": {
+    "date_utc": "2026-12-18",
+    "source": "Lab console summary from experiments/wp2_sensitivity.py",
+    "source_commit": "4f46db5c505bdc300b3420158d2735b9a1f2fedc",
+    "manifest_sha256": "43acbc9147fc16175646dafd14ed807b3988ac2ccb87a594fc85968be332715e",
+    "commands": 100,
+    "additional_trials": 0,
+    "replay_rows": 900,
+    "frozen_rows_matched": 100,
+    "guard_ms": 50,
+    "bin_ms": 100,
+    "post_guard_tolerances_prbs": [
+      0,
+      1,
+      2
+    ],
+    "frozen_setting": {
+      "window_ms": 200,
+      "tolerance_prbs": 1
+    },
+    "rule": "All consecutive bins after the guard must qualify. Prior-state, coverage, source demand and delivery requirements stay fixed.",
+    "counts_note": "Counts apply separately at each listed tolerance. Changes compare command verdicts with the frozen review.",
+    "per_window": [
+      {
+        "window_ms": 200,
+        "run1": {
+          "VERIFIED": 49,
+          "UNKNOWN": 1,
+          "DIVERGED": 0
+        },
+        "run2": {
+          "VERIFIED": 50,
+          "UNKNOWN": 0,
+          "DIVERGED": 0
+        },
+        "changed_vs_frozen": 0
+      },
+      {
+        "window_ms": 300,
+        "run1": {
+          "VERIFIED": 49,
+          "UNKNOWN": 1,
+          "DIVERGED": 0
+        },
+        "run2": {
+          "VERIFIED": 50,
+          "UNKNOWN": 0,
+          "DIVERGED": 0
+        },
+        "changed_vs_frozen": 0
+      },
+      {
+        "window_ms": 500,
+        "run1": {
+          "VERIFIED": 48,
+          "UNKNOWN": 2,
+          "DIVERGED": 0
+        },
+        "run2": {
+          "VERIFIED": 50,
+          "UNKNOWN": 0,
+          "DIVERGED": 0
+        },
+        "changed_vs_frozen": 1
+      }
+    ],
+    "limits": "These are repeated evaluations of the two benign archives. The summary does not identify the additional UNKNOWN command or its cause. The original reviews remain unchanged."
+  },
   "g2": {
     "fifty_consecutive_verified": true,
     "confirmed_divergence": false,
