@@ -43,6 +43,16 @@ The [pilot design](wp3-paired-pilot.md) defines eight arms, the [fixed schedule]
 )
 ```
 
+### WP7 bounded verification
+
+The [model and scope](wp7-bounded-pilot.md) specify finite P1–P5 checks, 11 model variants and three separate reachability questions. Run the following from the repository root with Java, Python 3 and curl. The wrapper downloads the pinned TLC jar or accepts an absolute TLA_JAR path. It verifies the checksum and keeps the new logs outside the checkout.
+
+```bash
+bash experiments/wp7/reproduce.sh "$HOME/Downloads/ric-graded-assurance/evidence"
+```
+
+Keep the implementation mutation results and the live R1 and R5 observations separate from this pilot.
+
 **Venue.** Run [280] as a PST 2027 Security-track regular-paper project. The supervisor’s internal dates are **12 March 2027** for the full draft and **8 April 2027** for submission. The official deadline is **10 April 2027**. The regular-paper target is 10 IEEE two-column pages including references and appendices. The CFP requires double-blind review. The conference is 25–27 August in Sheffield. [Official PST CFP](https://pstnet.ca/pst2027/callforpapers.html)
 
 **Current priority.** Report G1, the aligned benign R1 exhibit and both WP2 holdouts at the **18 December 2026** checkpoint. For **8 January 2027**, review the three planned scenarios against the response and independent observations. Only a confirmed acknowledged divergence satisfies the outstanding G2 criterion. Keep rejections, missing evidence and synthetic examples separate.

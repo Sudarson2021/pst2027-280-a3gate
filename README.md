@@ -16,6 +16,7 @@ Research progress and experiment preparation for IEEE PST 2027.
 | WP2 benign holdouts | [Run 1](evidence/wp2_holdout_20261217.json) verified 49/50. [Run 2](evidence/wp2_replication_20261218.json) verified 50/50 consecutively. Across the two runs, all 100 requests received ACKs, 99 were VERIFIED and one was UNKNOWN. |
 | WP3 offline checks | [Approval](evidence/wp3_bindings_20261218.json) 10/10, [reservation](evidence/wp3_reservation_20261218.json) 21/21, [worker exit](evidence/wp3_process_exit_20261218.json) 26/26 and [integrated monitor](evidence/wp3_monitor_20261218.json) 38/38. [Reproduce locally](docs/experiment-runbook.md#wp3-offline-reproduction). |
 | WP3 paired pilot | [Eight arms on 32 synthetic cases](docs/wp3-paired-pilot.md). The offline monitor blocked all 24 specified violations and admitted all eight controls. [Per-case results](evidence/wp3_paired_20261218.json) |
+| WP7 formal pilot | [Bounded TLA+ model](docs/wp7-bounded-pilot.md). TLC checked 2,112 distinct states. An external change can remain unobserved at dispatch. [Searches and counterexamples](evidence/wp7/r3_pilot/summary.json) |
 
 ## Next milestone
 

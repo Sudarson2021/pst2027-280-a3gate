@@ -1,0 +1,248 @@
+{
+  "jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "inputs": {
+    "A3Gate.tla": "0c214c50651b8b45fcf7a2fd84d620372dd948028ffc381f8b4b38ef5686f31c",
+    "A3Gate.cfg": "8363fe44af30f2a2ea5a6be92673b6b402fc93eae063e72563840431e7e28e43",
+    "run_tlc.py": "ef539dce8c41fb99753c91004168e4127d3936a5c674b233c4ef66870bd5baf8"
+  },
+  "flags": [
+    "-workers",
+    "1",
+    "-seed",
+    "1",
+    "-fp",
+    "0",
+    "-deadlock"
+  ],
+  "runs": [
+    {
+      "name": "Full",
+      "violated": null,
+      "generated": 9873,
+      "distinct": 2112,
+      "queued": 0,
+      "depth": 16,
+      "steps": null,
+      "actions": [],
+      "wall_ms": 1250
+    },
+    {
+      "name": "NoBinding",
+      "violated": "P1",
+      "generated": 23,
+      "distinct": 20,
+      "queued": 16,
+      "depth": 3,
+      "steps": 2,
+      "actions": [
+        "Reserve",
+        "Dispatch"
+      ],
+      "wall_ms": 1009
+    },
+    {
+      "name": "NoSeparation",
+      "violated": "P2",
+      "generated": 12,
+      "distinct": 10,
+      "queued": 7,
+      "depth": 3,
+      "steps": 2,
+      "actions": [
+        "Reserve",
+        "Dispatch"
+      ],
+      "wall_ms": 857
+    },
+    {
+      "name": "NoGraph",
+      "violated": "P3",
+      "generated": 12,
+      "distinct": 10,
+      "queued": 7,
+      "depth": 3,
+      "steps": 2,
+      "actions": [
+        "Reserve",
+        "Dispatch"
+      ],
+      "wall_ms": 895
+    },
+    {
+      "name": "NoPolicyFence",
+      "violated": "P1",
+      "generated": 72,
+      "distinct": 48,
+      "queued": 35,
+      "depth": 4,
+      "steps": 3,
+      "actions": [
+        "Reserve",
+        "ChangePolicy",
+        "Dispatch"
+      ],
+      "wall_ms": 880
+    },
+    {
+      "name": "NoVersionFence",
+      "violated": "P1",
+      "generated": 77,
+      "distinct": 49,
+      "queued": 35,
+      "depth": 4,
+      "steps": 3,
+      "actions": [
+        "Reserve",
+        "ChangeStateVersion",
+        "Dispatch"
+      ],
+      "wall_ms": 935
+    },
+    {
+      "name": "NoExpiryFence",
+      "violated": "P1",
+      "generated": 254,
+      "distinct": 126,
+      "queued": 80,
+      "depth": 5,
+      "steps": 4,
+      "actions": [
+        "Reserve",
+        "Tick",
+        "Tick",
+        "Dispatch"
+      ],
+      "wall_ms": 958
+    },
+    {
+      "name": "NoAgeFence",
+      "violated": "P3",
+      "generated": 378,
+      "distinct": 175,
+      "queued": 108,
+      "depth": 5,
+      "steps": 4,
+      "actions": [
+        "Reserve",
+        "Tick",
+        "Tick",
+        "Dispatch"
+      ],
+      "wall_ms": 914
+    },
+    {
+      "name": "NoNonce",
+      "violated": "P1",
+      "generated": 237,
+      "distinct": 117,
+      "queued": 75,
+      "depth": 5,
+      "steps": 4,
+      "actions": [
+        "Reserve",
+        "Restart",
+        "CheckedRecovery",
+        "Reserve"
+      ],
+      "wall_ms": 942
+    },
+    {
+      "name": "NoView",
+      "violated": "P5",
+      "generated": 245,
+      "distinct": 125,
+      "queued": 83,
+      "depth": 5,
+      "steps": 4,
+      "actions": [
+        "Reserve",
+        "Restart",
+        "Reserve",
+        "Dispatch"
+      ],
+      "wall_ms": 901
+    },
+    {
+      "name": "ForgetLedger",
+      "violated": "Durable",
+      "generated": 10,
+      "distinct": 10,
+      "queued": 7,
+      "depth": 3,
+      "steps": 2,
+      "actions": [
+        "Reserve",
+        "Restart"
+      ],
+      "wall_ms": 889
+    },
+    {
+      "name": "TrustAck",
+      "violated": "Pending",
+      "generated": 40,
+      "distinct": 28,
+      "queued": 19,
+      "depth": 4,
+      "steps": 3,
+      "actions": [
+        "Reserve",
+        "Dispatch",
+        "Ack"
+      ],
+      "wall_ms": 1020
+    },
+    {
+      "name": "BlindWindow",
+      "violated": "NoGap",
+      "generated": 49,
+      "distinct": 35,
+      "queued": 25,
+      "depth": 4,
+      "steps": 3,
+      "actions": [
+        "Reserve",
+        "Drift",
+        "Dispatch"
+      ],
+      "wall_ms": 945
+    },
+    {
+      "name": "TwoRuns",
+      "violated": "BothNotSent",
+      "generated": 1033,
+      "distinct": 369,
+      "queued": 171,
+      "depth": 7,
+      "steps": 6,
+      "actions": [
+        "Reserve",
+        "Dispatch",
+        "Apply",
+        "Observe",
+        "Reserve",
+        "Dispatch"
+      ],
+      "wall_ms": 1016
+    },
+    {
+      "name": "DoubleSend",
+      "violated": "P4",
+      "generated": 1071,
+      "distinct": 383,
+      "queued": 183,
+      "depth": 7,
+      "steps": 6,
+      "actions": [
+        "Reserve",
+        "Dispatch",
+        "Apply",
+        "Observe",
+        "Reserve",
+        "Dispatch"
+      ],
+      "wall_ms": 1014
+    }
+  ],
+  "log_sha256": "ffe2c4c867ff304188cbf992ce988051955d47aaa51920dfac8ce6678ffd24b3"
+}

@@ -57,8 +57,14 @@ The laptop subsequently confirmed an exact byte match between its original monit
 
 The [schedule and scoring plan](wp3-paired-pilot.md) at `b39b6ff` specify eight permitted controls and 24 cases requiring rejection. The [development run](../evidence/wp3_paired_20261218.json) recorded 256 decisions on those 32 inputs. All eight arms admitted every control. B0 through B4 admitted 23, 22, 21, 17 and 17 of the 24 block cases. The model without graph checks admitted eight, the monitor with masked read-back state admitted four and the unmodified monitor admitted none. All Full reason codes matched. Ten development repetitions produced byte-identical reports on Python 3.12.16, SQLite 3.55.0 and cryptography 50.0.0. Four regression tests checked the paired inputs, decisions, scoring with reversed labels and archived output. No E2 requests were sent.
 
+The laptop reproduced the report byte for byte at `e63136e` using Python 3.12.3, SQLite 3.45.1 and cryptography 41.0.7. Four regression tests passed and ten executions matched. The SHA-256 of the reconstructed ten-report manifest matches the supplied digest `be76463f216f6e247870e81d022a65fb6179dc666c3051bd00ee8aa623cf61b5`. The sample remains 32 paired cases.
+
+### WP7 bounded model pilot
+
+The [bounded protocol](wp7-bounded-pilot.md) at `dad773a` passed the encoded P1–P5 checks and three auxiliary invariants in 2,112 distinct states. All 11 selected model changes triggered their expected invariant. Three separate probes cover an unobserved external change, successful dispatch by both owners and duplicate dispatch without nonce enforcement. Two development repeats matched the archived counts and action traces. The observation gap is a model result only.
+
 ## Next checkpoint
 
-Reproduce the paired report on the laptop. Next, check the bounded state model against reservation, restart, version change and delayed observation. The wider R2 comparison, mutation coverage and observed R5 containment remain open. The current fixture uses fixed schemas and a logical clock. Its 100 ms evidence age and 50 ms capability lifetime are test inputs only. Full graph handling, general canonicalisation, credential isolation and E2 dispatch remain open.
+Reproduce the WP7 report on the laptop. Map release checks to the restricted adapter and define the implementation mutation denominator before scoring it. The wider R2 comparison, mutation coverage and observed R5 containment remain open. The current fixture uses fixed schemas and a logical clock. Its 100 ms evidence age and 50 ms capability lifetime are test inputs only. Full graph handling, general canonicalisation, credential isolation and E2 dispatch remain open.
 
 For each planned R1 scenario, record the E2 response, evidence quality and independently observed outcome. G2 remains open pending a confirmed acknowledged divergence. Keep rejections and insufficient observations separate.

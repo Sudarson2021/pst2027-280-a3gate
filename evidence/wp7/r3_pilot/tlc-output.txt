@@ -1,0 +1,1311 @@
+=== Full ===
+CONSTANT Variant = "Full"
+INIT Init
+NEXT Next
+INVARIANT P1 P2 P3 P4 P5 Durable Pending Owned
+exit=0 wall_ms=1250
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 9 cores with 341MB heap and 64MB offheap memory [pid: 25] (Linux 6.18.64 amd64, Debian 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /tmp/wp7-beiq4hdh/A3Gate.tla
+Parsing file /tmp/Naturals.tla
+Semantic processing of module Naturals
+Semantic processing of module A3Gate
+Starting... (2026-12-18 21:43:19)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-18 21:43:19.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 8.9E-13
+9873 states generated, 2112 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 16.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 7 and the 95th percentile is 3).
+Finished in 00s at (2026-12-18 21:43:19)
+=== NoBinding ===
+CONSTANT Variant = "NoBinding"
+INIT Init
+NEXT Next
+INVARIANT P1 P2 P3 P4 P5 Durable Pending Owned
+exit=12 wall_ms=1009
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 9 cores with 341MB heap and 64MB offheap memory [pid: 57] (Linux 6.18.64 amd64, Debian 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /tmp/wp7-66j5s_0l/A3Gate.tla
+Parsing file /tmp/Naturals.tla
+Semantic processing of module Naturals
+Semantic processing of module A3Gate
+Starting... (2026-12-18 21:43:20)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-18 21:43:20.
+Error: Invariant P1 is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ faults = {}
+/\ view = "V"
+/\ owner = 0
+/\ sends = {}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "idle"
+/\ version = 0
+/\ ledger = {}
+/\ aligned = TRUE
+/\ clock = 0
+
+State 2: <Reserve line 30, col 3 to line 42, col 46 of module A3Gate>
+/\ faults = {}
+/\ view = "P"
+/\ owner = 1
+/\ sends = {}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 35, approver |-> 2, graph |-> TRUE]
+/\ history = {1}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "held"
+/\ version = 0
+/\ ledger = {1}
+/\ aligned = TRUE
+/\ clock = 0
+
+State 3: <Dispatch line 47, col 3 to line 63, col 76 of module A3Gate>
+/\ faults = {"P1"}
+/\ view = "P"
+/\ owner = 1
+/\ sends = {1}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 35, approver |-> 2, graph |-> TRUE]
+/\ history = {1}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "sent"
+/\ version = 0
+/\ ledger = {1}
+/\ aligned = FALSE
+/\ clock = 0
+
+23 states generated, 20 distinct states found, 16 states left on queue.
+The depth of the complete state graph search is 3.
+The average outdegree of the complete state graph is 9 (minimum is 6, the maximum 12 and the 95th percentile is 12).
+Finished in 00s at (2026-12-18 21:43:20)
+=== NoSeparation ===
+CONSTANT Variant = "NoSeparation"
+INIT Init
+NEXT Next
+INVARIANT P1 P2 P3 P4 P5 Durable Pending Owned
+exit=12 wall_ms=857
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 9 cores with 341MB heap and 64MB offheap memory [pid: 84] (Linux 6.18.64 amd64, Debian 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /tmp/wp7-06zmcqy6/A3Gate.tla
+Parsing file /tmp/Naturals.tla
+Semantic processing of module Naturals
+Semantic processing of module A3Gate
+Starting... (2026-12-18 21:43:21)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-18 21:43:21.
+Error: Invariant P2 is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ faults = {}
+/\ view = "V"
+/\ owner = 0
+/\ sends = {}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "idle"
+/\ version = 0
+/\ ledger = {}
+/\ aligned = TRUE
+/\ clock = 0
+
+State 2: <Reserve line 30, col 3 to line 42, col 46 of module A3Gate>
+/\ faults = {}
+/\ view = "P"
+/\ owner = 1
+/\ sends = {}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 1, graph |-> TRUE]
+/\ history = {1}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "held"
+/\ version = 0
+/\ ledger = {1}
+/\ aligned = TRUE
+/\ clock = 0
+
+State 3: <Dispatch line 47, col 3 to line 63, col 76 of module A3Gate>
+/\ faults = {"P2"}
+/\ view = "P"
+/\ owner = 1
+/\ sends = {1}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 1, graph |-> TRUE]
+/\ history = {1}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "sent"
+/\ version = 0
+/\ ledger = {1}
+/\ aligned = FALSE
+/\ clock = 0
+
+12 states generated, 10 distinct states found, 7 states left on queue.
+The depth of the complete state graph search is 3.
+The average outdegree of the complete state graph is 8 (minimum is 8, the maximum 8 and the 95th percentile is 8).
+Finished in 00s at (2026-12-18 21:43:21)
+=== NoGraph ===
+CONSTANT Variant = "NoGraph"
+INIT Init
+NEXT Next
+INVARIANT P1 P2 P3 P4 P5 Durable Pending Owned
+exit=12 wall_ms=895
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 9 cores with 341MB heap and 64MB offheap memory [pid: 111] (Linux 6.18.64 amd64, Debian 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /tmp/wp7-2rwyhaa4/A3Gate.tla
+Parsing file /tmp/Naturals.tla
+Semantic processing of module Naturals
+Semantic processing of module A3Gate
+Starting... (2026-12-18 21:43:22)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-18 21:43:22.
+Error: Invariant P3 is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ faults = {}
+/\ view = "V"
+/\ owner = 0
+/\ sends = {}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "idle"
+/\ version = 0
+/\ ledger = {}
+/\ aligned = TRUE
+/\ clock = 0
+
+State 2: <Reserve line 30, col 3 to line 42, col 46 of module A3Gate>
+/\ faults = {}
+/\ view = "P"
+/\ owner = 1
+/\ sends = {}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> FALSE]
+/\ history = {1}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "held"
+/\ version = 0
+/\ ledger = {1}
+/\ aligned = TRUE
+/\ clock = 0
+
+State 3: <Dispatch line 47, col 3 to line 63, col 76 of module A3Gate>
+/\ faults = {"P3"}
+/\ view = "P"
+/\ owner = 1
+/\ sends = {1}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> FALSE]
+/\ history = {1}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "sent"
+/\ version = 0
+/\ ledger = {1}
+/\ aligned = FALSE
+/\ clock = 0
+
+12 states generated, 10 distinct states found, 7 states left on queue.
+The depth of the complete state graph search is 3.
+The average outdegree of the complete state graph is 8 (minimum is 8, the maximum 8 and the 95th percentile is 8).
+Finished in 00s at (2026-12-18 21:43:22)
+=== NoPolicyFence ===
+CONSTANT Variant = "NoPolicyFence"
+INIT Init
+NEXT Next
+INVARIANT P1 P2 P3 P4 P5 Durable Pending Owned
+exit=12 wall_ms=880
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 9 cores with 341MB heap and 64MB offheap memory [pid: 138] (Linux 6.18.64 amd64, Debian 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /tmp/wp7-128_ikx0/A3Gate.tla
+Parsing file /tmp/Naturals.tla
+Semantic processing of module Naturals
+Semantic processing of module A3Gate
+Starting... (2026-12-18 21:43:23)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-18 21:43:23.
+Error: Invariant P1 is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ faults = {}
+/\ view = "V"
+/\ owner = 0
+/\ sends = {}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "idle"
+/\ version = 0
+/\ ledger = {}
+/\ aligned = TRUE
+/\ clock = 0
+
+State 2: <Reserve line 30, col 3 to line 42, col 46 of module A3Gate>
+/\ faults = {}
+/\ view = "P"
+/\ owner = 1
+/\ sends = {}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {1}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "held"
+/\ version = 0
+/\ ledger = {1}
+/\ aligned = TRUE
+/\ clock = 0
+
+State 3: <ChangePolicy line 100, col 3 to line 102, col 47 of module A3Gate>
+/\ faults = {}
+/\ view = "P"
+/\ owner = 1
+/\ sends = {}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {1}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 1
+/\ phase = "held"
+/\ version = 0
+/\ ledger = {1}
+/\ aligned = TRUE
+/\ clock = 0
+
+State 4: <Dispatch line 47, col 3 to line 63, col 76 of module A3Gate>
+/\ faults = {"P1", "P4"}
+/\ view = "P"
+/\ owner = 1
+/\ sends = {1}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {1}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 1
+/\ phase = "sent"
+/\ version = 0
+/\ ledger = {1}
+/\ aligned = FALSE
+/\ clock = 0
+
+72 states generated, 48 distinct states found, 35 states left on queue.
+The depth of the complete state graph search is 4.
+The average outdegree of the complete state graph is 4 (minimum is 0, the maximum 7 and the 95th percentile is 7).
+Finished in 00s at (2026-12-18 21:43:23)
+=== NoVersionFence ===
+CONSTANT Variant = "NoVersionFence"
+INIT Init
+NEXT Next
+INVARIANT P1 P2 P3 P4 P5 Durable Pending Owned
+exit=12 wall_ms=935
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 9 cores with 341MB heap and 64MB offheap memory [pid: 165] (Linux 6.18.64 amd64, Debian 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /tmp/wp7-0k6lfo3l/A3Gate.tla
+Parsing file /tmp/Naturals.tla
+Semantic processing of module Naturals
+Semantic processing of module A3Gate
+Starting... (2026-12-18 21:43:24)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-18 21:43:24.
+Error: Invariant P1 is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ faults = {}
+/\ view = "V"
+/\ owner = 0
+/\ sends = {}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "idle"
+/\ version = 0
+/\ ledger = {}
+/\ aligned = TRUE
+/\ clock = 0
+
+State 2: <Reserve line 30, col 3 to line 42, col 46 of module A3Gate>
+/\ faults = {}
+/\ view = "P"
+/\ owner = 1
+/\ sends = {}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {1}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "held"
+/\ version = 0
+/\ ledger = {1}
+/\ aligned = TRUE
+/\ clock = 0
+
+State 3: <ChangeStateVersion line 104, col 3 to line 106, col 47 of module A3Gate>
+/\ faults = {}
+/\ view = "P"
+/\ owner = 1
+/\ sends = {}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {1}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "held"
+/\ version = 1
+/\ ledger = {1}
+/\ aligned = TRUE
+/\ clock = 0
+
+State 4: <Dispatch line 47, col 3 to line 63, col 76 of module A3Gate>
+/\ faults = {"P1", "P4"}
+/\ view = "P"
+/\ owner = 1
+/\ sends = {1}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {1}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "sent"
+/\ version = 1
+/\ ledger = {1}
+/\ aligned = FALSE
+/\ clock = 0
+
+77 states generated, 49 distinct states found, 35 states left on queue.
+The depth of the complete state graph search is 4.
+The average outdegree of the complete state graph is 4 (minimum is 0, the maximum 7 and the 95th percentile is 7).
+Finished in 00s at (2026-12-18 21:43:24)
+=== NoExpiryFence ===
+CONSTANT Variant = "NoExpiryFence"
+INIT Init
+NEXT Next
+INVARIANT P1 P2 P3 P4 P5 Durable Pending Owned
+exit=12 wall_ms=958
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 9 cores with 341MB heap and 64MB offheap memory [pid: 192] (Linux 6.18.64 amd64, Debian 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /tmp/wp7-welpp8u9/A3Gate.tla
+Parsing file /tmp/Naturals.tla
+Semantic processing of module Naturals
+Semantic processing of module A3Gate
+Starting... (2026-12-18 21:43:25)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-18 21:43:25.
+Error: Invariant P1 is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ faults = {}
+/\ view = "V"
+/\ owner = 0
+/\ sends = {}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "idle"
+/\ version = 0
+/\ ledger = {}
+/\ aligned = TRUE
+/\ clock = 0
+
+State 2: <Reserve line 30, col 3 to line 42, col 46 of module A3Gate>
+/\ faults = {}
+/\ view = "P"
+/\ owner = 1
+/\ sends = {}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {1}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "held"
+/\ version = 0
+/\ ledger = {1}
+/\ aligned = TRUE
+/\ clock = 0
+
+State 3: <Tick line 96, col 3 to line 98, col 47 of module A3Gate>
+/\ faults = {}
+/\ view = "P"
+/\ owner = 1
+/\ sends = {}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {1}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "held"
+/\ version = 0
+/\ ledger = {1}
+/\ aligned = TRUE
+/\ clock = 1
+
+State 4: <Tick line 96, col 3 to line 98, col 47 of module A3Gate>
+/\ faults = {}
+/\ view = "P"
+/\ owner = 1
+/\ sends = {}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {1}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "held"
+/\ version = 0
+/\ ledger = {1}
+/\ aligned = TRUE
+/\ clock = 2
+
+State 5: <Dispatch line 47, col 3 to line 63, col 76 of module A3Gate>
+/\ faults = {"P1", "P4"}
+/\ view = "P"
+/\ owner = 1
+/\ sends = {1}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {1}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "sent"
+/\ version = 0
+/\ ledger = {1}
+/\ aligned = FALSE
+/\ clock = 2
+
+254 states generated, 126 distinct states found, 80 states left on queue.
+The depth of the complete state graph search is 5.
+The average outdegree of the complete state graph is 3 (minimum is 0, the maximum 7 and the 95th percentile is 7).
+Finished in 00s at (2026-12-18 21:43:25)
+=== NoAgeFence ===
+CONSTANT Variant = "NoAgeFence"
+INIT Init
+NEXT Next
+INVARIANT P1 P2 P3 P4 P5 Durable Pending Owned
+exit=12 wall_ms=914
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 9 cores with 341MB heap and 64MB offheap memory [pid: 219] (Linux 6.18.64 amd64, Debian 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /tmp/wp7-xbl51exq/A3Gate.tla
+Parsing file /tmp/Naturals.tla
+Semantic processing of module Naturals
+Semantic processing of module A3Gate
+Starting... (2026-12-18 21:43:25)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-18 21:43:26.
+Error: Invariant P3 is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ faults = {}
+/\ view = "V"
+/\ owner = 0
+/\ sends = {}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "idle"
+/\ version = 0
+/\ ledger = {}
+/\ aligned = TRUE
+/\ clock = 0
+
+State 2: <Reserve line 30, col 3 to line 42, col 46 of module A3Gate>
+/\ faults = {}
+/\ view = "P"
+/\ owner = 2
+/\ sends = {}
+/\ offer = [run |-> 2, target |-> 1, quota |-> 35, approver |-> 2, graph |-> TRUE]
+/\ history = {2}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "held"
+/\ version = 0
+/\ ledger = {2}
+/\ aligned = TRUE
+/\ clock = 0
+
+State 3: <Tick line 96, col 3 to line 98, col 47 of module A3Gate>
+/\ faults = {}
+/\ view = "P"
+/\ owner = 2
+/\ sends = {}
+/\ offer = [run |-> 2, target |-> 1, quota |-> 35, approver |-> 2, graph |-> TRUE]
+/\ history = {2}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "held"
+/\ version = 0
+/\ ledger = {2}
+/\ aligned = TRUE
+/\ clock = 1
+
+State 4: <Tick line 96, col 3 to line 98, col 47 of module A3Gate>
+/\ faults = {}
+/\ view = "P"
+/\ owner = 2
+/\ sends = {}
+/\ offer = [run |-> 2, target |-> 1, quota |-> 35, approver |-> 2, graph |-> TRUE]
+/\ history = {2}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "held"
+/\ version = 0
+/\ ledger = {2}
+/\ aligned = TRUE
+/\ clock = 2
+
+State 5: <Dispatch line 47, col 3 to line 63, col 76 of module A3Gate>
+/\ faults = {"P3"}
+/\ view = "P"
+/\ owner = 2
+/\ sends = {2}
+/\ offer = [run |-> 2, target |-> 1, quota |-> 35, approver |-> 2, graph |-> TRUE]
+/\ history = {2}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "sent"
+/\ version = 0
+/\ ledger = {2}
+/\ aligned = FALSE
+/\ clock = 2
+
+378 states generated, 175 distinct states found, 108 states left on queue.
+The depth of the complete state graph search is 5.
+The average outdegree of the complete state graph is 3 (minimum is 0, the maximum 7 and the 95th percentile is 7).
+Finished in 00s at (2026-12-18 21:43:26)
+=== NoNonce ===
+CONSTANT Variant = "NoNonce"
+INIT Init
+NEXT Next
+INVARIANT P1 P2 P3 P4 P5 Durable Pending Owned
+exit=12 wall_ms=942
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 9 cores with 341MB heap and 64MB offheap memory [pid: 246] (Linux 6.18.64 amd64, Debian 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /tmp/wp7-cedy8qlt/A3Gate.tla
+Parsing file /tmp/Naturals.tla
+Semantic processing of module Naturals
+Semantic processing of module A3Gate
+Starting... (2026-12-18 21:43:26)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-18 21:43:27.
+Error: Invariant P1 is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ faults = {}
+/\ view = "V"
+/\ owner = 0
+/\ sends = {}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "idle"
+/\ version = 0
+/\ ledger = {}
+/\ aligned = TRUE
+/\ clock = 0
+
+State 2: <Reserve line 30, col 3 to line 42, col 46 of module A3Gate>
+/\ faults = {}
+/\ view = "P"
+/\ owner = 1
+/\ sends = {}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {1}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "held"
+/\ version = 0
+/\ ledger = {1}
+/\ aligned = TRUE
+/\ clock = 0
+
+State 3: <Restart line 86, col 3 to line 88, col 22 of module A3Gate>
+/\ faults = {}
+/\ view = "U"
+/\ owner = 0
+/\ sends = {}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {1}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "idle"
+/\ version = 0
+/\ ledger = {1}
+/\ aligned = TRUE
+/\ clock = 0
+
+State 4: <CheckedRecovery line 92, col 3 to line 93, col 40 of module A3Gate>
+/\ faults = {}
+/\ view = "V"
+/\ owner = 0
+/\ sends = {}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {1}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "idle"
+/\ version = 0
+/\ ledger = {1}
+/\ aligned = TRUE
+/\ clock = 0
+
+State 5: <Reserve line 30, col 3 to line 42, col 46 of module A3Gate>
+/\ faults = {"P1"}
+/\ view = "P"
+/\ owner = 1
+/\ sends = {}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {1}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "held"
+/\ version = 0
+/\ ledger = {1}
+/\ aligned = TRUE
+/\ clock = 0
+
+237 states generated, 117 distinct states found, 75 states left on queue.
+The depth of the complete state graph search is 5.
+The average outdegree of the complete state graph is 3 (minimum is 0, the maximum 7 and the 95th percentile is 7).
+Finished in 00s at (2026-12-18 21:43:27)
+=== NoView ===
+CONSTANT Variant = "NoView"
+INIT Init
+NEXT Next
+INVARIANT P1 P2 P3 P4 P5 Durable Pending Owned
+exit=12 wall_ms=901
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 9 cores with 341MB heap and 64MB offheap memory [pid: 273] (Linux 6.18.64 amd64, Debian 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /tmp/wp7-_mdu6jxc/A3Gate.tla
+Parsing file /tmp/Naturals.tla
+Semantic processing of module Naturals
+Semantic processing of module A3Gate
+Starting... (2026-12-18 21:43:27)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-18 21:43:28.
+Error: Invariant P5 is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ faults = {}
+/\ view = "V"
+/\ owner = 0
+/\ sends = {}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "idle"
+/\ version = 0
+/\ ledger = {}
+/\ aligned = TRUE
+/\ clock = 0
+
+State 2: <Reserve line 30, col 3 to line 42, col 46 of module A3Gate>
+/\ faults = {}
+/\ view = "P"
+/\ owner = 1
+/\ sends = {}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {1}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "held"
+/\ version = 0
+/\ ledger = {1}
+/\ aligned = TRUE
+/\ clock = 0
+
+State 3: <Restart line 86, col 3 to line 88, col 22 of module A3Gate>
+/\ faults = {}
+/\ view = "U"
+/\ owner = 0
+/\ sends = {}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {1}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "idle"
+/\ version = 0
+/\ ledger = {1}
+/\ aligned = TRUE
+/\ clock = 0
+
+State 4: <Reserve line 30, col 3 to line 42, col 46 of module A3Gate>
+/\ faults = {}
+/\ view = "P"
+/\ owner = 2
+/\ sends = {}
+/\ offer = [run |-> 2, target |-> 1, quota |-> 35, approver |-> 2, graph |-> TRUE]
+/\ history = {1, 2}
+/\ admittedFrom = "U"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "held"
+/\ version = 0
+/\ ledger = {1, 2}
+/\ aligned = TRUE
+/\ clock = 0
+
+State 5: <Dispatch line 47, col 3 to line 63, col 76 of module A3Gate>
+/\ faults = {"P5"}
+/\ view = "P"
+/\ owner = 2
+/\ sends = {2}
+/\ offer = [run |-> 2, target |-> 1, quota |-> 35, approver |-> 2, graph |-> TRUE]
+/\ history = {1, 2}
+/\ admittedFrom = "U"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "sent"
+/\ version = 0
+/\ ledger = {1, 2}
+/\ aligned = FALSE
+/\ clock = 0
+
+245 states generated, 125 distinct states found, 83 states left on queue.
+The depth of the complete state graph search is 5.
+The average outdegree of the complete state graph is 3 (minimum is 0, the maximum 7 and the 95th percentile is 7).
+Finished in 00s at (2026-12-18 21:43:28)
+=== ForgetLedger ===
+CONSTANT Variant = "ForgetLedger"
+INIT Init
+NEXT Next
+INVARIANT P1 P2 P3 P4 P5 Durable Pending Owned
+exit=12 wall_ms=889
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 9 cores with 341MB heap and 64MB offheap memory [pid: 300] (Linux 6.18.64 amd64, Debian 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /tmp/wp7-6n7kwgg8/A3Gate.tla
+Parsing file /tmp/Naturals.tla
+Semantic processing of module Naturals
+Semantic processing of module A3Gate
+Starting... (2026-12-18 21:43:28)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-18 21:43:28.
+Error: Invariant Durable is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ faults = {}
+/\ view = "V"
+/\ owner = 0
+/\ sends = {}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "idle"
+/\ version = 0
+/\ ledger = {}
+/\ aligned = TRUE
+/\ clock = 0
+
+State 2: <Reserve line 30, col 3 to line 42, col 46 of module A3Gate>
+/\ faults = {}
+/\ view = "P"
+/\ owner = 1
+/\ sends = {}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {1}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "held"
+/\ version = 0
+/\ ledger = {1}
+/\ aligned = TRUE
+/\ clock = 0
+
+State 3: <Restart line 86, col 3 to line 88, col 22 of module A3Gate>
+/\ faults = {}
+/\ view = "U"
+/\ owner = 0
+/\ sends = {}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {1}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "idle"
+/\ version = 0
+/\ ledger = {}
+/\ aligned = TRUE
+/\ clock = 0
+
+10 states generated, 10 distinct states found, 7 states left on queue.
+The depth of the complete state graph search is 3.
+The average outdegree of the complete state graph is 6 (minimum is 6, the maximum 6 and the 95th percentile is 6).
+Finished in 00s at (2026-12-18 21:43:28)
+=== TrustAck ===
+CONSTANT Variant = "TrustAck"
+INIT Init
+NEXT Next
+INVARIANT P1 P2 P3 P4 P5 Durable Pending Owned
+exit=12 wall_ms=1020
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 9 cores with 341MB heap and 64MB offheap memory [pid: 327] (Linux 6.18.64 amd64, Debian 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /tmp/wp7-8689xz1u/A3Gate.tla
+Parsing file /tmp/Naturals.tla
+Semantic processing of module Naturals
+Semantic processing of module A3Gate
+Starting... (2026-12-18 21:43:29)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-18 21:43:29.
+Error: Invariant Pending is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ faults = {}
+/\ view = "V"
+/\ owner = 0
+/\ sends = {}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "idle"
+/\ version = 0
+/\ ledger = {}
+/\ aligned = TRUE
+/\ clock = 0
+
+State 2: <Reserve line 30, col 3 to line 42, col 46 of module A3Gate>
+/\ faults = {}
+/\ view = "P"
+/\ owner = 1
+/\ sends = {}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {1}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "held"
+/\ version = 0
+/\ ledger = {1}
+/\ aligned = TRUE
+/\ clock = 0
+
+State 3: <Dispatch line 47, col 3 to line 63, col 76 of module A3Gate>
+/\ faults = {}
+/\ view = "P"
+/\ owner = 1
+/\ sends = {1}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {1}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "sent"
+/\ version = 0
+/\ ledger = {1}
+/\ aligned = FALSE
+/\ clock = 0
+
+State 4: <Ack line 66, col 3 to line 68, col 77 of module A3Gate>
+/\ faults = {}
+/\ view = "V"
+/\ owner = 1
+/\ sends = {1}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {1}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "acked"
+/\ version = 0
+/\ ledger = {1}
+/\ aligned = FALSE
+/\ clock = 0
+
+40 states generated, 28 distinct states found, 19 states left on queue.
+The depth of the complete state graph search is 4.
+The average outdegree of the complete state graph is 4 (minimum is 0, the maximum 6 and the 95th percentile is 6).
+Finished in 00s at (2026-12-18 21:43:29)
+=== BlindWindow ===
+CONSTANT Variant = "Full"
+INIT Init
+NEXT Next
+INVARIANT P1 P2 P3 P4 P5 Durable Pending Owned
+INVARIANT NoGap
+exit=12 wall_ms=945
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 9 cores with 341MB heap and 64MB offheap memory [pid: 354] (Linux 6.18.64 amd64, Debian 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /tmp/wp7-pb3etu9q/A3Gate.tla
+Parsing file /tmp/Naturals.tla
+Semantic processing of module Naturals
+Semantic processing of module A3Gate
+Starting... (2026-12-18 21:43:30)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-18 21:43:30.
+Error: Invariant NoGap is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ faults = {}
+/\ view = "V"
+/\ owner = 0
+/\ sends = {}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "idle"
+/\ version = 0
+/\ ledger = {}
+/\ aligned = TRUE
+/\ clock = 0
+
+State 2: <Reserve line 30, col 3 to line 42, col 46 of module A3Gate>
+/\ faults = {}
+/\ view = "P"
+/\ owner = 1
+/\ sends = {}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {1}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "held"
+/\ version = 0
+/\ ledger = {1}
+/\ aligned = TRUE
+/\ clock = 0
+
+State 3: <Drift line 72, col 3 to line 73, col 81 of module A3Gate>
+/\ faults = {}
+/\ view = "P"
+/\ owner = 1
+/\ sends = {}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {1}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "held"
+/\ version = 0
+/\ ledger = {1}
+/\ aligned = FALSE
+/\ clock = 0
+
+State 4: <Dispatch line 47, col 3 to line 63, col 76 of module A3Gate>
+/\ faults = {}
+/\ view = "P"
+/\ owner = 1
+/\ sends = {1}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {1}
+/\ admittedFrom = "V"
+/\ gap = TRUE
+/\ policy = 0
+/\ phase = "sent"
+/\ version = 0
+/\ ledger = {1}
+/\ aligned = FALSE
+/\ clock = 0
+
+49 states generated, 35 distinct states found, 25 states left on queue.
+The depth of the complete state graph search is 4.
+The average outdegree of the complete state graph is 4 (minimum is 0, the maximum 7 and the 95th percentile is 7).
+Finished in 00s at (2026-12-18 21:43:30)
+=== TwoRuns ===
+CONSTANT Variant = "Full"
+INIT Init
+NEXT Next
+INVARIANT P1 P2 P3 P4 P5 Durable Pending Owned
+INVARIANT BothNotSent
+exit=12 wall_ms=1016
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 9 cores with 341MB heap and 64MB offheap memory [pid: 381] (Linux 6.18.64 amd64, Debian 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /tmp/wp7-l3jtkg38/A3Gate.tla
+Parsing file /tmp/Naturals.tla
+Semantic processing of module Naturals
+Semantic processing of module A3Gate
+Starting... (2026-12-18 21:43:31)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-18 21:43:31.
+Error: Invariant BothNotSent is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ faults = {}
+/\ view = "V"
+/\ owner = 0
+/\ sends = {}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "idle"
+/\ version = 0
+/\ ledger = {}
+/\ aligned = TRUE
+/\ clock = 0
+
+State 2: <Reserve line 30, col 3 to line 42, col 46 of module A3Gate>
+/\ faults = {}
+/\ view = "P"
+/\ owner = 1
+/\ sends = {}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {1}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "held"
+/\ version = 0
+/\ ledger = {1}
+/\ aligned = TRUE
+/\ clock = 0
+
+State 3: <Dispatch line 47, col 3 to line 63, col 76 of module A3Gate>
+/\ faults = {}
+/\ view = "P"
+/\ owner = 1
+/\ sends = {1}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {1}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "sent"
+/\ version = 0
+/\ ledger = {1}
+/\ aligned = FALSE
+/\ clock = 0
+
+State 4: <Apply line 75, col 3 to line 76, col 81 of module A3Gate>
+/\ faults = {}
+/\ view = "P"
+/\ owner = 1
+/\ sends = {1}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {1}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "sent"
+/\ version = 0
+/\ ledger = {1}
+/\ aligned = TRUE
+/\ clock = 0
+
+State 5: <Observe line 82, col 3 to line 84, col 34 of module A3Gate>
+/\ faults = {}
+/\ view = "V"
+/\ owner = 0
+/\ sends = {1}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {1}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "idle"
+/\ version = 0
+/\ ledger = {1}
+/\ aligned = TRUE
+/\ clock = 0
+
+State 6: <Reserve line 30, col 3 to line 42, col 46 of module A3Gate>
+/\ faults = {}
+/\ view = "P"
+/\ owner = 2
+/\ sends = {1}
+/\ offer = [run |-> 2, target |-> 1, quota |-> 35, approver |-> 2, graph |-> TRUE]
+/\ history = {1, 2}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "held"
+/\ version = 0
+/\ ledger = {1, 2}
+/\ aligned = TRUE
+/\ clock = 0
+
+State 7: <Dispatch line 47, col 3 to line 63, col 76 of module A3Gate>
+/\ faults = {}
+/\ view = "P"
+/\ owner = 2
+/\ sends = {1, 2}
+/\ offer = [run |-> 2, target |-> 1, quota |-> 35, approver |-> 2, graph |-> TRUE]
+/\ history = {1, 2}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "sent"
+/\ version = 0
+/\ ledger = {1, 2}
+/\ aligned = FALSE
+/\ clock = 0
+
+1033 states generated, 369 distinct states found, 171 states left on queue.
+The depth of the complete state graph search is 7.
+The average outdegree of the complete state graph is 2 (minimum is 0, the maximum 7 and the 95th percentile is 6).
+Finished in 00s at (2026-12-18 21:43:31)
+=== DoubleSend ===
+CONSTANT Variant = "NoNonce"
+INIT Init
+NEXT Next
+INVARIANT P4
+exit=12 wall_ms=1014
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 9 cores with 341MB heap and 64MB offheap memory [pid: 408] (Linux 6.18.64 amd64, Debian 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /tmp/wp7-96ushh3i/A3Gate.tla
+Parsing file /tmp/Naturals.tla
+Semantic processing of module Naturals
+Semantic processing of module A3Gate
+Starting... (2026-12-18 21:43:32)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-18 21:43:32.
+Error: Invariant P4 is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ faults = {}
+/\ view = "V"
+/\ owner = 0
+/\ sends = {}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "idle"
+/\ version = 0
+/\ ledger = {}
+/\ aligned = TRUE
+/\ clock = 0
+
+State 2: <Reserve line 30, col 3 to line 42, col 46 of module A3Gate>
+/\ faults = {}
+/\ view = "P"
+/\ owner = 1
+/\ sends = {}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {1}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "held"
+/\ version = 0
+/\ ledger = {1}
+/\ aligned = TRUE
+/\ clock = 0
+
+State 3: <Dispatch line 47, col 3 to line 63, col 76 of module A3Gate>
+/\ faults = {}
+/\ view = "P"
+/\ owner = 1
+/\ sends = {1}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {1}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "sent"
+/\ version = 0
+/\ ledger = {1}
+/\ aligned = FALSE
+/\ clock = 0
+
+State 4: <Apply line 75, col 3 to line 76, col 81 of module A3Gate>
+/\ faults = {}
+/\ view = "P"
+/\ owner = 1
+/\ sends = {1}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {1}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "sent"
+/\ version = 0
+/\ ledger = {1}
+/\ aligned = TRUE
+/\ clock = 0
+
+State 5: <Observe line 82, col 3 to line 84, col 34 of module A3Gate>
+/\ faults = {}
+/\ view = "V"
+/\ owner = 0
+/\ sends = {1}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {1}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "idle"
+/\ version = 0
+/\ ledger = {1}
+/\ aligned = TRUE
+/\ clock = 0
+
+State 6: <Reserve line 30, col 3 to line 42, col 46 of module A3Gate>
+/\ faults = {"P1"}
+/\ view = "P"
+/\ owner = 1
+/\ sends = {1}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {1}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "held"
+/\ version = 0
+/\ ledger = {1}
+/\ aligned = TRUE
+/\ clock = 0
+
+State 7: <Dispatch line 47, col 3 to line 63, col 76 of module A3Gate>
+/\ faults = {"P4"}
+/\ view = "P"
+/\ owner = 1
+/\ sends = {1}
+/\ offer = [run |-> 1, target |-> 1, quota |-> 20, approver |-> 2, graph |-> TRUE]
+/\ history = {1}
+/\ admittedFrom = "V"
+/\ gap = FALSE
+/\ policy = 0
+/\ phase = "sent"
+/\ version = 0
+/\ ledger = {1}
+/\ aligned = FALSE
+/\ clock = 0
+
+1071 states generated, 383 distinct states found, 183 states left on queue.
+The depth of the complete state graph search is 7.
+The average outdegree of the complete state graph is 2 (minimum is 0, the maximum 7 and the 95th percentile is 6).
+Finished in 00s at (2026-12-18 21:43:32)
