@@ -1,0 +1,198 @@
+{
+  "scope": "Synthetic local reservation only. No live dispatch or crash test.",
+  "script_sha256": "0d6ee6e5a9cccb8f348fea4672f9ae06ee7ea9482a83931e28f137523436bbd6",
+  "approval_script_sha256": "049ede4596f47eb4a5a3dad1b4a790603af2b875cff4e0e3e556ddd697b55339",
+  "python": "3.12.3",
+  "sqlite": "3.45.1",
+  "cryptography": "41.0.7",
+  "checks": [
+    {
+      "test": "A1_approval",
+      "expected": "BAD_APPROVAL",
+      "observed": "BAD_APPROVAL",
+      "passed": true
+    },
+    {
+      "test": "A1_capability",
+      "expected": "BAD_CAPABILITY",
+      "observed": "BAD_CAPABILITY",
+      "passed": true
+    },
+    {
+      "test": "A2_approval",
+      "expected": "BAD_APPROVAL",
+      "observed": "BAD_APPROVAL",
+      "passed": true
+    },
+    {
+      "test": "A2_capability",
+      "expected": "BAD_CAPABILITY",
+      "observed": "BAD_CAPABILITY",
+      "passed": true
+    },
+    {
+      "test": "A3_approval",
+      "expected": "BAD_APPROVAL",
+      "observed": "BAD_APPROVAL",
+      "passed": true
+    },
+    {
+      "test": "A3_capability",
+      "expected": "BAD_CAPABILITY",
+      "observed": "BAD_CAPABILITY",
+      "passed": true
+    },
+    {
+      "test": "invalid_attempts_leave_state_intact",
+      "expected": [
+        "VERIFIED",
+        "VERIFIED",
+        0
+      ],
+      "observed": [
+        "VERIFIED",
+        "VERIFIED",
+        0
+      ],
+      "passed": true
+    },
+    {
+      "test": "interrupted_transaction",
+      "expected": "fixture stop",
+      "observed": "fixture stop",
+      "passed": true
+    },
+    {
+      "test": "rollback",
+      "expected": [
+        "VERIFIED",
+        "VERIFIED",
+        0
+      ],
+      "observed": [
+        "VERIFIED",
+        "VERIFIED",
+        0
+      ],
+      "passed": true
+    },
+    {
+      "test": "retry_after_rollback",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "passed": true
+    },
+    {
+      "test": "committed_pair_on_reopen",
+      "expected": [
+        "PENDING",
+        "VERIFIED",
+        1
+      ],
+      "observed": [
+        "PENDING",
+        "VERIFIED",
+        1
+      ],
+      "passed": true
+    },
+    {
+      "test": "identical_replay",
+      "expected": "NONCE_USED",
+      "observed": "NONCE_USED",
+      "passed": true
+    },
+    {
+      "test": "same_approval_new_nonce",
+      "expected": "CANDIDATE_USED",
+      "observed": "CANDIDATE_USED",
+      "passed": true
+    },
+    {
+      "test": "fresh_request_while_pending",
+      "expected": "STATE_BLOCKED",
+      "observed": "STATE_BLOCKED",
+      "passed": true
+    },
+    {
+      "test": "unresolved_on_recovery",
+      "expected": [
+        "UNKNOWN",
+        "VERIFIED",
+        1
+      ],
+      "observed": [
+        "UNKNOWN",
+        "VERIFIED",
+        1
+      ],
+      "passed": true
+    },
+    {
+      "test": "fresh_request_while_unknown",
+      "expected": "STATE_BLOCKED",
+      "observed": "STATE_BLOCKED",
+      "passed": true
+    },
+    {
+      "test": "reservation_retained",
+      "expected": "NONCE_USED",
+      "observed": "NONCE_USED",
+      "passed": true
+    },
+    {
+      "test": "same_nonce_concurrent",
+      "expected": [
+        "NONCE_USED",
+        "RESERVED"
+      ],
+      "observed": [
+        "NONCE_USED",
+        "RESERVED"
+      ],
+      "passed": true
+    },
+    {
+      "test": "same_nonce_final_state",
+      "expected": [
+        "PENDING",
+        "VERIFIED",
+        1
+      ],
+      "observed": [
+        "PENDING",
+        "VERIFIED",
+        1
+      ],
+      "passed": true
+    },
+    {
+      "test": "distinct_nonces_concurrent",
+      "expected": [
+        "CANDIDATE_USED",
+        "RESERVED"
+      ],
+      "observed": [
+        "CANDIDATE_USED",
+        "RESERVED"
+      ],
+      "passed": true
+    },
+    {
+      "test": "distinct_nonces_final_state",
+      "expected": [
+        "PENDING",
+        "VERIFIED",
+        1
+      ],
+      "observed": [
+        "PENDING",
+        "VERIFIED",
+        1
+      ],
+      "passed": true
+    }
+  ],
+  "passed": 21,
+  "total": 21
+}
