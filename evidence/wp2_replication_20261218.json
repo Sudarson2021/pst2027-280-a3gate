@@ -306,7 +306,45 @@
         "changed_vs_frozen": 1
       }
     ],
-    "limits": "These are repeated evaluations of the two benign archives. The summary does not identify the additional UNKNOWN command or its cause. The original reviews remain unchanged."
+    "paired_audit": {
+      "source": "Lab console output from experiments/audit_wp2_sensitivity.py",
+      "audit_commit": "a9e0ec5a151bae2f99809c2e89f155b1adf4e7aa",
+      "manifest_and_grid_checked": true,
+      "attempt": 9,
+      "prior_pct": 100,
+      "maximum_pct": 20,
+      "reference_prbs": 10,
+      "columns": [
+        "ack_start_ms",
+        "ack_end_ms",
+        "populated_slots",
+        "peak_prbs",
+        "source_mbps",
+        "ue_mbps"
+      ],
+      "run1": [
+        [50, 150, 96, 10, 34.944, 5.952],
+        [150, 250, 91, 10, 35.04, 6.048],
+        [250, 350, 92, 10, 35.232, 5.664],
+        [350, 450, 48, 10, 34.752, 3.072],
+        [450, 550, 69, 10, 35.04, 4.416]
+      ],
+      "run2": [
+        [50, 150, 96, 10, 35.04, 6.048],
+        [150, 250, 90, 10, 34.56, 5.76],
+        [250, 350, 95, 10, 35.424, 5.952],
+        [350, 450, 94, 10, 34.944, 5.952],
+        [450, 550, 95, 10, 35.04, 6.048]
+      ],
+      "at_all_three_tolerances": {
+        "run1_500ms": "UNKNOWN",
+        "run1_reason": "sparse_slots",
+        "run2_500ms": "VERIFIED"
+      },
+      "frozen_verdict_both_runs": "VERIFIED",
+      "interpretation": "Only the fourth run 1 bin fell below the 50-slot minimum. Demand and delivery qualified, and all peaks matched exactly. The observations do not establish why slot coverage fell."
+    },
+    "limits": "These are repeated evaluations of the two benign archives. The original reviews remain unchanged."
   },
   "g2": {
     "fifty_consecutive_verified": true,
