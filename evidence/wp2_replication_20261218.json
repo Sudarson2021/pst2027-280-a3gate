@@ -204,6 +204,24 @@
       "ue_mbps": [26.304, 27.264]
     }
   },
+  "request_to_ack_ms": {
+    "source": "Lab output of experiments/compare_wp2.py at e077b013c265ab74444ddbb43a0f000b7b8411a7. Both private reviews matched the published counts.",
+    "metric": "E2 packet timestamps, matched ACK minus request, including the UNKNOWN effect verdict",
+    "p95_method": "Nearest rank within each run (48th of 50 in ascending order)",
+    "run1": {
+      "n": 50,
+      "median": 0.83,
+      "p95": 2.983,
+      "max": 4.452
+    },
+    "run2": {
+      "n": 50,
+      "median": 0.8165,
+      "p95": 1.979,
+      "max": 2.674
+    },
+    "online_decision_latency_ms": null
+  },
   "combined": {
     "scheduled": 100,
     "matched_acks": 100,
