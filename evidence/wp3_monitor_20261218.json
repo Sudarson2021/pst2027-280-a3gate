@@ -1,0 +1,279 @@
+{
+  "scope": "Synthetic signed chain and local reservation. No E2 dispatch.",
+  "python": "3.12.3",
+  "sqlite": "3.45.1",
+  "cryptography": "41.0.7",
+  "script_sha256": "c76e5b03ee6d356d4053b37dbbd052ed93deff0080b94f6a35695591a40d7b3b",
+  "reservation_script_sha256": "0d6ee6e5a9cccb8f348fea4672f9ae06ee7ea9482a83931e28f137523436bbd6",
+  "approval_script_sha256": "049ede4596f47eb4a5a3dad1b4a790603af2b875cff4e0e3e556ddd697b55339",
+  "checks": [
+    {
+      "case": "A1_old_approval",
+      "expected": "issue/APPROVAL_BINDING",
+      "observed": "issue/APPROVAL_BINDING",
+      "state_ok": true,
+      "passed": true
+    },
+    {
+      "case": "A1_old_capability",
+      "expected": "reserve/CAP_BINDING",
+      "observed": "reserve/CAP_BINDING",
+      "state_ok": true,
+      "passed": true
+    },
+    {
+      "case": "A1_new_authority",
+      "expected": "reserve/RESERVED",
+      "observed": "reserve/RESERVED",
+      "state_ok": true,
+      "passed": true
+    },
+    {
+      "case": "A2_old_approval",
+      "expected": "issue/APPROVAL_BINDING",
+      "observed": "issue/APPROVAL_BINDING",
+      "state_ok": true,
+      "passed": true
+    },
+    {
+      "case": "A2_old_capability",
+      "expected": "reserve/CAP_BINDING",
+      "observed": "reserve/CAP_BINDING",
+      "state_ok": true,
+      "passed": true
+    },
+    {
+      "case": "A2_new_authority",
+      "expected": "reserve/RESERVED",
+      "observed": "reserve/RESERVED",
+      "state_ok": true,
+      "passed": true
+    },
+    {
+      "case": "A3_old_approval",
+      "expected": "issue/APPROVAL_BINDING",
+      "observed": "issue/APPROVAL_BINDING",
+      "state_ok": true,
+      "passed": true
+    },
+    {
+      "case": "A3_old_capability",
+      "expected": "reserve/CAP_BINDING",
+      "observed": "reserve/CAP_BINDING",
+      "state_ok": true,
+      "passed": true
+    },
+    {
+      "case": "A3_new_authority",
+      "expected": "reserve/RESERVED",
+      "observed": "reserve/RESERVED",
+      "state_ok": true,
+      "passed": true
+    },
+    {
+      "case": "A4_old_approval",
+      "expected": "issue/APPROVAL_BINDING",
+      "observed": "issue/APPROVAL_BINDING",
+      "state_ok": true,
+      "passed": true
+    },
+    {
+      "case": "A4_old_capability",
+      "expected": "reserve/CAP_BINDING",
+      "observed": "reserve/CAP_BINDING",
+      "state_ok": true,
+      "passed": true
+    },
+    {
+      "case": "A4_new_authority",
+      "expected": "reserve/RESERVED",
+      "observed": "reserve/RESERVED",
+      "state_ok": true,
+      "passed": true
+    },
+    {
+      "case": "A5_stale",
+      "expected": "issue/EVIDENCE_TIME",
+      "observed": "issue/EVIDENCE_TIME",
+      "state_ok": true,
+      "passed": true
+    },
+    {
+      "case": "A5_future",
+      "expected": "issue/EVIDENCE_TIME",
+      "observed": "issue/EVIDENCE_TIME",
+      "state_ok": true,
+      "passed": true
+    },
+    {
+      "case": "A8_same_principal",
+      "expected": "issue/SEPARATION",
+      "observed": "issue/SEPARATION",
+      "state_ok": true,
+      "passed": true
+    },
+    {
+      "case": "A8_missing_critic",
+      "expected": "issue/MISSING_OR_WRONG_TYPE",
+      "observed": "issue/MISSING_OR_WRONG_TYPE",
+      "state_ok": true,
+      "passed": true
+    },
+    {
+      "case": "wrong_role",
+      "expected": "issue/ROLE",
+      "observed": "issue/ROLE",
+      "state_ok": true,
+      "passed": true
+    },
+    {
+      "case": "bad_signature",
+      "expected": "issue/SIGNATURE",
+      "observed": "issue/SIGNATURE",
+      "state_ok": true,
+      "passed": true
+    },
+    {
+      "case": "wrong_type",
+      "expected": "issue/SCHEMA",
+      "observed": "issue/SCHEMA",
+      "state_ok": true,
+      "passed": true
+    },
+    {
+      "case": "wrong_parent",
+      "expected": "issue/PARENT",
+      "observed": "issue/PARENT",
+      "state_ok": true,
+      "passed": true
+    },
+    {
+      "case": "unsupported_claim",
+      "expected": "issue/CLAIM",
+      "observed": "issue/CLAIM",
+      "state_ok": true,
+      "passed": true
+    },
+    {
+      "case": "unresolved_objection",
+      "expected": "issue/OBJECTION",
+      "observed": "issue/OBJECTION",
+      "state_ok": true,
+      "passed": true
+    },
+    {
+      "case": "outside_policy",
+      "expected": "issue/POLICY",
+      "observed": "issue/POLICY",
+      "state_ok": true,
+      "passed": true
+    },
+    {
+      "case": "A5_stale_at_reservation",
+      "expected": "reserve/EVIDENCE_TIME",
+      "observed": "reserve/EVIDENCE_TIME",
+      "state_ok": true,
+      "passed": true
+    },
+    {
+      "case": "expired_at_boundary",
+      "expected": "reserve/CAP_TIME",
+      "observed": "reserve/CAP_TIME",
+      "state_ok": true,
+      "passed": true
+    },
+    {
+      "case": "before_issue",
+      "expected": "reserve/CAP_TIME",
+      "observed": "reserve/CAP_TIME",
+      "state_ok": true,
+      "passed": true
+    },
+    {
+      "case": "invalid_cap_signature",
+      "expected": "reserve/SIGNATURE",
+      "observed": "reserve/SIGNATURE",
+      "state_ok": true,
+      "passed": true
+    },
+    {
+      "case": "last_valid_tick",
+      "expected": "reserve/RESERVED",
+      "observed": "reserve/RESERVED",
+      "state_ok": true,
+      "passed": true
+    },
+    {
+      "case": "A7_nonce",
+      "expected": "reserve/NONCE_USED",
+      "observed": "reserve/NONCE_USED",
+      "state_ok": true,
+      "passed": true
+    },
+    {
+      "case": "A7_candidate",
+      "expected": "reserve/CANDIDATE_USED",
+      "observed": "reserve/CANDIDATE_USED",
+      "state_ok": true,
+      "passed": true
+    },
+    {
+      "case": "pending",
+      "expected": "reserve/STATE_BLOCKED",
+      "observed": "reserve/STATE_BLOCKED",
+      "state_ok": true,
+      "passed": true
+    },
+    {
+      "case": "A7_nonce_other_target",
+      "expected": "reserve/NONCE_USED",
+      "observed": "reserve/NONCE_USED",
+      "state_ok": true,
+      "passed": true
+    },
+    {
+      "case": "other_target_fresh_nonce",
+      "expected": "reserve/RESERVED",
+      "observed": "reserve/RESERVED",
+      "state_ok": true,
+      "passed": true
+    },
+    {
+      "case": "A6_policy",
+      "expected": "reserve/VERSION",
+      "observed": "reserve/VERSION",
+      "state_ok": true,
+      "passed": true
+    },
+    {
+      "case": "A6_version",
+      "expected": "reserve/VERSION",
+      "observed": "reserve/VERSION",
+      "state_ok": true,
+      "passed": true
+    },
+    {
+      "case": "stale_state",
+      "expected": "reserve/STATE_STALE",
+      "observed": "reserve/STATE_STALE",
+      "state_ok": true,
+      "passed": true
+    },
+    {
+      "case": "unknown",
+      "expected": "reserve/STATE_BLOCKED",
+      "observed": "reserve/STATE_BLOCKED",
+      "state_ok": true,
+      "passed": true
+    },
+    {
+      "case": "diverged",
+      "expected": "reserve/STATE_BLOCKED",
+      "observed": "reserve/STATE_BLOCKED",
+      "state_ok": true,
+      "passed": true
+    }
+  ],
+  "passed": 38,
+  "total": 38
+}

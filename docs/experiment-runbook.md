@@ -14,6 +14,22 @@ python3 -IB experiments/compare_wp2.py "$RUN1" "$RUN2"
 
 The 250 ms ACK-relative observation endpoint is fixed. Measure decision time separately for R4. Preserve both sequences and label any threshold sweep exploratory.
 
+### WP3 offline reproduction
+
+From the repository root, compare one execution of each suite with the laptop reports. The exact byte comparison assumes Python 3.12.3, SQLite 3.45.1 and cryptography 41.0.7. On other versions, inspect any differences in the version fields separately from the decisions, state checks and script digests.
+
+```bash
+(
+  set -euo pipefail
+  for name in bindings reservation process_exit monitor; do
+    python3 -IB "experiments/wp3_$name.py" | cmp - "evidence/wp3_${name}_20261218.json"
+    printf '%s matched\n' "$name"
+  done
+)
+```
+
+The monitor fixture ends at SQLite reservation. Its six successful reservations, 15 issuance rejections and 17 reservation rejections are expected outcomes for 38 synthetic cases. Repetition checks determinism. It does not measure reliability on new inputs or establish remote execution.
+
 **Venue.** Run [280] as a PST 2027 Security-track regular-paper project. The supervisor’s internal dates are **12 March 2027** for the full draft and **8 April 2027** for submission. The official deadline is **10 April 2027**. The regular-paper target is 10 IEEE two-column pages including references and appendices. The CFP requires double-blind review. The conference is 25–27 August in Sheffield. [Official PST CFP](https://pstnet.ca/pst2027/callforpapers.html)
 
 **Current priority.** Report G1, the aligned benign R1 exhibit and both WP2 holdouts at the **18 December 2026** checkpoint. For **8 January 2027**, review the three planned scenarios against the response and independent observations. Only a confirmed acknowledged divergence satisfies the outstanding G2 criterion. Keep rejections, missing evidence and synthetic examples separate.

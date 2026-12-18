@@ -239,6 +239,8 @@ A second offline pilot used SQLite to reserve the nonce and candidate digest and
 
 We then terminated a worker after the reservation insert, after the state update and immediately after commit, using a separate database for each case. All 26 checks passed in each of ten executions. At either pre-commit exit, reopening the database showed the original VERIFIED state and an empty ledger. A retry succeeded once. After commit, the exact reservation and PENDING state survived. An explicit recovery step marked the target UNKNOWN. Both states blocked fresh requests, and replay of the consumed nonce failed. These local tests cover process exit at the three specified points. Power loss and remote execution over E2 remain untested by these fixtures.
 
+We integrated the signed observation, proposal, critique and approval checks with capability issuance and local reservation. Changing the run, quota, target or evidence invalidated the original approval. With a fresh approval, the old capability failed at reservation. Renewing both allowed each of the four changes. Of 38 synthetic cases, the monitor rejected 15 at issuance and 17 at reservation, and reserved six. Every decision and resulting database state matched the expected outcome in ten repetitions of the same suite. This fixture used a logical clock and a single policy and stopped before E2 dispatch.
+
 The planned admission comparison uses a shared property oracle across the reference monitor, baseline patterns and ablations. A separate bounded state model will represent release, version changes, durable reservation and observation delay.
 
 \subsection{Verification and containment}
