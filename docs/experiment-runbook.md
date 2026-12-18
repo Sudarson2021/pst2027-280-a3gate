@@ -30,6 +30,19 @@ From the repository root, compare one execution of each suite with the laptop re
 
 The monitor fixture ends at SQLite reservation. Its six successful reservations, 15 issuance rejections and 17 reservation rejections are expected outcomes for 38 synthetic cases. Repetition checks determinism. It does not measure reliability on new inputs or establish remote execution.
 
+### WP3 paired admission pilot
+
+The [pilot design](wp3-paired-pilot.md) defines eight arms, the [fixed schedule](../experiments/wp3_pairs.csv) and the two error counts. Run the following from the repository root. The comparison uses temporary SQLite files and ephemeral keys. The deterministic [decision report](../evidence/wp3_paired_20261218.json) excludes signatures, secrets and machine-specific metadata.
+
+```bash
+(
+  set -euo pipefail
+  python3 -IB experiments/test_wp3_paired.py -v
+  python3 -IB experiments/wp3_paired.py | cmp - evidence/wp3_paired_20261218.json
+  echo 'All 256 paired decisions and the report metadata match.'
+)
+```
+
 **Venue.** Run [280] as a PST 2027 Security-track regular-paper project. The supervisor’s internal dates are **12 March 2027** for the full draft and **8 April 2027** for submission. The official deadline is **10 April 2027**. The regular-paper target is 10 IEEE two-column pages including references and appendices. The CFP requires double-blind review. The conference is 25–27 August in Sheffield. [Official PST CFP](https://pstnet.ca/pst2027/callforpapers.html)
 
 **Current priority.** Report G1, the aligned benign R1 exhibit and both WP2 holdouts at the **18 December 2026** checkpoint. For **8 January 2027**, review the three planned scenarios against the response and independent observations. Only a confirmed acknowledged divergence satisfies the outstanding G2 criterion. Keep rejections, missing evidence and synthetic examples separate.

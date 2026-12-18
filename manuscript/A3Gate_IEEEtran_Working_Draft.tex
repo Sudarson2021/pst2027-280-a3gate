@@ -210,7 +210,7 @@ The trust boundary separates the reasoning roles from RIC credentials and the ca
 
 \section{Evaluation}
 \subsection{Setup and measurements}
-The workload exercises one PRB-quota control under downlink demand. Measurements distinguish request transmission, ACK or Failure, observed effect and verification. The comparison arms use paired inputs, policies and approval material and include envelope, audit and versioned gates as patterns. The ablations isolate graph enforcement and read-back gating.
+The workload exercises one PRB-quota control under downlink demand. Measurements distinguish request transmission, ACK or Failure, observed effect and verification. We evaluated local admission separately from live radio behaviour.
 
 \subsection{ACK versus application}
 In a single-cell ZeroMQ setup with one UE, we ran ten cycles of E2SM-RC maximum-ratio settings of 20\%, 50\%, and 100\% under a 35~Mbit/s offered UDP downlink. All 30 scheduled requests received matching E2AP ACKs and all 30 exhibited sustained effects in the DU grant log. The steady peak new downlink grants at those settings were 10, 26, and 48 PRBs in every cycle. The 100\% setting allowed up to 52 PRBs in the deployed configuration.
@@ -232,16 +232,44 @@ We then tested each of the 20 directed changes between maximum ratios of 20\%, 3
 \label{fig:r1-benign-quota}
 \end{figure*}
 
-\subsection{Admission and model checking}
-We tested the approval check in isolation using synthetic candidates and fresh Ed25519 keys. An approval for the original candidate passed. Changing only the run identifier, maximum quota (20\% to 35\%) or target invalidated that approval. For each change, a fresh approval passed and a damaged signature failed. All ten checks gave the expected verdicts on both Python installations. These fixtures test the binding of signed fields.
+\subsection{Local admission and recovery}
+We tested local admission with synthetic candidates, fresh Ed25519 keys and SQLite. On two Python installations, all ten approval checks passed. Changing the run, quota (20\% to 35\%) or target required a fresh approval. Damaged signatures failed.
 
-A second offline pilot used SQLite to reserve the nonce and candidate digest and mark the target PENDING in one transaction. All 21 checks passed in each of ten executions. When two connections competed for the same candidate, exactly one reservation succeeded, both with a shared nonce and with distinct nonces. An injected error during the state update rolled back the reservation.
+One transaction reserved the nonce and candidate digest and marked the target PENDING. All 21 checks passed in each of ten runs. When two connections competed for a candidate, one succeeded, whether they shared a nonce or used distinct nonces. An injected state-update error rolled back the reservation.
 
-We then terminated a worker after the reservation insert, after the state update and immediately after commit, using a separate database for each case. All 26 checks passed in each of ten executions. At either pre-commit exit, reopening the database showed the original VERIFIED state and an empty ledger. A retry succeeded once. After commit, the exact reservation and PENDING state survived. An explicit recovery step marked the target UNKNOWN. Both states blocked fresh requests, and replay of the consumed nonce failed. These local tests cover process exit at the three specified points. Power loss and remote execution over E2 remain untested by these fixtures.
+We terminated a worker after the insert, after the state update or immediately after commit, each on a separate database. All 26 checks passed in each of ten runs. Both pre-commit exits left the target VERIFIED and the ledger empty. One retry succeeded. After commit, the reservation and PENDING state survived. Recovery marked the target UNKNOWN. Both states blocked fresh requests and replay failed. Power loss remains untested.
 
-We integrated the signed observation, proposal, critique and approval checks with capability issuance and local reservation. Changing the run, quota, target or evidence invalidated the original approval. With a fresh approval, the old capability failed at reservation. Renewing both allowed each of the four changes. Of 38 synthetic cases, the monitor rejected 15 at issuance and 17 at reservation, and reserved six. Every decision and resulting database state matched the expected outcome in ten repetitions of the same suite. This fixture used a logical clock and a single policy and stopped before E2 dispatch.
+The integrated monitor checked signed observations, proposals, critiques and approvals before local reservation. Of 38 cases, 15 stopped at issuance, 17 at reservation and six reserved successfully. All decisions and database states matched expectations across ten runs of the same suite with a logical clock, one policy and no E2 dispatch.
 
-The planned admission comparison uses a shared property oracle across the reference monitor, baseline patterns and ablations. A separate bounded state model will represent release, version changes, durable reservation and observation delay.
+\subsection{Paired admission pilot}
+We specified 24 cases to block and eight controls to allow before applying eight rules to the same inputs. We scored each decision against that specification, regardless of whether the rule used a capability. Table~\ref{tab:wp3-pairs} reports local decisions. The cases were deliberately selected and do not estimate population error rates.
+
+\begin{table}[t]
+\centering
+\caption{Offline pilot. Each column counts errors on the indicated subset of the same 32 cases. B0--B4 are cumulative design patterns.}
+\label{tab:wp3-pairs}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Rule & False admits & False rejects\\
+\midrule
+B0 Schema & 23/24 & 0/8\\
+B1 Quota and target limits & 22/24 & 0/8\\
+B2 Policy and ID approval & 21/24 & 0/8\\
+B3 Versions, lease and ID reuse & 17/24 & 0/8\\
+B4 Graph logging & 17/24 & 0/8\\
+\midrule
+Without graph checks (model) & 8/24 & 0/8\\
+With read-back state masked & 4/24 & 0/8\\
+Full offline monitor & 0/24 & 0/8\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+When the request ID stayed fixed, B3 and B4 admitted all four changes with the old approval. The monitor rejected each and accepted all four with renewed approval. The model without graph checks retained exact approval binding but admitted three evidence timing violations and five violations involving roles, claims, objections or parent links. Supplying fresh VERIFIED state to the monitor instead of the recorded status and validity admitted four additional cases (PENDING, UNKNOWN, DIVERGED and an expired lease). This tests dependence on supplied state. Live observation and containment require separate evaluation.
+
+The wider comparison and bounded model of release, version changes, durable reservation and observation delay remain planned.
 
 \subsection{Verification and containment}
 We calibrated the DU observation rule on 36 earlier commands and checked source demand in separate 5 and 35~Mbit/s trials. We then froze the rule and ran the same 50-command sequence twice on one single-UE bench, with ten commands per setting in each run. The radio restarted and the UE reattached between runs. We checked the prior grant band and slot coverage in two 100~ms bins before dispatch. After a 50~ms guard from the ACK, the offline reviewer scored two consecutive 100~ms bins. Each required at least 50 slots carrying new UE downlink data, at least 30~Mbit/s offered UDP traffic, positive UE delivery and a peak within one PRB of the reference. The observation window ended 250~ms after the ACK by design.

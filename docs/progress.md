@@ -51,8 +51,14 @@ The [laptop report](../evidence/wp3_monitor_20261218.json) records 38/38 expecte
 
 Ten runs on Python 3.12.3, SQLite 3.45.1 and cryptography 41.0.7 produced identical reports. These are repeatability checks on the same 38 cases. The archived JSON was reconstructed from the deterministic fixture output and the reported laptop versions and checked against the console results. Its SHA-256 is `df3c5d5838a8c423ca43937e7375e2e05291e756f851915a5c4619f50e5b0526`. The ten-file manifest reproduced the reported SHA-256 of `monitor.sha256`, `01042d475d3ada8bc53c2456a336fd0ed4d0e4bec1e0cfa96d4e20829ccbbc06`. [Reproduction instructions](experiment-runbook.md#wp3-offline-reproduction)
 
+The laptop subsequently confirmed an exact byte match between its original monitor report and the published JSON. All four offline suites reproduced the published reports on the clean checkout at `8797ae3`.
+
+### Paired offline admission pilot
+
+The [schedule and scoring plan](wp3-paired-pilot.md) at `b39b6ff` specify eight permitted controls and 24 cases requiring rejection. The [development run](../evidence/wp3_paired_20261218.json) recorded 256 decisions on those 32 inputs. All eight arms admitted every control. B0 through B4 admitted 23, 22, 21, 17 and 17 of the 24 block cases. The model without graph checks admitted eight, the monitor with masked read-back state admitted four and the unmodified monitor admitted none. All Full reason codes matched. Ten development repetitions produced byte-identical reports on Python 3.12.16, SQLite 3.55.0 and cryptography 50.0.0. Four regression tests checked the paired inputs, decisions, scoring with reversed labels and archived output. No E2 requests were sent.
+
 ## Next checkpoint
 
-Define a common set of expected outcomes for the monitor, baselines and ablations before comparing them. The current fixture uses fixed schemas and a logical clock. Its 100 ms evidence age and 50 ms capability lifetime are test inputs only. Full graph handling, general canonicalisation, credential isolation and E2 dispatch remain open.
+Reproduce the paired report on the laptop. Next, check the bounded state model against reservation, restart, version change and delayed observation. The wider R2 comparison, mutation coverage and observed R5 containment remain open. The current fixture uses fixed schemas and a logical clock. Its 100 ms evidence age and 50 ms capability lifetime are test inputs only. Full graph handling, general canonicalisation, credential isolation and E2 dispatch remain open.
 
 For each planned R1 scenario, record the E2 response, evidence quality and independently observed outcome. G2 remains open pending a confirmed acknowledged divergence. Keep rejections and insufficient observations separate.
