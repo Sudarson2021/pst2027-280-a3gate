@@ -1,0 +1,133 @@
+{
+  "provenance": "Laptop console transcription. Counts, depth, invariants and action names matched the reference according to the runner. Raw laptop logs and local manifest remain private.",
+  "source_commit": "db415ef97ddbbb38ba6d81f5d91e3f61a08eac6c",
+  "start_utc": "2026-12-18T21:48:58Z",
+  "platform": "Linux x86_64 Ubuntu",
+  "java": "21.0.13.1",
+  "python": "3.12.3",
+  "reported_local_manifest_sha256": "31cad98530836311b6a4bde8102669d74557d8b4ad285167c0861b6ebfa3013f",
+  "reference": "r3_pilot/summary.json",
+  "timing_compared": false,
+  "runs": [
+    {
+      "name": "Full",
+      "violated": null,
+      "distinct": 2112,
+      "depth": 16,
+      "steps": null,
+      "wall_ms": 1765
+    },
+    {
+      "name": "NoBinding",
+      "violated": "P1",
+      "distinct": 20,
+      "depth": 3,
+      "steps": 2,
+      "wall_ms": 1486
+    },
+    {
+      "name": "NoSeparation",
+      "violated": "P2",
+      "distinct": 10,
+      "depth": 3,
+      "steps": 2,
+      "wall_ms": 1226
+    },
+    {
+      "name": "NoGraph",
+      "violated": "P3",
+      "distinct": 10,
+      "depth": 3,
+      "steps": 2,
+      "wall_ms": 1161
+    },
+    {
+      "name": "NoPolicyFence",
+      "violated": "P1",
+      "distinct": 48,
+      "depth": 4,
+      "steps": 3,
+      "wall_ms": 1485
+    },
+    {
+      "name": "NoVersionFence",
+      "violated": "P1",
+      "distinct": 49,
+      "depth": 4,
+      "steps": 3,
+      "wall_ms": 1288
+    },
+    {
+      "name": "NoExpiryFence",
+      "violated": "P1",
+      "distinct": 126,
+      "depth": 5,
+      "steps": 4,
+      "wall_ms": 1435
+    },
+    {
+      "name": "NoAgeFence",
+      "violated": "P3",
+      "distinct": 175,
+      "depth": 5,
+      "steps": 4,
+      "wall_ms": 1194
+    },
+    {
+      "name": "NoNonce",
+      "violated": "P1",
+      "distinct": 117,
+      "depth": 5,
+      "steps": 4,
+      "wall_ms": 1329
+    },
+    {
+      "name": "NoView",
+      "violated": "P5",
+      "distinct": 125,
+      "depth": 5,
+      "steps": 4,
+      "wall_ms": 1346
+    },
+    {
+      "name": "ForgetLedger",
+      "violated": "Durable",
+      "distinct": 10,
+      "depth": 3,
+      "steps": 2,
+      "wall_ms": 1370
+    },
+    {
+      "name": "TrustAck",
+      "violated": "Pending",
+      "distinct": 28,
+      "depth": 4,
+      "steps": 3,
+      "wall_ms": 1214
+    },
+    {
+      "name": "BlindWindow",
+      "violated": "NoGap",
+      "distinct": 35,
+      "depth": 4,
+      "steps": 3,
+      "wall_ms": 1197
+    },
+    {
+      "name": "TwoRuns",
+      "violated": "BothNotSent",
+      "distinct": 369,
+      "depth": 7,
+      "steps": 6,
+      "wall_ms": 1553
+    },
+    {
+      "name": "DoubleSend",
+      "violated": "P4",
+      "distinct": 383,
+      "depth": 7,
+      "steps": 6,
+      "wall_ms": 1435
+    }
+  ]
+}
