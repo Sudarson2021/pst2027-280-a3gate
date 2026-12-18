@@ -1,0 +1,311 @@
+{
+  "scope": "Spawned worker exit in a local SQLite fixture only",
+  "python": "3.12.3",
+  "sqlite": "3.45.1",
+  "cryptography": "41.0.7",
+  "script_sha256": "c944b82633dce613bdef6b4370e9bee9629e80d569ba16361af4ff072de97f5e",
+  "reservation_script_sha256": "0d6ee6e5a9cccb8f348fea4672f9ae06ee7ea9482a83931e28f137523436bbd6",
+  "approval_script_sha256": "049ede4596f47eb4a5a3dad1b4a790603af2b875cff4e0e3e556ddd697b55339",
+  "checks": [
+    {
+      "phase": "after_insert",
+      "test": "worker_exit",
+      "expected": 71,
+      "observed": 71,
+      "passed": true
+    },
+    {
+      "phase": "after_insert",
+      "test": "integrity",
+      "expected": [
+        [
+          "ok"
+        ]
+      ],
+      "observed": [
+        [
+          "ok"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "phase": "after_insert",
+      "test": "unrelated_target",
+      "expected": [
+        [
+          "VERIFIED",
+          1
+        ]
+      ],
+      "observed": [
+        [
+          "VERIFIED",
+          1
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "phase": "after_insert",
+      "test": "target_before_recovery",
+      "expected": [
+        [
+          "VERIFIED",
+          1
+        ]
+      ],
+      "observed": [
+        [
+          "VERIFIED",
+          1
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "phase": "after_insert",
+      "test": "exact_ledger",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "phase": "after_insert",
+      "test": "retry_after_uncommitted_exit",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "passed": true
+    },
+    {
+      "phase": "after_insert",
+      "test": "replay",
+      "expected": "NONCE_USED",
+      "observed": "NONCE_USED",
+      "passed": true
+    },
+    {
+      "phase": "after_insert",
+      "test": "final_state",
+      "expected": [
+        "PENDING",
+        "VERIFIED",
+        1
+      ],
+      "observed": [
+        "PENDING",
+        "VERIFIED",
+        1
+      ],
+      "passed": true
+    },
+    {
+      "phase": "after_update",
+      "test": "worker_exit",
+      "expected": 72,
+      "observed": 72,
+      "passed": true
+    },
+    {
+      "phase": "after_update",
+      "test": "integrity",
+      "expected": [
+        [
+          "ok"
+        ]
+      ],
+      "observed": [
+        [
+          "ok"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "phase": "after_update",
+      "test": "unrelated_target",
+      "expected": [
+        [
+          "VERIFIED",
+          1
+        ]
+      ],
+      "observed": [
+        [
+          "VERIFIED",
+          1
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "phase": "after_update",
+      "test": "target_before_recovery",
+      "expected": [
+        [
+          "VERIFIED",
+          1
+        ]
+      ],
+      "observed": [
+        [
+          "VERIFIED",
+          1
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "phase": "after_update",
+      "test": "exact_ledger",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "phase": "after_update",
+      "test": "retry_after_uncommitted_exit",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "passed": true
+    },
+    {
+      "phase": "after_update",
+      "test": "replay",
+      "expected": "NONCE_USED",
+      "observed": "NONCE_USED",
+      "passed": true
+    },
+    {
+      "phase": "after_update",
+      "test": "final_state",
+      "expected": [
+        "PENDING",
+        "VERIFIED",
+        1
+      ],
+      "observed": [
+        "PENDING",
+        "VERIFIED",
+        1
+      ],
+      "passed": true
+    },
+    {
+      "phase": "after_commit",
+      "test": "worker_exit",
+      "expected": 73,
+      "observed": 73,
+      "passed": true
+    },
+    {
+      "phase": "after_commit",
+      "test": "integrity",
+      "expected": [
+        [
+          "ok"
+        ]
+      ],
+      "observed": [
+        [
+          "ok"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "phase": "after_commit",
+      "test": "unrelated_target",
+      "expected": [
+        [
+          "VERIFIED",
+          1
+        ]
+      ],
+      "observed": [
+        [
+          "VERIFIED",
+          1
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "phase": "after_commit",
+      "test": "target_before_recovery",
+      "expected": [
+        [
+          "PENDING",
+          1
+        ]
+      ],
+      "observed": [
+        [
+          "PENDING",
+          1
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "phase": "after_commit",
+      "test": "exact_ledger",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "phase": "after_commit",
+      "test": "fresh_while_pending",
+      "expected": "STATE_BLOCKED",
+      "observed": "STATE_BLOCKED",
+      "passed": true
+    },
+    {
+      "phase": "after_commit",
+      "test": "after_recovery",
+      "expected": [
+        "UNKNOWN",
+        "VERIFIED",
+        1
+      ],
+      "observed": [
+        "UNKNOWN",
+        "VERIFIED",
+        1
+      ],
+      "passed": true
+    },
+    {
+      "phase": "after_commit",
+      "test": "fresh_while_unknown",
+      "expected": "STATE_BLOCKED",
+      "observed": "STATE_BLOCKED",
+      "passed": true
+    },
+    {
+      "phase": "after_commit",
+      "test": "replay",
+      "expected": "NONCE_USED",
+      "observed": "NONCE_USED",
+      "passed": true
+    },
+    {
+      "phase": "after_commit",
+      "test": "final_state",
+      "expected": [
+        "UNKNOWN",
+        "VERIFIED",
+        1
+      ],
+      "observed": [
+        "UNKNOWN",
+        "VERIFIED",
+        1
+      ],
+      "passed": true
+    }
+  ],
+  "passed": 26,
+  "total": 26
+}

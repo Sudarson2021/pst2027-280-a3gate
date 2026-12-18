@@ -38,8 +38,15 @@ The archived script at `f891123` produced `results.json` and `repeat.json`. Both
 
 For the reservation pilot at `1898c0d`, the archived report was reconstructed from the pinned output format, the reported checks and the laptop versions. Each of the ten reports has SHA-256 `3a413a7bc7324f5a8d35a26a4d7f336898e42ca1d1e78eb48262e1e937ef8e4a`. Reconstructing the sorted ten-entry manifest reproduced the reported SHA-256 of `reservation.sha256`, `c72b6d7314322af82073b07803dbc380afce35c960599479f2da38898e6c8c35`.
 
+For the [worker exit pilot](../evidence/wp3_process_exit_20261218.json) at `db10c98`, the pinned output format, laptop versions and console results reconstruct a report with SHA-256 `6c993e8672f8e258ef47631e35d26fc337f65999fbb9accaa8c8873d5e0744c3`. The manifest for ten identical reports reproduced the reported SHA-256 of `process-exit.sha256`, `3dfdf4daa769482f7962da38103f42746ef33d52c1b9b2c076d577714df97428`.
+
+### Worker exit replication and offline integration
+
+- The laptop matched all 26 expected outcomes in ten byte-identical executions (Python 3.12.3, SQLite 3.45.1, cryptography 41.0.7). The original VERIFIED state survived both pre-commit exits and one retry succeeded. After commit, the reservation and PENDING state persisted. The unrelated target remained VERIFIED, every integrity check passed and replay was blocked in all three phases.
+- The [offline monitor pilot](../experiments/wp3_monitor.py) passed 38/38 fixture checks in ten development runs (Python 3.12.16, SQLite 3.55.0, cryptography 50.0.0). Six requests reserved successfully and 32 were rejected as expected. Each case compared the resulting database contents with the expected state. A reused nonce for a different candidate on the second target failed, while a fresh nonce succeeded. These are deterministic checks of a synthetic HUMAN-policy chain and local SQLite reservation.
+
 ## Next checkpoint
 
-Reproduce the isolated exit checks with `python3 -IB experiments/wp3_process_exit.py`. Each phase uses a new temporary SQLite file and a dedicated worker. The report includes the target state before reconciliation and the observed replay outcome. Keep integrated A1–A3 checks, graph validation, capability expiry and E2 dispatch separate for the January evaluation.
+Run `python3 -IB experiments/wp3_monitor.py` to reproduce the offline integration fixture. It binds evidence, proposal, critique, approval and a short-lived capability. For A1–A4 it checks old approval, old capability and fresh authority separately. Other cases exercise freshness, policy and state version changes, single use, separation of duty and graph checks. The fixture uses a logical clock and fixed JSON schemas. Its 100 ms evidence age and 50 ms capability lifetime are test inputs only. Full graph handling, general canonicalisation, credential isolation, E2 dispatch and the full comparative evaluation remain open.
 
 For each planned R1 scenario, record the E2 response, evidence quality and independently observed outcome. G2 remains open pending a confirmed acknowledged divergence. Keep rejections and insufficient observations separate.
