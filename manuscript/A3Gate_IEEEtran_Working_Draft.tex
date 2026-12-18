@@ -259,6 +259,8 @@ Run & ACKs & VERIFIED & Median & p95 & Max.\\
 
 Command 34 requested restoration from 20\% to 100\%. In both runs, each scored bin reached 48 PRBs. The first run had 48 and 55 populated slots, so the first bin missed the minimum by two and the verdict remained UNKNOWN. The second run had 94 and 97 populated slots and the verdict was VERIFIED. Overall, 80/80 capped commands and 19/20 restorations verified. Neither run yielded a DIVERGED verdict. These counts describe coverage for a repeated sequence on one bench. Detection sensitivity and online decision latency remain unmeasured.
 
+We replayed the same 100 commands with two, three or five consecutive 100~ms bins after the guard and peak tolerances of 0, 1 or 2 PRBs. At every tolerance, the 200 and 300~ms windows reproduced all frozen verdicts. Requiring all five bins to qualify reduced coverage to 98/100 at each tolerance. One additional command in the first run became UNKNOWN. No setting yielded a DIVERGED verdict. These nine exploratory comparisons add no independent trials.
+
 \subsection{Model study}
 Matched scenarios from recorded KPM inputs compare the agent workflow across model configurations. Dispatcher violations, agent recommendation accuracy, unsupported-claim laundering, utility and latency are measured separately.
 
