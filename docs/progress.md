@@ -23,7 +23,8 @@
 - [Replication 2](../evidence/wp2_replication_20261218.json) verified 50 consecutive acknowledged commands, including all ten restorations. Both runs ended with a verified 100% restoration.
 - The [coverage audit](../experiments/audit_wp2.py) reproduced the scored observations for command 34 in each run. Both peaks reached 48 PRBs in each run. The populated slot counts were 48 and 55 in run 1, then 94 and 97 in run 2. Run 1 retains its UNKNOWN verdict.
 - Across the two runs, 80/80 caps and 19/20 restorations verified. Both sequences used the same order on one bench. G2's benign criterion is met.
+- The lab [comparison](../experiments/compare_wp2.py) matched both archived reviews to the public counts. Across the 50 matched ACKs per run, request-to-ACK median, nearest-rank p95 and maximum were 0.8300, 2.983 and 4.452 ms for run 1 and 0.8165, 1.979 and 2.674 ms for run 2. These times include the UNKNOWN command. The 250 ms observation endpoint remains a design parameter.
 
 ## Next checkpoint
 
-Compare the two frozen result sets locally. For each planned R1 scenario, record the E2 response, evidence quality and independently observed outcome. G2 remains open pending a confirmed acknowledged divergence. Keep rejections and insufficient observations separate.
+Run the [exploratory sensitivity analysis](../experiments/wp2_sensitivity.py) on both private archives. Compare 200, 300 and 500 ms of post-guard observation at tolerances of 0, 1 and 2 PRBs. Keep the original verdicts and the 50-slot minimum fixed. These are alternative readings of the same 100 commands and contribute no new trials to R4. For each planned R1 scenario, record the E2 response, evidence quality and independently observed outcome. G2 remains open pending a confirmed acknowledged divergence. Keep rejections and insufficient observations separate.
