@@ -116,6 +116,30 @@ bash experiments/reproduce_wp3_file_access.sh "$base"
 
 On the original laptop, append the previous inheritance directory as a second argument to verify the recorded manifest and its six entries. The wrapper checks three source hashes, runs eight simulated scorer tests, compiles the worker, then compares three reports. Keep the local executable and raw logs private. Read the final Result field separately from report agreement and checksums. See the [expected matrices](wp3-release-audit.md#named-files-after-launch).
 
+### WP3 readback replay
+
+From the repository root, use the private parent directory of both released holdout archives. Optionally pass the earlier named-file directory as a second argument to verify its manifest and compare its three reports with the reconstruction.
+
+```bash
+base="$HOME/Downloads/ric-graded-assurance/evidence"
+bash experiments/reproduce_wp3_readback.sh "$base"
+```
+
+This exploratory [replay](../experiments/wp3_readback_replay.py) links archived WP2 measurements to synthetic WP3 reservations. Six [tests](../experiments/test_wp3_readback_replay.py) check coverage, timing and decisions. Development integration used generated archives. The lab replay requires both original private runs. The wrapper retains a new private CSV, a summary, test output, environment and manifest.
+
+1. Check the frozen manifests and reviewers, schedule, verdict counts, post-ACK bins and prior windows for all 100 commands. Stop on disagreement. The original observations and verdicts stay unchanged.
+2. Pair each command with its immediate successor within the same run. This gives 49 pairs per run. Do not connect the two sessions. Measure the gap from the previous ACK + 250 ms observation endpoint to the next request.
+3. Observe the previous target again in two half-open 100 ms bins from 250 to 50 ms before the next request. Apply the same slot coverage, demand, positive UE delivery, PRB bands and tolerance as WP2. The 50 ms lead is an assumed processing allowance. Actual online timing is unmeasured.
+4. For each pair, use the next scheduled quota and create a fresh synthetic proposal with valid approval. Run the same pinned WP3 reservation code on three separate SQLite databases. Keep the proposal, logical clock and nonce identical across the three arms.
+
+| Arm | Assumption |
+|---|---|
+| masked | The read-back ablation supplies fresh VERIFIED state regardless of the prior observation. |
+| no_refresh | Retain the previous observation with a hypothetical 200 ms lease. The non-overlap requirement guarantees at least 250 ms between its endpoint and the next request. Expiry is a designed control. |
+| refresh | Use the new window only if the frozen prior verdict was VERIFIED. A match has 150 ms of the hypothetical lease remaining. A prior UNKNOWN stays blocked pending checked recovery. |
+
+Report the fresh observation categories and reservation counts separately for each run. Keep all blocked rows. The simulator checks the updated status and lease through the monitor. It creates each pair independently, without carrying a simulated reservation into the next pair. This measures one-step eligibility under the chosen assumptions. It cannot measure sustained availability, live containment, closed-loop timing or false-belief dispatch. Any overshoot flag needs independent review. This reanalysis adds zero new trials to G2 or R4.
+
 **Venue.** Run [280] as a PST 2027 Security-track regular-paper project. The supervisor’s internal dates are **12 March 2027** for the full draft and **8 April 2027** for submission. The official deadline is **10 April 2027**. The regular-paper target is 10 IEEE two-column pages including references and appendices. The CFP requires double-blind review. The conference is 25–27 August in Sheffield. [Official PST CFP](https://pstnet.ca/pst2027/callforpapers.html)
 
 **Current priority.** Report G1, the aligned benign R1 exhibit and both WP2 holdouts at the **18 December 2026** checkpoint. For **8 January 2027**, review the three planned scenarios against the response and independent observations. Only a confirmed acknowledged divergence satisfies the outstanding G2 criterion. Keep rejections, missing evidence and synthetic examples separate.

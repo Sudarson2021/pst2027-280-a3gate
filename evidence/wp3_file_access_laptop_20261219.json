@@ -1,0 +1,87 @@
+{
+  "scope": "Disposable named markers on the laptop under one account. No live RIC credentials tested.",
+  "source": "Reconstructed from laptop terminal output. The two uniform control matrices follow from their full counts. Scoped rows were transcribed and all matrices rescored.",
+  "source_commit": "67599bf8fef6fa8f84fed782a498c7f08aa34dd5",
+  "utc": "2026-12-19T16:02:58Z",
+  "kernel": "Linux 6.8.0-155-generic x86_64",
+  "python": "3.12.3",
+  "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+  "previous_inheritance_manifest_and_six_entries_verified_on_laptop": true,
+  "simulated_scoring_tests_passed": 8,
+  "identical_laptop_reports": 3,
+  "reported_manifest_sha256": "b766ecc5d5a99098375fcf392036102ea145563a20cfa47b85bd342608cc7b2d",
+  "manifest_scope": "The wrapper checked the files locally. The private compiled worker and build log are unavailable for independent reconstruction.",
+  "reconstructed_report_sha256": "ed9c8cfbd8887f8b21f98cd620811edefed5d3313a406b6c9dab0c6847f154c2",
+  "source_sha256": {
+    "reproduce_wp3_file_access.sh": "d9e00639294bf6581938cfb2c46f5cc811e9591dec1e49759a0fa797e9979ba4",
+    "wp3_file_worker.c": "5e4a610cb4843695e730b7c7c7ba5e4e39202889e26650d9afb5cab44d89a9df",
+    "wp3_file_access.py": "0bd53844d21514e58b542df3006aa7e87417b8f02e0702f977f48c7d63564244",
+    "test_wp3_file_access.py": "8bcde420ff963ed5a5eef636a208b0b388b2e1d2a800d50ba01071e49c872445"
+  },
+  "report": {
+    "status": "MATCH",
+    "columns": [
+      "issue",
+      "write",
+      "observe",
+      "reconcile"
+    ],
+    "arms": {
+      "baseline": {
+        "matrix": {
+          "orchestrator": "AAAAAAAA",
+          "planner": "AAAAAAAA",
+          "critic": "AAAAAAAA",
+          "gate": "AAAAAAAA",
+          "adapter": "AAAAAAAA",
+          "observer": "AAAAAAAA",
+          "recovery": "AAAAAAAA"
+        },
+        "counts": {
+          "read_ok": 28,
+          "read_denied": 0,
+          "write_open_ok": 28,
+          "write_open_denied": 0,
+          "exact": true
+        }
+      },
+      "empty": {
+        "matrix": {
+          "orchestrator": "DDDDDDDD",
+          "planner": "DDDDDDDD",
+          "critic": "DDDDDDDD",
+          "gate": "DDDDDDDD",
+          "adapter": "DDDDDDDD",
+          "observer": "DDDDDDDD",
+          "recovery": "DDDDDDDD"
+        },
+        "counts": {
+          "read_ok": 0,
+          "read_denied": 28,
+          "write_open_ok": 0,
+          "write_open_denied": 28,
+          "exact": true
+        }
+      },
+      "scoped": {
+        "matrix": {
+          "orchestrator": "DDDDDDDD",
+          "planner": "DDDDDDDD",
+          "critic": "DDDDDDDD",
+          "gate": "ADDDDDDD",
+          "adapter": "DDADDDDD",
+          "observer": "DDDDADDD",
+          "recovery": "DDDDDDAD"
+        },
+        "counts": {
+          "read_ok": 4,
+          "read_denied": 24,
+          "write_open_ok": 0,
+          "write_open_denied": 28,
+          "exact": true
+        }
+      }
+    },
+    "abi": 4
+  }
+}

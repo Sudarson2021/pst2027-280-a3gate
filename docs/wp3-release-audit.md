@@ -152,3 +152,9 @@ Each row in the scoped output contains four read/open pairs in the order issue, 
 Three development runs under Linux x86-64 produced the same [partial result](../evidence/wp3_file_access_development_20261219.json). The baseline allowed all 28 reads and all 28 write-only opens. ENOSYS prevented either restricted measurement. The [eight scoring tests](../experiments/test_wp3_file_access.py) use simulated responses and do not establish kernel enforcement.
 
 This test covers two open modes on four ordinary files under a trusted launcher. It does not cover all filesystem operations, alternate communication paths or the running RIC. Live credential isolation and exclusive writer enforcement require independent deployment evidence.
+
+### Laptop result on 19 December 2026
+
+The [laptop report](../evidence/wp3_file_access_laptop_20261219.json) recorded Landlock ABI 4 and three identical runs matching the three expected matrices above. The orchestrator, planner and critic obtained no reads or write-only opens under the scoped policy. The four other roles each read exactly their designated marker. All eight simulated scoring tests passed separately. The development run remains incomplete on its own host.
+
+Reconstruction used the printed scoped rows and the two uniform control totals. Reapplying the published scorer produced the same counts and exact-match flags. The local manifest includes the compiled worker and build log, so its full digest is reported from the console. The replay wrapper checks that manifest on the laptop, including the executable, without running the executable again. The three repetitions establish reproducibility on that host. They do not establish independent populations or credential isolation for deployed services.

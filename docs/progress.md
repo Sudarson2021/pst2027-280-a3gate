@@ -89,8 +89,10 @@ The [Linux startup experiment](wp3-release-audit.md#descriptor-inheritance) meas
 
 The [named-file pilot](wp3-release-audit.md#named-files-after-launch) measures a different access path using disposable files. The development host ran the unrestricted control three times and passed all eight simulated scoring tests. The Landlock query returned ENOSYS. The [archived development report](../evidence/wp3_file_access_development_20261219.json) is INCOMPLETE. No restricted configuration was measured on that host.
 
+The [laptop](../evidence/wp3_file_access_laptop_20261219.json) reported Landlock ABI 4 at `67599bf`. Three identical runs passed the unrestricted, empty and scoped comparisons. In each scoped run only the four designated reads succeeded. All 28 write-only opens were denied. These checks cover ordinary file opens on disposable markers. The reported manifest includes a private executable, so the next laptop command verifies its entries locally.
+
 ## Next checkpoint
 
-Verify the inheritance manifest and run the named-file comparison on the laptop. Obtain a role map and verify the restricted adapter separately. The wider R2 comparison, mutation coverage and observed R5 containment remain open. The current fixture uses fixed schemas and a logical clock. Its 100 ms evidence age and 50 ms capability lifetime are test inputs only. Full graph handling, general canonicalisation, credential isolation and E2 dispatch remain open.
+Verify the named-file manifest and run the [offline comparison](experiment-runbook.md#wp3-readback-replay) on both archives. Development checks used synthetic traces only. Obtain a role map and verify the restricted adapter separately. The wider R2 comparison, mutation coverage and observed R5 containment remain open. The current fixture uses fixed schemas and a logical clock. Its 100 ms evidence age and 50 ms capability lifetime are test inputs only. Full graph handling, general canonicalisation, credential isolation and E2 dispatch remain open.
 
 For each planned R1 scenario, record the E2 response, evidence quality and independently observed outcome. G2 remains open pending a confirmed acknowledged divergence. Keep rejections and insufficient observations separate.
