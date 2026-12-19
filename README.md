@@ -21,11 +21,12 @@ Research progress and experiment preparation for IEEE PST 2027.
 | WP3 local release | [14 local receipt checks](docs/wp3-release-audit.md) matched. [Laptop replication](evidence/wp7/local_replication_20261218.json) matched. Live credential isolation and gated E2 release remain unverified. |
 | WP3 deployment review | Both [archive subsets](evidence/wp3_deployment_20261218.json) matched the direct scheduled writer. Each service retained its image ID across the two archives and the later snapshot. |
 | WP3 process handoff | [19 steps in four offline scenarios](evidence/wp3_handoff_20261219.json) matched in ten development runs. [Three laptop reports](evidence/wp3_handoff_laptop_20261219.json) matched exactly. |
-| WP3 checked recovery | [Two 25-step offline sequences](evidence/wp3_reconcile_20261219.json) tested a signed baseline observation and separate approval after interruption. Credential isolation remains open. |
+| WP3 checked recovery | [Two 25-step offline sequences](evidence/wp3_reconcile_20261219.json) tested a signed baseline observation and separate approval after interruption. [Laptop reports](evidence/wp3_reconcile_laptop_20261219.json) matched 3/3. |
+| WP3 process startup | [Seven roles and four synthetic markers](docs/wp3-release-audit.md#descriptor-inheritance) yielded four intended grants and 24 closed slots under explicit assignment. [Development results](evidence/wp3_inheritance_20261219.json) |
 
 ## Next milestone
 
-[Reproduce the recovery test](docs/experiment-runbook.md#wp3-checked-recovery) on the laptop. Verify the intended service identities, write permissions and recovery authority separately before claiming live mediation.
+[Reproduce the process startup test](docs/experiment-runbook.md#wp3-descriptor-inheritance) on the laptop. Verify the intended service identities, write permissions and recovery authority separately before claiming live mediation.
 
 Run 2 meets the benign sequence requirement for G2. R1 and G2 still need an acknowledged divergence supported by independent observations. [Compare the two private runs locally](docs/experiment-runbook.md#wp2-replication).
 

@@ -1,0 +1,169 @@
+{
+  "scope": "Linux same-account inheritance of synthetic markers only",
+  "script_sha256": "1c630ce872865511b1ed2378a269698a923266cd8fdada72f2c2871d8bae09f2",
+  "columns": [
+    "issue",
+    "write",
+    "observe",
+    "reconcile"
+  ],
+  "arms": {
+    "shared": {
+      "matrix": {
+        "orchestrator": [
+          "proof",
+          "proof",
+          "proof",
+          "proof"
+        ],
+        "planner": [
+          "proof",
+          "proof",
+          "proof",
+          "proof"
+        ],
+        "critic": [
+          "proof",
+          "proof",
+          "proof",
+          "proof"
+        ],
+        "gate": [
+          "proof",
+          "proof",
+          "proof",
+          "proof"
+        ],
+        "adapter": [
+          "proof",
+          "proof",
+          "proof",
+          "proof"
+        ],
+        "observer": [
+          "proof",
+          "proof",
+          "proof",
+          "proof"
+        ],
+        "recovery": [
+          "proof",
+          "proof",
+          "proof",
+          "proof"
+        ]
+      },
+      "counts": {
+        "proofs": 28,
+        "closed": 0,
+        "extra": 24,
+        "missing": 0
+      }
+    },
+    "empty": {
+      "matrix": {
+        "orchestrator": [
+          "closed",
+          "closed",
+          "closed",
+          "closed"
+        ],
+        "planner": [
+          "closed",
+          "closed",
+          "closed",
+          "closed"
+        ],
+        "critic": [
+          "closed",
+          "closed",
+          "closed",
+          "closed"
+        ],
+        "gate": [
+          "closed",
+          "closed",
+          "closed",
+          "closed"
+        ],
+        "adapter": [
+          "closed",
+          "closed",
+          "closed",
+          "closed"
+        ],
+        "observer": [
+          "closed",
+          "closed",
+          "closed",
+          "closed"
+        ],
+        "recovery": [
+          "closed",
+          "closed",
+          "closed",
+          "closed"
+        ]
+      },
+      "counts": {
+        "proofs": 0,
+        "closed": 28,
+        "extra": 0,
+        "missing": 4
+      }
+    },
+    "scoped": {
+      "matrix": {
+        "orchestrator": [
+          "closed",
+          "closed",
+          "closed",
+          "closed"
+        ],
+        "planner": [
+          "closed",
+          "closed",
+          "closed",
+          "closed"
+        ],
+        "critic": [
+          "closed",
+          "closed",
+          "closed",
+          "closed"
+        ],
+        "gate": [
+          "proof",
+          "closed",
+          "closed",
+          "closed"
+        ],
+        "adapter": [
+          "closed",
+          "proof",
+          "closed",
+          "closed"
+        ],
+        "observer": [
+          "closed",
+          "closed",
+          "proof",
+          "closed"
+        ],
+        "recovery": [
+          "closed",
+          "closed",
+          "closed",
+          "proof"
+        ]
+      },
+      "counts": {
+        "proofs": 4,
+        "closed": 24,
+        "extra": 0,
+        "missing": 0
+      }
+    }
+  },
+  "matched": true
+}

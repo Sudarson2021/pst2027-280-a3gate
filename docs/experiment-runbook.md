@@ -94,6 +94,17 @@ bash experiments/reproduce_wp3_reconcile.sh "$base"
 
 For a new checkout, use just the first argument. The wrapper writes a new private folder, checks three regenerated reports against the [reference](../evidence/wp3_reconcile_20261219.json) and verifies its own manifest. Read the [scenario definitions and limitations](wp3-release-audit.md#checked-recovery). The previous deployment and handoff results are separate from the recovery report.
 
+### WP3 descriptor inheritance
+
+Use a Linux checkout with Python 3.10 or later and an existing private evidence directory. From the repository root run the following. No actual keys, configuration, network traffic, Docker access or administrative privileges are required.
+
+```bash
+base="$HOME/Downloads/ric-graded-assurance/evidence"
+bash experiments/reproduce_wp3_inheritance.sh "$base"
+```
+
+On the original laptop, optionally append the full path of the prior recovery directory as a second argument to check the recorded manifest and all five entries. The wrapper verifies the pinned scripts and report, runs six tests, compares three independent regenerations against the [reference](../evidence/wp3_inheritance_20261219.json) and hashes the local outputs. Report the [three matrices](wp3-release-audit.md#descriptor-inheritance) separately. Missing support or an unexpected worker error leaves the comparison incomplete.
+
 **Venue.** Run [280] as a PST 2027 Security-track regular-paper project. The supervisor’s internal dates are **12 March 2027** for the full draft and **8 April 2027** for submission. The official deadline is **10 April 2027**. The regular-paper target is 10 IEEE two-column pages including references and appendices. The CFP requires double-blind review. The conference is 25–27 August in Sheffield. [Official PST CFP](https://pstnet.ca/pst2027/callforpapers.html)
 
 **Current priority.** Report G1, the aligned benign R1 exhibit and both WP2 holdouts at the **18 December 2026** checkpoint. For **8 January 2027**, review the three planned scenarios against the response and independent observations. Only a confirmed acknowledged divergence satisfies the outstanding G2 criterion. Keep rejections, missing evidence and synthetic examples separate.

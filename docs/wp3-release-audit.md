@@ -92,3 +92,35 @@ Under a SQLite write lock, the checker requires UNKNOWN, both signatures and an 
 The harness reopens the database and checks integrity, both targets, ledger, ownership, receipts and the recovery record after every step. The [reference report](../evidence/wp3_reconcile_20261219.json) was byte-identical across ten development executions using Python 3.12.16, SQLite 3.55.0 and cryptography 50.0.0. Final cumulative receipt counts were one and two, respectively. Each sequence added exactly one new receipt.
 
 Steps are dependent within each sequence. The harness controls both keys in one process under one account. It assumes a trusted clock, truthful observer, valid qualification flag and authorised recovery policy. Effective credential isolation, real observer behaviour, live recovery and R5 containment remain open.
+
+### Recovery replication
+
+At `0ae096b` the [laptop](../evidence/wp3_reconcile_laptop_20261219.json) matched all three recovery reports. Recovery advanced the version without recording a new request. Only the fresh version-2 request added a receipt. Final PENDING means the local request still awaits observation. The earlier 100% read-back was a supplied test input.
+
+## Descriptor inheritance
+
+This [offline experiment](../experiments/wp3_inheritance.py) asks which markers are usable through the four file descriptors a trusted launcher manages at process startup. The four markers represent privileged functions only. In particular, the planner and critic may have other identity material outside this test.
+
+| Worker role | Issuance | Writing | Observation | Recovery |
+|---|---|---|---|---|
+| Orchestrator | Closed | Closed | Closed | Closed |
+| Planner | Closed | Closed | Closed | Closed |
+| Critic | Closed | Closed | Closed | Closed |
+| Gate | Proof | Closed | Closed | Closed |
+| Adapter | Closed | Proof | Closed | Closed |
+| Observer | Closed | Closed | Proof | Closed |
+| Recovery | Closed | Closed | Closed | Proof |
+
+The parent creates four random 32-byte markers in a private temporary directory. It opens each file read-only, unlinks its name and keeps a descriptor that closes on execution by default. Each worker starts in a fresh interpreter with an explicit descriptor list, a minimal environment, and a fresh random challenge. It checks only the four assigned fixture slot numbers. It verifies object identity, size and access mode before reading. A proof requires a response matching the parent's HMAC for that marker and challenge. A closed slot requires EBADF. Other errors or incomplete responses interrupt evaluation. No marker or challenge response appears in the report.
+
+All three arms use the same four objects within a run. The reference assigns one marker each to the gate, adapter, observer and recovery roles. Extra and missing counts compare each arm with that reference. The controls check that the procedure can observe both access and closure.
+
+| Arm | Proofs | Closed | Extra | Missing |
+|---|---:|---:|---:|---:|
+| Shared, pass all four to every worker | 28 | 0 | 24 | 0 |
+| Empty, pass none | 0 | 28 | 0 | 4 |
+| Scoped, pass by role | 4 | 24 | 0 | 0 |
+
+The [report](../evidence/wp3_inheritance_20261219.json) matched byte for byte across ten development executions on Linux x86-64 with Python 3.12.16. [Six tests](../experiments/test_wp3_inheritance.py) include an extra grant, a role swap that preserves the total, missing results, an invalid response and an inconclusive slot. Each matrix contains 28 dependent observations. Repetitions measure reproducibility.
+
+All children run under the same account and the parent knows all markers. This new fixture does not wrap the original WP2 driver or the WP3 reconciliation code. It measures explicit inheritance at launch only. Alternate file access, service accounts, network authority, access to another process, live credentials, and exclusive E2 writing remain outside the result. The development host lacked the Linux Landlock interface. No filesystem confinement result is claimed.
