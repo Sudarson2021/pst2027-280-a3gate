@@ -447,7 +447,7 @@ We will compare models on matched KPM scenarios, scoring recommendations, unsupp
 Typed dependencies build on provenance concepts formalised in PROV-DM \cite{prov}. PRGA checks captured policy and resource versions and leases before release. On its scripted OAI RFsim REST path, it implements atomic conditional writes and independently reads back PRB masks. PRGA adopts a non-adversarial model \cite{prga}. A3Gate couples independently observed E2 outcomes to subsequent dispatch authority and enforces run-scoped binding of evidence and approvals.
 
 \section{Limitations and Ethics}
-The study scope is a single cell, ZeroMQ transport without over-the-air RF and one control knob. A signed observation authenticates its provenance. Truth depends on source integrity and corroboration, including when several agents see the same false observation. The configuration envelope does not establish QoS adequacy. Complete mediation is a design assumption awaiting deployment verification.
+We tested one control on one cell over ZeroMQ without over-the-air RF. In a separate connectivity check after UE context release, both tunnel routes remained present, yet none of five pings returned and the scheduler log did not advance. We excluded this check from control trials because it issued no command. A signed observation authenticates its provenance. Truth depends on source integrity and corroboration, including when several agents see the same false observation. The configuration envelope does not establish QoS adequacy. Complete mediation is a design assumption awaiting deployment verification.
 
 \begin{thebibliography}{9}
 \bibitem{hardy}

@@ -155,8 +155,12 @@ The [laptop review](../evidence/r1_restart_review_20261219.json) passed four tes
 
 The archived ACK and next request were 9,895.957 seconds apart. This interval spans two separate measurements. The evidence cannot establish restart duration, continuous quota enforcement, or reversion of a lower cap. No D3 trial was added. A subsequent status check found a UE release as the latest visible context event despite running processes and established E2 and AMF associations.
 
+### UE delivery check
+
+At 21:18:21 UTC on 19 December the [lab check](../evidence/r1_ue_check_20261219.json) confirmed the Open5GS and UE routes but received zero of five ICMP replies. The previous context event was a release. The gNB log did not grow during observation. No current grants could be established from that log. All five diagnostic tests passed. This is a connectivity failure with an unresolved cause. It contributes zero control attempts and leaves D3 open.
+
 ## Next checkpoint
 
-Check [current UE delivery](experiment-runbook.md#current-ue-check) and re-establish a baseline before a dedicated D3 trial. The 8 January checkpoint also covers D2 and D4. R7 still requires instrumentation of live stages. Obtain a role map and verify the restricted adapter separately. The wider R2 comparison, mutation coverage and observed R5 containment remain open. The current fixture uses fixed schemas and a logical clock. Its 100 ms evidence age and 50 ms capability lifetime are test inputs only. Full graph handling, general canonicalisation, credential isolation and E2 dispatch remain open.
+Recover the [released lab session](experiment-runbook.md#released-session-recovery) and re-establish a loaded baseline before a dedicated D3 trial. The 8 January checkpoint also covers D2 and D4. R7 still requires instrumentation of live stages. Obtain a role map and verify the restricted adapter separately. The wider R2 comparison, mutation coverage and observed R5 containment remain open. The current fixture uses fixed schemas and a logical clock. Its 100 ms evidence age and 50 ms capability lifetime are test inputs only. Full graph handling, general canonicalisation, credential isolation and E2 dispatch remain open.
 
 For each planned R1 scenario, record the E2 response, evidence quality and independently observed outcome. G2 remains open pending a confirmed acknowledged divergence. Keep rejections and insufficient observations separate.

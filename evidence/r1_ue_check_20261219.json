@@ -1,0 +1,18 @@
+{
+  "source_commit": "e12b60cd35d337299ecaec969d643b21f232c718",
+  "ue_check_manifest_sha256": "de004e8337554b7e73dbe997ce21c1836cde35f52e94b0946e1a60dd5f892836",
+  "time_utc": "2026-12-19T21:18:21Z",
+  "provenance": "Laptop console summary. The private manifest covers the revision, test log, time and diagnostic output.",
+  "tests_passed": 5,
+  "routes_confirmed": ["ogstun", "tun_srsue"],
+  "prior_context": "release",
+  "new_context": "unseen",
+  "pings": 5,
+  "replies": 0,
+  "fresh_log_bytes": 0,
+  "fresh_grant_lines": 0,
+  "outcome": "RELEASE_WITHOUT_DELIVERY",
+  "quota_requests": 0,
+  "additional_trials": 0,
+  "interpretation": "The check found no current UE delivery. The lack of new log entries leaves actual scheduling unobserved. No control was tested, so this provides no evidence of quota divergence or of its cause."
+}

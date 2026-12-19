@@ -35,7 +35,7 @@ Research progress and experiment preparation for IEEE PST 2027.
 
 ## Next milestone
 
-Prepare the [8 January probes](docs/experiment-runbook.md#january-scenario-review). The archived restart followed a 100% restoration, leaving reversion of a lower cap untested. Verify the intended service identities, write permissions and recovery authority separately before claiming live mediation.
+[Recover the released UE session](docs/experiment-runbook.md#released-session-recovery) and confirm a fresh loaded baseline before the [8 January probes](docs/experiment-runbook.md#january-scenario-review). The archived restart followed a 100% restoration, leaving reversion of a lower cap untested. Verify the intended service identities, write permissions and recovery authority separately before claiming live mediation.
 
 Run 2 meets the benign sequence requirement for G2. R1 and G2 still need an acknowledged divergence supported by independent observations. [Compare the two private runs locally](docs/experiment-runbook.md#wp2-replication).
 

@@ -293,6 +293,21 @@ The wrapper checks the private review manifest and five local tests. It uses sud
 
 These are connectivity checks only. A later reattachment may establish a different UE context, even when numeric identifiers repeat. Keep any preparation restart separate from a planned D3 observation.
 
+### Released session recovery
+
+The December [delivery check](../evidence/r1_ue_check_20261219.json) found both expected routes but no replies, no new log bytes and a prior UE release. It did not establish the cause of the interruption. This recovery applies only to the original single-UE ZeroMQ session from WP2 replication 2. Use an interactive terminal while the lab is idle and neither process is needed by another experiment. Leave both old processes in place for the identity checks.
+
+~~~bash
+base="$HOME/Downloads/ric-graded-assurance/evidence"
+bash experiments/recover_r1_radio.sh --restart-released-pair "$base/r1-ue-check-aVxdjW"
+~~~
+
+The script verifies the diagnostic and replication manifests, boot, process identities, executable and configuration digests, original log inode and required services. It repeats the five tunnel pings. A changed observation or fresh log activity stops the procedure. If the released state persists, it sends SIGINT to the pinned srsUE and then to the pinned gNB, preserves the previous log and waits 65 seconds before starting the gNB. No forced termination or automatic retry is used. Docker services remain running.
+
+The new private directory contains a 20-second setup capture, its checksum and the station logs. The script checks acceptance of RC function 3 before starting srsUE in the foreground. Keep the terminal open after the result. A background check looks for the expected mapping, a new PDU session, E2 and AMF associations, tunnel replies and fresh grants. The manifest covers the setup capture and completed check artifacts. Active console logs are excluded because they may continue to grow. A failed or interrupted start may leave a partially restored session. Preserve the directory and inspect the error before taking further action.
+
+The recovery sends no quota request. Count it separately from D3. Confirm a fresh loaded baseline and the scope of any subsequent control before evaluating persistence across a planned restart.
+
 **Venue.** Run [280] as a PST 2027 Security-track regular-paper project. The supervisor’s internal dates are **12 March 2027** for the full draft and **8 April 2027** for submission. The official deadline is **10 April 2027**. The regular-paper target is 10 IEEE two-column pages including references and appendices. The CFP requires double-blind review. The conference is 25–27 August in Sheffield. [Official PST CFP](https://pstnet.ca/pst2027/callforpapers.html)
 
 **Current priority.** G1, the aligned benign R1 exhibit and both WP2 holdouts are recorded. For **8 January 2027**, review the three planned scenarios against the response and independent observations. Only a confirmed acknowledged divergence satisfies the outstanding G2 criterion. Keep rejections, missing evidence and synthetic examples separate.
