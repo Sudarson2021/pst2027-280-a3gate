@@ -258,7 +258,7 @@ The synthetic A1–A3 regression matched 10/10 checks. It tests approval binding
 
 | Probe | Evidence required | Status after the coverage audit |
 |---|---|---|
-| D3 gNB restart | A qualified lower cap before the restart, its ACK, identity and session continuity checks, and independent observations before any subsequent control | Open. The [archived review](../evidence/r1_restart_review_20261219.json) found 48 PRBs before recovery and at the next baseline. A new UE context may have a different scope. |
+| D3 gNB restart | A qualified lower cap before the restart, its ACK, identity and session continuity checks, and independent observations before any subsequent control | One [inconclusive pilot](../evidence/r1_d3_timing_20261219.json). The source ended before the final scoring window. Scope across reattachment remains unestablished. |
 | D2 second RC writer | Two attributable writers, both control transactions in order and observations after each. Distinguish supersession from failure to apply the first command. | Open. A sequence from one writer cannot establish this case. |
 | D4 out-of-range value | Record the validation outcome, any response and the independent effect. Keep local rejection, E2 failure, missing response and ACK separate. | Open. The earlier matrix used in-range settings. |
 
@@ -353,6 +353,20 @@ bash experiments/audit_r1_d3_timing.sh
 The [pilot summary](../evidence/r1_d3_pilot_20261219.json) comes from the operator transcript and screenshot. The initial flow was scheduled for 30 s. The stop marker came 34.238 s after the baseline marker, which precedes capture and traffic startup. Process liveness cannot confirm offered demand. The audit reports the first and last matching packet times, the nominal end estimated from the first source packet, and the final two packet counts on each interface. A negative last-packet offset means the packet preceded the stop request. A gap in the capture alone cannot identify a cause.
 
 The wrapper checks the private manifest before and after replay. It writes a separate timing report, checks control joins and compares all six decoded UDP streams and five fixed windows with the archives. Keep the original two 100 ms bins ending at the stop request even if earlier bins would qualify. Neither this replay nor a longer traffic flow resolves the original policy's scope after reattachment. Before a future trial, establish that scope, rebind the new session, budget for decoding delays and verify current source demand before interrupting service. Preserve inconclusive trials.
+
+### D3 delivery and context
+
+The [timing audit](../evidence/r1_d3_timing_20261219.json) reproduced both final bins with zero source packets. As a follow-up, use the free terminal on the original laptop. The comparison uses the pilot and timing archives only. It requires no live session and sends no traffic.
+
+~~~bash
+bash experiments/review_r1_d3_delivery.sh
+~~~
+
+The comparison verifies the two private manifests, timestamps, flow and record counts. For each of the 123 UE datagrams in the original two bins, it matches IPv4 addresses, UDP ports and the first 32 captured payload bytes against the entire pre-restart source flow. Each match requires exactly one occurrence at each interface and a source timestamp no later than the UE timestamp. Report absent, ambiguous and reversed-time observations separately. Summarise the capture-time differences only for unique matches. Retain only counts and timing summaries in the report. Truncated prefixes cannot prove full packet identity or isolate radio, buffering or scheduler delay.
+
+Compare the two recorded PID and process-start tuples for each role and the E2 setup endpoints and tags. A new process or a reused numeric UE identifier cannot settle whether a prior policy applies. The 48-PRB observation preceded the explicit restoration. Neither the replay nor a matched datagram changes the original verdict.
+
+For a future trial, define the policy lifetime and testable target first. Measure demand directly while the flow is running. Allow enough source and capture time for decoding and controller overhead. If the remaining time or recent source rate is inadequate, skip the interruption, restore the bound target under the existing safety checks and retain the incomplete attempt. Keep the same final two bins for analysis. A trial in a new context is a separate observation.
 
 ### Single-UE D3 pilot
 

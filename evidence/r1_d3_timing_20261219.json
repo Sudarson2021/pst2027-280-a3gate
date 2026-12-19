@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-19",
+  "provenance": "Operator-reported laptop replay of one previously recorded pilot. No additional trial.",
+  "audit_commit": "2c3f7810eb01e702c180b1ab8080b924a75d5316",
+  "audit_manifest_sha256": "ffb30366e73bb649fdfe0d28f2a3e774a36a3c7306475c2faa44403bf7f26d81",
+  "pilot_summary": "r1_d3_pilot_20261219.json",
+  "pilot_manifest_sha256": "82371f753aebae7edb967f5e3fcfafd0addc8e1ed4a57a0de3c40363a595cc6e",
+  "reproduced": {
+    "tests_passed": 7,
+    "controls_matched": 2,
+    "new_setup_matched": true,
+    "udp_captures_matched": 6,
+    "fixed_windows_matched": 5
+  },
+  "time_origin": "Host marker immediately before requesting gNB SIGINT",
+  "bin_edges_ms": [-200, -100, 0],
+  "intervals": "left-closed, right-open",
+  "timing": {
+    "finding": "LAST_CAPTURED_SOURCE_BEFORE_WINDOW",
+    "source_counts": [0, 0],
+    "ue_counts": [61, 62],
+    "baseline_marker_to_stop_ms": 34238.138763,
+    "first_source_after_marker_ms": 694.172123,
+    "source_span_ms": 30023.033,
+    "last_source_relative_stop_ms": -3520.93364,
+    "last_ue_relative_stop_ms": 142.34236,
+    "stop_minus_nominal_end_ms": 3543.96664,
+    "client_server_exit_codes": [124, 124]
+  },
+  "nominal_interval_s": 30,
+  "last_source_to_start_of_final_window_ms": 3320.93364,
+  "final_pre_stop_band": "UNKNOWN",
+  "decision": "INCONCLUSIVE",
+  "ue_scope_continuity": "UNESTABLISHED",
+  "interpretation": "The captured source span closely tracks the configured duration. The last source packet preceded both final bins. Process liveness and late delivery cannot establish simultaneous offered demand. The cause of the source ending and the fate of the earlier UE policy are unresolved."
+}
