@@ -1,0 +1,30 @@
+{
+  "status": "INCOMPLETE",
+  "columns": [
+    "issue",
+    "write",
+    "observe",
+    "reconcile"
+  ],
+  "arms": {
+    "baseline": {
+      "matrix": {
+        "orchestrator": "AAAAAAAA",
+        "planner": "AAAAAAAA",
+        "critic": "AAAAAAAA",
+        "gate": "AAAAAAAA",
+        "adapter": "AAAAAAAA",
+        "observer": "AAAAAAAA",
+        "recovery": "AAAAAAAA"
+      },
+      "counts": {
+        "read_ok": 28,
+        "read_denied": 0,
+        "write_open_ok": 28,
+        "write_open_denied": 0,
+        "exact": true
+      }
+    }
+  },
+  "unavailable": "ENOSYS"
+}

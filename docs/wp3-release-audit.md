@@ -124,3 +124,31 @@ All three arms use the same four objects within a run. The reference assigns one
 The [report](../evidence/wp3_inheritance_20261219.json) matched byte for byte across ten development executions on Linux x86-64 with Python 3.12.16. [Six tests](../experiments/test_wp3_inheritance.py) include an extra grant, a role swap that preserves the total, missing results, an invalid response and an inconclusive slot. Each matrix contains 28 dependent observations. Repetitions measure reproducibility.
 
 All children run under the same account and the parent knows all markers. This new fixture does not wrap the original WP2 driver or the WP3 reconciliation code. It measures explicit inheritance at launch only. Alternate file access, service accounts, network authority, access to another process, live credentials, and exclusive E2 writing remain outside the result. The development host lacked the Linux Landlock interface. No filesystem confinement result is claimed.
+
+### Laptop inheritance replication
+
+The [laptop replication](../evidence/wp3_inheritance_laptop_20261219.json) at `5e8f413` matched the exact role assignments and all three matrices in three runs. Six test cases passed. The private manifest digest is consistent with reconstruction from the printed environment and test transcript, the published report and the generated summary. The original markers were unlinked before the worker started, so the inheritance test could not evaluate access by filename.
+
+## Named files after launch
+
+The [new launcher](../experiments/wp3_file_access.py) creates four disposable files in a new private directory. Their contents are their own fixed names. They represent the same issuance, writing, observation and recovery roles. Each file has mode 0600 and all workers run as its owner. No marker descriptor passes through exec. A fresh [worker](../experiments/wp3_file_worker.c) opens the names after launch. The test has no real key material, service calls or network access.
+
+The baseline adds no rules. The empty and scoped workers apply Landlock read-file and write-file rules to themselves with no new privileges. The scoped worker grants read access to its single designated marker when the role has one. The other three roles get no grant. All rule setup handles close before measurement. The test attempts a content-checked read and an independent write-only open without creating, truncating or writing data. Only EACCES counts as denial. Unexpected errors, failure to apply restrictions or an unavailable kernel interface leave the measurement incomplete.
+
+### Expected outcomes before laptop measurement
+
+| Arm | Reads | Read denials | Write-only opens | Write-open denials |
+|---|---:|---:|---:|---:|
+| Baseline | 28 | 0 | 28 | 0 |
+| Empty | 0 | 28 | 0 | 28 |
+| Scoped | 4 | 24 | 0 | 28 |
+
+Each row in the scoped output contains four read/open pairs in the order issue, write, observe, reconcile. A means allowed and D means denied. The adapter can read its writing marker but may not open it for writing. The checker compares exact role assignments, including the four expected grants from the descriptor matrix. The controls measure access in the same local setting. None of these counts is an estimate of production risk.
+
+* MATCH requires all three matrices to match the contract and the marker contents to remain unchanged.
+* MISMATCH identifies a measured discrepancy. Evaluation stops after the first discrepant arm.
+* INCOMPLETE means a required observation is unavailable. INCONSISTENT means repeated reports differ. Preserve the outputs in either case.
+
+Three development runs under Linux x86-64 produced the same [partial result](../evidence/wp3_file_access_development_20261219.json). The baseline allowed all 28 reads and all 28 write-only opens. ENOSYS prevented either restricted measurement. The [eight scoring tests](../experiments/test_wp3_file_access.py) use simulated responses and do not establish kernel enforcement.
+
+This test covers two open modes on four ordinary files under a trusted launcher. It does not cover all filesystem operations, alternate communication paths or the running RIC. Live credential isolation and exclusive writer enforcement require independent deployment evidence.

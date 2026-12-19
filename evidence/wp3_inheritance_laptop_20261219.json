@@ -1,0 +1,29 @@
+{
+  "source": "Laptop terminal output supplied by the researcher. Original files remain on the laptop.",
+  "source_commit": "5e8f413f11b2c9d4bbe3f2839d18fdb5158f9c86",
+  "utc": "2026-12-19T15:58:12Z",
+  "kernel": "Linux 6.8.0-155-generic x86_64",
+  "python": "3.12.3",
+  "prior_recovery_manifest_and_five_files_checked": true,
+  "wrapper_sha256": "a31082cdea14964d7407a6a27ef72418014ae35bce8cac3b17bb709271393766",
+  "script_sha256": "1c630ce872865511b1ed2378a269698a923266cd8fdada72f2c2871d8bae09f2",
+  "tests_sha256": "a924ca9ba57943ab519698e0f22750dec75bbba05ba063ba28653c14cbd3080c",
+  "reference": "wp3_inheritance_20261219.json",
+  "reference_sha256": "91915ee3de809ef853f53ab7f51858a7d82161f0992a9c0167c16b229f2dc647",
+  "tests_passed": 6,
+  "tests_total": 6,
+  "reports_matching_reference": 3,
+  "reports_generated": 3,
+  "reported_manifest_sha256": "f9f822aaea749db42e891e84f3e69c16a3dd77c44a685f3ba369c24d9ab37c6d",
+  "reconstruction": {
+    "method": "Use the printed environment and test transcript including 0.852s, three reference reports and the wrapper summary in manifest order.",
+    "environment_sha256": "6e04497114b88ed811232d7d9488e96098e26a937945616e3ef87b205cc2d809",
+    "test_log_sha256": "77fb887256953835b081117ab5c56b763f4815580437724c380647d2d0838c20",
+    "summary_sha256": "3afa4476eb69ca12a51df447a5d85e0e4ad3a7365aa337eb716738e6909d22f6",
+    "matches_reported_manifest": true
+  },
+  "shared": {"proofs": 28, "closed": 0, "extra": 24, "missing": 0},
+  "empty": {"proofs": 0, "closed": 28, "extra": 0, "missing": 4},
+  "scoped": {"proofs": 4, "closed": 24, "extra": 0, "missing": 0},
+  "scope": "Inheritance of synthetic markers only. File access after launch, deployed identities, credential isolation and exclusive E2 authority remain unverified."
+}

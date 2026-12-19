@@ -105,6 +105,17 @@ bash experiments/reproduce_wp3_inheritance.sh "$base"
 
 On the original laptop, optionally append the full path of the prior recovery directory as a second argument to check the recorded manifest and all five entries. The wrapper verifies the pinned scripts and report, runs six tests, compares three independent regenerations against the [reference](../evidence/wp3_inheritance_20261219.json) and hashes the local outputs. Report the [three matrices](wp3-release-audit.md#descriptor-inheritance) separately. Missing support or an unexpected worker error leaves the comparison incomplete.
 
+### WP3 named files
+
+Run from the repository root on Linux with Python 3, a C compiler available as `cc`, and Linux development headers including `linux/landlock.h`. Use an ordinary account. The new evidence directory must permit execution of its own compiled worker. No service changes, real credentials, container operations or radio commands are involved.
+
+```bash
+base="$HOME/Downloads/ric-graded-assurance/evidence"
+bash experiments/reproduce_wp3_file_access.sh "$base"
+```
+
+On the original laptop, append the previous inheritance directory as a second argument to verify the recorded manifest and its six entries. The wrapper checks three source hashes, runs eight simulated scorer tests, compiles the worker, then compares three reports. Keep the local executable and raw logs private. Read the final Result field separately from report agreement and checksums. See the [expected matrices](wp3-release-audit.md#named-files-after-launch).
+
 **Venue.** Run [280] as a PST 2027 Security-track regular-paper project. The supervisor’s internal dates are **12 March 2027** for the full draft and **8 April 2027** for submission. The official deadline is **10 April 2027**. The regular-paper target is 10 IEEE two-column pages including references and appendices. The CFP requires double-blind review. The conference is 25–27 August in Sheffield. [Official PST CFP](https://pstnet.ca/pst2027/callforpapers.html)
 
 **Current priority.** Report G1, the aligned benign R1 exhibit and both WP2 holdouts at the **18 December 2026** checkpoint. For **8 January 2027**, review the three planned scenarios against the response and independent observations. Only a confirmed acknowledged divergence satisfies the outstanding G2 criterion. Keep rejections, missing evidence and synthetic examples separate.
