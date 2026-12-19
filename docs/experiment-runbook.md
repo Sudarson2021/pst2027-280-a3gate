@@ -204,6 +204,24 @@ For size n, construct (n−4)/2 observation and claim pairs. Each claim referenc
 
 [Development results](../evidence/wp8/graph_development/graph.json) and [raw timings](../evidence/wp8/graph_development/graph.csv) are separate from the laptop runs.
 
+### Graph timing thresholds
+
+This exploratory analysis uses the original graph timing batches. It compares elapsed durations with the 25 and 50 ms processing allowances explored in the read-back study. The graph benchmark and radio archives are separate workloads. The comparison neither estimates live deadline misses nor changes the 50 ms reference. The local reservation stage is excluded.
+
+~~~bash
+set -euo pipefail
+umask 077
+base="$HOME/Downloads/ric-graded-assurance/evidence"
+out=$(mktemp -d "$base/wp8-graph-audit-XXXXXX")
+python3 -IB experiments/test_audit_wp8_graph.py -v 2>&1 | tee "$out/tests.txt"
+python3 -IBu experiments/audit_wp8_graph.py "$base/wp8-graph-gM5sRj" "$out/counts.csv" | tee "$out/summary.txt"
+(cd "$out" && sha256sum tests.txt counts.csv summary.txt > audit.sha256 && sha256sum -c audit.sha256)
+~~~
+
+The [audit](../experiments/audit_wp8_graph.py) verifies the exact laptop manifest and all seven entries, the source revision and the original [laptop summary](../evidence/wp8/graph_laptop_20261219.json). It checks the driver hash, CSV digest, sample order, input rotation, positivity and nearest ranks on each host. Preserve the original laptop directory. A fresh batch would have a different timestamp and manifest.
+
+For each size and host count elapsed times greater than or equal to the threshold in integer nanoseconds. Report equal values separately within that count. The longest run is consecutive validations of the same size in trial order, with other sizes interleaved. Ten consecutive 100-trial blocks show temporal variation and share the original 1,000-trial denominator. They are neither new batches nor independent experiments. Development counts at 25 and 50 ms are 0 and 0 for 10 events, 5 and 0 for 100 events, and 1,000 and 1,000 for 1,000 events.
+
 **Venue.** Run [280] as a PST 2027 Security-track regular-paper project. The supervisor’s internal dates are **12 March 2027** for the full draft and **8 April 2027** for submission. The official deadline is **10 April 2027**. The regular-paper target is 10 IEEE two-column pages including references and appendices. The CFP requires double-blind review. The conference is 25–27 August in Sheffield. [Official PST CFP](https://pstnet.ca/pst2027/callforpapers.html)
 
 **Current priority.** G1, the aligned benign R1 exhibit and both WP2 holdouts are recorded. For **8 January 2027**, review the three planned scenarios against the response and independent observations. Only a confirmed acknowledged divergence satisfies the outstanding G2 criterion. Keep rejections, missing evidence and synthetic examples separate.

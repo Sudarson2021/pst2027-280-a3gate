@@ -411,27 +411,32 @@ Laptop & Issue & 1.569 & 2.517 & 3.805 & 7.785\\
 The laptop had a higher median and a lower p99 than the development host (Table~\ref{tab:localtiming}). Five laptop jobs reached 25~ms and none reached 50~ms, compared with 66 and 20 on the development host. Throughput was 68.9 and 81.8 local receipts/s, respectively. Each host contributed one batch. Hardware and software differed, so we cannot attribute the difference to a single factor. A fixed logical clock kept validity checks independent of elapsed time. The timings exclude observation collection, inference and E2 exchange.
 
 \subsection{Signed graph validation}
-In a separate development experiment, we linked each observation to one claim and all claims to one proposal. A critique, decision and approval completed the graph. We cycled through five pre-signed inputs per size and checked every signature on every pass. After 20 warm-ups we timed 1,000 passes per size. Table~\ref{tab:graph} reports these timings alongside two separate single-observation measurements.
+We linked each observation to one claim and all claims to one proposal. A critique, decision and approval completed the graph. On each host we cycled through five pre-signed inputs per size. After 20 warm-ups we timed 1,000 passes per size, rechecking every signature. We also timed encoding and hashing one observation and verifying one signature over a precomputed digest (Table~\ref{tab:graph}).
 
 \begin{table}[!t]
 \centering
-\caption{Development host validation costs in ms, 1,000 measurements per row. Each graph pass rechecked all signatures.}
+\caption{Validation time in ms by host. Each operation has 1,000 measurements per host.}
 \label{tab:graph}
 \footnotesize
-\begin{tabular}{@{}lrrr@{}}
+\setlength{\tabcolsep}{1.7pt}
+\begin{tabular}{@{}lrrrrrr@{}}
 \toprule
-Operation & p50 & p95 & p99\\
+& \multicolumn{3}{c}{Development} & \multicolumn{3}{c}{Laptop}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Operation & p50 & p95 & p99 & p50 & p95 & p99\\
 \midrule
-Encode and hash one observation & 0.006 & 0.013 & 0.064\\
-Verify one signature & 0.107 & 0.212 & 0.474\\
-Validate 10 events & 1.301 & 2.102 & 3.381\\
-Validate 100 events & 13.245 & 16.952 & 20.890\\
-Validate 1,000 events & 134.655 & 157.555 & 179.751\\
+Encode and hash & 0.006 & 0.013 & 0.064 & 0.016 & 0.031 & 0.040\\
+Verify signature & 0.107 & 0.212 & 0.474 & 0.218 & 0.383 & 0.482\\
+10 events & 1.301 & 2.102 & 3.381 & 2.431 & 4.068 & 4.643\\
+100 events & 13.245 & 16.952 & 20.890 & 24.791 & 38.588 & 43.152\\
+1,000 events & 134.655 & 157.555 & 179.751 & 252.917 & 351.404 & 405.905\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Median validation time exceeded 50~ms for 1,000 events. The number of direct inputs to the proposal grew from 3 to 498, so this experiment cannot separate the cost of graph size from that of proposal fan-in. The validator used a fixed logical clock, one synthetic topology and a restricted ASCII encoding. It excluded signing and storage. Its timings and the local reservation timings come from separate workloads.
+Each tenfold increase in event count raised median validation time by about $10.2\times$ on both hosts. At 100 events the laptop p99 was 43.152~ms, yet the maximum reached 68.066~ms. At 1,000 events the median alone exceeded 50~ms on both hosts. The number of direct inputs to the proposal grew from 3 to 498, so graph size and proposal fan-in varied together.
+
+These measurements cover one synthetic topology, a restricted ASCII encoding and a fixed logical clock. They exclude signing and storage. We measured graph validation separately from local admission and radio control. The results cannot establish compliance with an online deadline.
 
 \subsection{Planned studies}
 We will compare models on matched KPM scenarios, scoring recommendations, unsupported claims, dispatch violations and utility separately. Further timing studies will cover model inference, E2 exchange and outcome verification.

@@ -27,11 +27,11 @@ Research progress and experiment preparation for IEEE PST 2027.
 | WP3 read-back | [Offline replay](evidence/wp3_readback_laptop_20261219.json) reproduced 100 frozen reviews. Fresh evidence supported 96/98 local reservations. One prior UNKNOWN and one sparse refresh blocked the other two. |
 | WP3 timing audit | [Laptop audit](evidence/wp3_readback_timing_20261219.json) matched 294 decisions. Eligibility was 96/98 at 50, 75, 100 and 150 ms and 97/98 at 0 and 25 ms. Only one pair changed. |
 | WP8 pilot | One batch of 1,000 local jobs per host. Median and p99 were 8.628 and 66.433 ms on [development](evidence/wp8/local_development_20261219.json) and 14.187 and 21.632 ms on the [laptop](evidence/wp8/local_laptop_20261219.json). |
-| WP8 graph timing | [Development batch](evidence/wp8/graph_development/graph.json) with 1,000 passes per size. Median times for 10, 100 and 1,000 signed events were 1.301, 13.245 and 134.655 ms. |
+| WP8 graph timing | At 10, 100 and 1,000 signed events the medians were 1.301, 13.245 and 134.655 ms on the [development host](evidence/wp8/graph_development/graph.json) and 2.431, 24.791 and 252.917 ms on the [laptop](evidence/wp8/graph_laptop_20261219.json). Each host recorded 1,000 passes per size. |
 
 ## Next milestone
 
-Replicate [signed graph timing](docs/experiment-runbook.md#signed-graph-timing) on the laptop and check the prior batch against its private files. Verify the intended service identities, write permissions and recovery authority separately before claiming live mediation.
+Check the [graph timing thresholds](docs/experiment-runbook.md#graph-timing-thresholds) in the two existing batches. Verify the intended service identities, write permissions and recovery authority separately before claiming live mediation.
 
 Run 2 meets the benign sequence requirement for G2. R1 and G2 still need an acknowledged divergence supported by independent observations. [Compare the two private runs locally](docs/experiment-runbook.md#wp2-replication).
 

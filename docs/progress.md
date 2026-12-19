@@ -112,8 +112,18 @@ The [laptop batch](../evidence/wp8/local_laptop_20261219.json) at 64543ff passed
 
 The [development run](../evidence/wp8/graph_development/graph.json) measured 1,000 validations per graph size after 20 warm-ups. Eleven regression tests passed. Each input pool contained five pre-signed graphs. The 10-, 100- and 1,000-event median times were 1.301, 13.245 and 134.655 ms. This covers one synthetic topology, with a larger number of parents at the proposal as size increases.
 
+At 43665db the [laptop](../evidence/wp8/graph_laptop_20261219.json) matched the prior local manifest, 1,000 samples, summary and throughput. Its graph reviewer passed all 11 tests and verified 5,000 timed values. The following times are in milliseconds. Each batch cycled through five inputs per size.
+
+| Events | Development p50 | Development p99 | Laptop p50 | Laptop p99 | Laptop max |
+|---:|---:|---:|---:|---:|---:|
+| 10 | 1.301 | 3.381 | 2.431 | 4.643 | 9.843 |
+| 100 | 13.245 | 20.890 | 24.791 | 43.152 | 68.066 |
+| 1,000 | 134.655 | 179.751 | 252.917 | 405.905 | 740.050 |
+
+Each tenfold size increase raised median time by about 10.2 times on each host. Graph size and proposal input count varied together. Neither the observed scaling nor the difference between hosts identifies a causal mechanism. For the 100-event laptop sample the p99 is below 50 ms and the maximum above it. Under the recorded nearest-rank rule, between 1 and 10 of the 1,000 passes reached 50 ms. The private CSV resolves the exact number.
+
 ## Next checkpoint
 
-[Repeat graph validation](experiment-runbook.md#signed-graph-timing) and verify the private laptop timing manifest. R7 still requires instrumentation of live stages. Obtain a role map and verify the restricted adapter separately. The wider R2 comparison, mutation coverage and observed R5 containment remain open. The current fixture uses fixed schemas and a logical clock. Its 100 ms evidence age and 50 ms capability lifetime are test inputs only. Full graph handling, general canonicalisation, credential isolation and E2 dispatch remain open.
+[Count threshold crossings](experiment-runbook.md#graph-timing-thresholds) and check the private graph manifest. R7 still requires instrumentation of live stages. Obtain a role map and verify the restricted adapter separately. The wider R2 comparison, mutation coverage and observed R5 containment remain open. The current fixture uses fixed schemas and a logical clock. Its 100 ms evidence age and 50 ms capability lifetime are test inputs only. Full graph handling, general canonicalisation, credential isolation and E2 dispatch remain open.
 
 For each planned R1 scenario, record the E2 response, evidence quality and independently observed outcome. G2 remains open pending a confirmed acknowledged divergence. Keep rejections and insufficient observations separate.

@@ -1,0 +1,55 @@
+{
+  "source": "Laptop console summary. Displayed milliseconds converted to integer nanoseconds. Raw CSV and timing JSON remain private.",
+  "source_commit": "43665db2c7096f160b41186a01d2b67170e50eb3",
+  "environment": {
+    "arch": "x86_64",
+    "available_cpus": 8,
+    "clock": "clock_gettime(CLOCK_MONOTONIC)",
+    "cpu": "11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz",
+    "cryptography": "41.0.7",
+    "kernel": "6.8.0-155-generic",
+    "measured": 1000,
+    "pool_per_size": 5,
+    "python": "3.12.3",
+    "script_sha256": "52bfd90823c72402ec0cbafa8e643bbc1dbcc653d7cbec9db898339217dce897",
+    "utc": "2026-12-19T16:34:02.878248+00:00",
+    "warmup": 20
+  },
+  "nearest_rank_ns": {
+    "encode_hash_ns": {
+      "p50": 16246,
+      "p95": 31088,
+      "p99": 40444,
+      "max": 144776
+    },
+    "verify_ns": {
+      "p50": 217679,
+      "p95": 382984,
+      "p99": 481735,
+      "max": 1079584
+    },
+    "graph10_ns": {
+      "p50": 2431174,
+      "p95": 4067940,
+      "p99": 4643354,
+      "max": 9843378
+    },
+    "graph100_ns": {
+      "p50": 24790638,
+      "p95": 38588050,
+      "p99": 43152407,
+      "max": 68065849
+    },
+    "graph1000_ns": {
+      "p50": 252916889,
+      "p95": 351404086,
+      "p99": 405904950,
+      "max": 740050347
+    }
+  },
+  "tests_passed": 11,
+  "checked_timings": 5000,
+  "previous_local_batch_verified_on_laptop": true,
+  "manifest_sha256": "0108e6cca4c5734c5c0a25995855246040f1e7eeff13f9a7f04e8a1eeb2224c5",
+  "scope": "One synthetic topology. Five pre-signed graphs per size, 20 warm-ups and 1,000 timed passes per size. Fixed logical time, no E2 or storage. No inference about general graph complexity or live deadline compliance."
+}
