@@ -101,8 +101,19 @@ The [timing audit](../evidence/wp3_readback_timing_20261219.json) at df747d2 mat
 
 The [development batch](../evidence/wp8/local_development_20261219.json) measured 1,000 serial operations after 50 warm-ups. The median, p95 and p99 were 8.628, 31.772 and 66.433 ms. The total reached 25 ms in 66 cases and 50 ms in 20. The worker completed 81.807 local receipts/s. Reopening the database confirmed all 1,050 entries. Five checks passed. This benchmark uses synthetic signed inputs and logical validity. It excludes network exchange and online observation.
 
+The [laptop batch](../evidence/wp8/local_laptop_20261219.json) at 64543ff passed five tests and checked the prior 588 timing rows. The local reviewer checked 1,000 samples and confirmed 1,050 records including warm-ups after reopening. Both machines used ext4. The laptop had a higher median and lower p95 and p99 than the development host. Hardware, runtime versions and background conditions were uncontrolled. Keep the batches separate.
+
+| Host | Median ms | p95 ms | p99 ms | Max ms | At least 25 ms | At least 50 ms | Receipts/s |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Development | 8.628 | 31.772 | 66.433 | 173.979 | 66 | 20 | 81.807 |
+| Laptop | 14.187 | 18.236 | 21.632 | 30.705 | 5 | 0 | 68.925 |
+
+### Signed graph pilot
+
+The [development run](../evidence/wp8/graph_development/graph.json) measured 1,000 validations per graph size after 20 warm-ups. Eleven regression tests passed. Each input pool contained five pre-signed graphs. The 10-, 100- and 1,000-event median times were 1.301, 13.245 and 134.655 ms. This covers one synthetic topology, with a larger number of parents at the proposal as size increases.
+
 ## Next checkpoint
 
-Measure [local admission costs](experiment-runbook.md#local-admission-timing) on the laptop. This covers only part of R7. Obtain a role map and verify the restricted adapter separately. The wider R2 comparison, mutation coverage and observed R5 containment remain open. The current fixture uses fixed schemas and a logical clock. Its 100 ms evidence age and 50 ms capability lifetime are test inputs only. Full graph handling, general canonicalisation, credential isolation and E2 dispatch remain open.
+[Repeat graph validation](experiment-runbook.md#signed-graph-timing) and verify the private laptop timing manifest. R7 still requires instrumentation of live stages. Obtain a role map and verify the restricted adapter separately. The wider R2 comparison, mutation coverage and observed R5 containment remain open. The current fixture uses fixed schemas and a logical clock. Its 100 ms evidence age and 50 ms capability lifetime are test inputs only. Full graph handling, general canonicalisation, credential isolation and E2 dispatch remain open.
 
 For each planned R1 scenario, record the E2 response, evidence quality and independently observed outcome. G2 remains open pending a confirmed acknowledged divergence. Keep rejections and insufficient observations separate.

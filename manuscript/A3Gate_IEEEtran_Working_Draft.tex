@@ -384,12 +384,57 @@ An audit reproduced all 294 decisions at the 50~ms reference. Ending the bins 75
 The original writer issued both requests. We reset the monitor for each pair to isolate the next decision. Later observations therefore follow the recorded trajectory, which could change if a live monitor withheld a command. Live containment and sustained availability remain unmeasured.
 
 \subsection{Local processing time}
-On a separate Linux x86-64 development host (Python 3.12.16, SQLite 3.55.0), one worker processed 50 warm-ups and 1,000 measured jobs. Each used a distinct synthetic target and four pre-signed inputs. We timed capability issuance, reservation and a local receipt with a monotonic clock. Reservation and receipt each committed to the same file-backed database with DELETE journalling and FULL synchronisation. All 1,050 records matched after reopening.
+On each of two Linux x86-64 hosts, one worker processed 50 warm-ups and 1,000 measured jobs. Each used a distinct synthetic target and four pre-signed inputs. We timed capability issuance, reservation and a local receipt with a monotonic clock. Reservation and receipt each committed to the same SQLite database on ext4 with DELETE journalling and FULL synchronisation. Both hosts recovered all 1,050 records on reopening.
 
-The median, p95 and p99 elapsed times were 8.628, 31.772 and 66.433~ms. Of 1,000 totals, 66 reached 25~ms and 20 reached 50~ms. The batch completed 81.8 local receipts/s. A fixed logical clock kept validity checks independent of elapsed time. These counts describe processing costs on one host. They exclude observation collection, model inference and E2 exchange and cannot establish a live deadline.
+\begin{table}[!t]
+\centering
+\caption{Local processing time (ms). Each row summarises 1,000 jobs using nearest ranks. Totals were measured per job.}
+\label{tab:localtiming}
+\footnotesize
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Host & Stage & p50 & p95 & p99 & Max.\\
+\midrule
+Development & Issue & 0.681 & 1.028 & 1.479 & 3.034\\
+& Reserve & 3.977 & 13.381 & 35.176 & 157.580\\
+& Receipt & 3.803 & 14.057 & 29.871 & 144.724\\
+& Total & 8.628 & 31.772 & 66.433 & 173.979\\
+\midrule
+Laptop & Issue & 1.569 & 2.517 & 3.805 & 7.785\\
+& Reserve & 6.897 & 8.849 & 10.034 & 12.580\\
+& Receipt & 5.466 & 8.284 & 9.707 & 17.403\\
+& Total & 14.187 & 18.236 & 21.632 & 30.705\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The laptop had a higher median and a lower p99 than the development host (Table~\ref{tab:localtiming}). Five laptop jobs reached 25~ms and none reached 50~ms, compared with 66 and 20 on the development host. Throughput was 68.9 and 81.8 local receipts/s, respectively. Each host contributed one batch. Hardware and software differed, so we cannot attribute the difference to a single factor. A fixed logical clock kept validity checks independent of elapsed time. The timings exclude observation collection, inference and E2 exchange.
+
+\subsection{Signed graph validation}
+In a separate development experiment, we linked each observation to one claim and all claims to one proposal. A critique, decision and approval completed the graph. We cycled through five pre-signed inputs per size and checked every signature on every pass. After 20 warm-ups we timed 1,000 passes per size. Table~\ref{tab:graph} reports these timings alongside two separate single-observation measurements.
+
+\begin{table}[!t]
+\centering
+\caption{Development host validation costs in ms, 1,000 measurements per row. Each graph pass rechecked all signatures.}
+\label{tab:graph}
+\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Operation & p50 & p95 & p99\\
+\midrule
+Encode and hash one observation & 0.006 & 0.013 & 0.064\\
+Verify one signature & 0.107 & 0.212 & 0.474\\
+Validate 10 events & 1.301 & 2.102 & 3.381\\
+Validate 100 events & 13.245 & 16.952 & 20.890\\
+Validate 1,000 events & 134.655 & 157.555 & 179.751\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Median validation time exceeded 50~ms for 1,000 events. The number of direct inputs to the proposal grew from 3 to 498, so this experiment cannot separate the cost of graph size from that of proposal fan-in. The validator used a fixed logical clock, one synthetic topology and a restricted ASCII encoding. It excluded signing and storage. Its timings and the local reservation timings come from separate workloads.
 
 \subsection{Planned studies}
-We will compare models on matched KPM scenarios, scoring recommendations, unsupported claims, dispatch violations and utility separately. Further timing studies will cover graph size, model inference, E2 exchange and outcome verification.
+We will compare models on matched KPM scenarios, scoring recommendations, unsupported claims, dispatch violations and utility separately. Further timing studies will cover model inference, E2 exchange and outcome verification.
 
 \section{Related Work}
 Typed dependencies build on provenance concepts formalised in PROV-DM \cite{prov}. PRGA checks captured policy and resource versions and leases before release. On its scripted OAI RFsim REST path, it implements atomic conditional writes and independently reads back PRB masks. PRGA adopts a non-adversarial model \cite{prga}. A3Gate couples independently observed E2 outcomes to subsequent dispatch authority and enforces run-scoped binding of evidence and approvals.

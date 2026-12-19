@@ -1,0 +1,59 @@
+{
+  "source": "Laptop console summary. Each reported millisecond value was converted to integer nanoseconds. Raw sample times and exact batch duration remain in the private archive.",
+  "source_commit": "64543ff57ccbac9db09adff9c997f8de30661dd0",
+  "filesystem": "ext4",
+  "environment": {
+    "arch": "x86_64",
+    "audit_verified": true,
+    "available_cpus": 8,
+    "clock": "clock_gettime(CLOCK_MONOTONIC)",
+    "clock_resolution_s": 1e-09,
+    "cpu": "11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz",
+    "cryptography": "41.0.7",
+    "journal": "DELETE",
+    "kernel": "6.8.0-155-generic",
+    "measured": 1000,
+    "python": "3.12.3",
+    "script_sha256": "003f49afa6864654a506048ff3de840b540ecbd9cae2056e1fa6106150e8f697",
+    "sqlite": "3.45.1",
+    "synchronous": "FULL",
+    "utc": "2026-12-19T16:27:07.655962+00:00",
+    "warmup": 50
+  },
+  "nearest_rank_ns": {
+    "issue_ns": {
+      "p50": 1569110,
+      "p95": 2516500,
+      "p99": 3805092,
+      "max": 7785497
+    },
+    "reserve_ns": {
+      "p50": 6897372,
+      "p95": 8848928,
+      "p99": 10034470,
+      "max": 12580127
+    },
+    "receipt_ns": {
+      "p50": 5465999,
+      "p95": 8283827,
+      "p99": 9707088,
+      "max": 17403350
+    },
+    "total_ns": {
+      "p50": 14187123,
+      "p95": 18235833,
+      "p99": 21632328,
+      "max": 30705178
+    }
+  },
+  "totals_ge_ms": {
+    "25": 5,
+    "50": 0
+  },
+  "serial_receipts_per_s": 68.925,
+  "reopened_rows": 1050,
+  "tests_passed": 5,
+  "prior_audit_rows_checked": 588,
+  "manifest_sha256": "3011cea195007c0800f116d9f5d1e5014e4505b4bea17ac1733662a9d80021b8",
+  "scope": "One serial batch of pre-signed synthetic jobs after 50 warm-ups. Fixed logical validity. Excludes telemetry acquisition, inference and E2."
+}

@@ -176,6 +176,34 @@ The [driver](../experiments/wp8_local_timing.py) generates synthetic keys and pr
 
 The [development report](../evidence/wp8/local_development_20261219.json) and [samples](../evidence/wp8/local_development_20261219.csv) cover this local subset of R7. The development database was on ext4. A separate integration test on tmpfs used a generated audit and is excluded from the reported batch. Remaining measurements include graph scaling, isolated primitive costs, instrumentation of the online observer, model latency and live exchange. The underlying laptop radio observations were collected separately. Do not combine these distributions into a measured end-to-end latency.
 
+### Signed graph timing
+
+Use the [graph timing driver](../experiments/wp8_graph.py) with Python 3.12 and cryptography 41 or later on Linux. For the original laptop, include the prior local batch directory. Omit the second argument on other hosts. The wrapper checks the archived graph samples, runs the regression tests, then writes into a new private directory. Preserve all attempts, including interruptions.
+
+~~~bash
+base="$HOME/Downloads/ric-graded-assurance/evidence"
+bash experiments/reproduce_wp8_graph.sh "$base" "$base/wp8-local-YtPk5k"
+~~~
+
+The optional prior check pins the local batch manifest, verifies every listed file, rechecks the 1,000 samples and compares all ranks, counts, runtime details and the printed throughput with the [laptop record](../evidence/wp8/local_laptop_20261219.json). Timing values in new runs are expected to vary.
+
+#### Inputs and timing boundary
+
+For size n, construct (n−4)/2 observation and claim pairs. Each claim references one observation. A proposal references every claim in sequence order. The critique references the proposal, the decision references both, and the human approval references the decision. This gives n signed events and n dependency edges. Five generated Ed25519 key pairs represent the sensor, planner, critic, gate and approver.
+
+| Signed events | Observation and claim pairs | Proposal inputs | Timed validations |
+|---:|---:|---:|---:|
+| 10 | 3 | 3 | 1,000 |
+| 100 | 48 | 48 | 1,000 |
+| 1,000 | 498 | 498 | 1,000 |
+
+* Pre-sign five graphs per size, one per quota. Rotate the first size each pass and cycle the inputs. Exclude 20 warm-up passes per size. Time 1,000 more per size in a single process. Each pass validates every event and reconstructs each parent commitment. Check the final commitment after timing. There is no cache of validation results.
+* Time the sorted compact ASCII JSON encoding and domain-separated SHA-256 of one observation together. Separately time one signature verification over a precomputed digest. Neither microbenchmark uses the larger proposal body. Do not add these measurements to the complete graph times.
+* Use a monotonic nanosecond clock and nearest ranks 500, 950 and 990. The [review](../experiments/test_wp8_graph.py) checks the CSV digest, 1,000 ordered rows, input rotation, 5,000 positive durations, ranks and maxima. Keep the machine on stable power and avoid unrelated CPU-heavy jobs.
+* These are repeated validations of a fixed synthetic topology with a logical clock and one approval role. Graph size and proposal fan-in grow together. The restricted ASCII format does not establish general RFC 8785 support. Timings exclude graph creation, signing, inference, storage, network I/O, nonce reservation and E2 dispatch. This separate driver cannot establish live deadlines or production graph coverage.
+
+[Development results](../evidence/wp8/graph_development/graph.json) and [raw timings](../evidence/wp8/graph_development/graph.csv) are separate from the laptop runs.
+
 **Venue.** Run [280] as a PST 2027 Security-track regular-paper project. The supervisor’s internal dates are **12 March 2027** for the full draft and **8 April 2027** for submission. The official deadline is **10 April 2027**. The regular-paper target is 10 IEEE two-column pages including references and appendices. The CFP requires double-blind review. The conference is 25–27 August in Sheffield. [Official PST CFP](https://pstnet.ca/pst2027/callforpapers.html)
 
 **Current priority.** G1, the aligned benign R1 exhibit and both WP2 holdouts are recorded. For **8 January 2027**, review the three planned scenarios against the response and independent observations. Only a confirmed acknowledged divergence satisfies the outstanding G2 criterion. Keep rejections, missing evidence and synthetic examples separate.

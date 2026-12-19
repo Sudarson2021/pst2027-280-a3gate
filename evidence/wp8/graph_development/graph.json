@@ -1,0 +1,49 @@
+{
+  "environment": {
+    "utc": "2026-12-19T16:29:13.296144+00:00",
+    "python": "3.12.16",
+    "cryptography": "50.0.0",
+    "kernel": "6.18.64",
+    "arch": "x86_64",
+    "available_cpus": 9,
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "clock": "clock_gettime(CLOCK_MONOTONIC)",
+    "warmup": 20,
+    "measured": 1000,
+    "pool_per_size": 5,
+    "script_sha256": "52bfd90823c72402ec0cbafa8e643bbc1dbcc653d7cbec9db898339217dce897"
+  },
+  "nearest_rank_ns": {
+    "encode_hash_ns": {
+      "p50": 5719,
+      "p95": 13471,
+      "p99": 63706,
+      "max": 2121981
+    },
+    "verify_ns": {
+      "p50": 106801,
+      "p95": 211809,
+      "p99": 473564,
+      "max": 1563268
+    },
+    "graph10_ns": {
+      "p50": 1300792,
+      "p95": 2102140,
+      "p99": 3380669,
+      "max": 5014403
+    },
+    "graph100_ns": {
+      "p50": 13245488,
+      "p95": 16952340,
+      "p99": 20889919,
+      "max": 32710427
+    },
+    "graph1000_ns": {
+      "p50": 134655381,
+      "p95": 157554554,
+      "p99": 179750503,
+      "max": 213348326
+    }
+  },
+  "samples_sha256": "d3dcd86f422d8a0ff36fd13e81888bd7e37738a4497f24e9d8328db3f14d1219"
+}

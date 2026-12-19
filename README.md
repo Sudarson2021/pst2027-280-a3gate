@@ -26,11 +26,12 @@ Research progress and experiment preparation for IEEE PST 2027.
 | WP3 named files | The [laptop](evidence/wp3_file_access_laptop_20261219.json) matched all three configurations in three runs. Landlock allowed four designated reads and denied the other 24 reads and all 28 write-only opens under the scoped policy. The [development host](evidence/wp3_file_access_development_20261219.json) lacked Landlock. |
 | WP3 read-back | [Offline replay](evidence/wp3_readback_laptop_20261219.json) reproduced 100 frozen reviews. Fresh evidence supported 96/98 local reservations. One prior UNKNOWN and one sparse refresh blocked the other two. |
 | WP3 timing audit | [Laptop audit](evidence/wp3_readback_timing_20261219.json) matched 294 decisions. Eligibility was 96/98 at 50, 75, 100 and 150 ms and 97/98 at 0 and 25 ms. Only one pair changed. |
-| WP8 pilot | [Development timing](evidence/wp8/local_development_20261219.json) for 1,000 synthetic local operations. Median 8.628 ms and p99 66.433 ms. Laptop measurement pending. |
+| WP8 pilot | One batch of 1,000 local jobs per host. Median and p99 were 8.628 and 66.433 ms on [development](evidence/wp8/local_development_20261219.json) and 14.187 and 21.632 ms on the [laptop](evidence/wp8/local_laptop_20261219.json). |
+| WP8 graph timing | [Development batch](evidence/wp8/graph_development/graph.json) with 1,000 passes per size. Median times for 10, 100 and 1,000 signed events were 1.301, 13.245 and 134.655 ms. |
 
 ## Next milestone
 
-Measure [local processing time](docs/experiment-runbook.md#local-admission-timing) separately from the assumed lead time and the E2 response. Verify the intended service identities, write permissions and recovery authority separately before claiming live mediation.
+Replicate [signed graph timing](docs/experiment-runbook.md#signed-graph-timing) on the laptop and check the prior batch against its private files. Verify the intended service identities, write permissions and recovery authority separately before claiming live mediation.
 
 Run 2 meets the benign sequence requirement for G2. R1 and G2 still need an acknowledged divergence supported by independent observations. [Compare the two private runs locally](docs/experiment-runbook.md#wp2-replication).
 
