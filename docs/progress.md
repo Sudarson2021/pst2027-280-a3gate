@@ -136,8 +136,21 @@ The laptop reproduced all 100 original reviews and E2 joins and matched all 12 p
 
 Of the 3,120 capped windows, 3,100 matched. Of the 780 restoration windows, 770 matched. All remaining windows had insufficient slot coverage. Overlapping windows share a bin. The screen preserves the original 99 VERIFIED and one UNKNOWN and adds no independent trials. No candidate met the sustained overshoot rule.
 
+### Coverage audit and separate approval regression
+
+The [laptop audit](../evidence/wp2_coverage_20261219.json) passed six tests. Each command supplied 40 distinct later bins. All 17 sparse bins were interior bins. An episode of k consecutive sparse bins therefore affected k+1 overlapping windows. The 17 bins in 13 episodes account for all 30 uncertain windows.
+
+| Run | Sparse bins | Episodes | Longest span | Affected attempts |
+|---|---:|---:|---:|---|
+| 1 | 13/2,000 | 9 | 300 ms | 2, 3, 9, 21, 27, 36 |
+| 2 | 4/2,000 | 4 | 100 ms | 15, 19, 24, 28 |
+
+All 17 peaks were within tolerance. The missing coverage prevents verification of the affected windows. All ten affected commands were originally VERIFIED. Run 1 attempt 34, originally UNKNOWN, had at least 81 populated slots in every later bin. Thus 89 commands met both the original criterion and every later window. This derived count leaves the original labels intact. No position was affected in both runs. Two runs cannot identify the cause of the sparse bins.
+
+The [synthetic approval regression](../evidence/wp3_bindings_20261218.json) matched ten checks on Python 3.12.3 with cryptography 41.0.7. The original passed. For each change of run, quota or target, the predicate rejected reused approval and a damaged signature and accepted fresh approval. These fixtures do not test live enforcement.
+
 ## Next checkpoint
 
-Audit [distinct sparse bins](experiment-runbook.md#wp2-coverage-audit) and compare affected schedule positions across runs. Recheck the A1–A3 synthetic verdicts separately. R7 still requires instrumentation of live stages. Obtain a role map and verify the restricted adapter separately. The wider R2 comparison, mutation coverage and observed R5 containment remain open. The current fixture uses fixed schemas and a logical clock. Its 100 ms evidence age and 50 ms capability lifetime are test inputs only. Full graph handling, general canonicalisation, credential isolation and E2 dispatch remain open.
+Review [restart evidence and lab status](experiment-runbook.md#january-scenario-review) before a dedicated D3 trial. The 8 January checkpoint also covers D2 and D4. R7 still requires instrumentation of live stages. Obtain a role map and verify the restricted adapter separately. The wider R2 comparison, mutation coverage and observed R5 containment remain open. The current fixture uses fixed schemas and a logical clock. Its 100 ms evidence age and 50 ms capability lifetime are test inputs only. Full graph handling, general canonicalisation, credential isolation and E2 dispatch remain open.
 
 For each planned R1 scenario, record the E2 response, evidence quality and independently observed outcome. G2 remains open pending a confirmed acknowledged divergence. Keep rejections and insufficient observations separate.

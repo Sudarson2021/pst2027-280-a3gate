@@ -1,0 +1,222 @@
+{
+  "schema": 1,
+  "source_commit": "34f8404df82de01102acd4e491014c36c9a85381",
+  "coverage_manifest_sha256": "fa9591f008ad3326e24c1ddc763f21bd4690ff58ab710e92cc5d24d1aed14c50",
+  "provenance": "Supplied laptop audit summary, 19 December 2026. The records include all commands with sparse later bins and the original UNKNOWN. Spans and affected window counts cross-checked against the persistence aggregates. Private command rows remain local.",
+  "source_persistence": "wp2_persistence_20261219.json",
+  "tests_passed": 6,
+  "definition": "ACK-relative half-open spans in ms. Each command contributes 40 bins starting at +250 ms. An episode merges adjacent bins with fewer than 50 populated slots, within one command. The 39 adjacent pairs overlap.",
+  "additional_trials": 0,
+  "run1": {
+    "bins": 2000,
+    "sparse_bins": 13,
+    "episodes": 9,
+    "longest_ms": 300,
+    "sparse_bins_outside_band": 0,
+    "affected_commands": 6,
+    "affected_windows": 22,
+    "reported_rows": [
+      {
+        "attempt": 2,
+        "target_pct": 35,
+        "frozen": "VERIFIED",
+        "min_slots": 48,
+        "affected_windows": 4,
+        "sparse_bins": 2,
+        "spans_ms": [
+          [
+            650,
+            750
+          ],
+          [
+            950,
+            1050
+          ]
+        ]
+      },
+      {
+        "attempt": 3,
+        "target_pct": 100,
+        "frozen": "VERIFIED",
+        "min_slots": 28,
+        "affected_windows": 6,
+        "sparse_bins": 4,
+        "spans_ms": [
+          [
+            850,
+            1150
+          ],
+          [
+            2350,
+            2450
+          ]
+        ]
+      },
+      {
+        "attempt": 9,
+        "target_pct": 20,
+        "frozen": "VERIFIED",
+        "min_slots": 48,
+        "affected_windows": 2,
+        "sparse_bins": 1,
+        "spans_ms": [
+          [
+            350,
+            450
+          ]
+        ]
+      },
+      {
+        "attempt": 21,
+        "target_pct": 50,
+        "frozen": "VERIFIED",
+        "min_slots": 47,
+        "affected_windows": 2,
+        "sparse_bins": 1,
+        "spans_ms": [
+          [
+            950,
+            1050
+          ]
+        ]
+      },
+      {
+        "attempt": 27,
+        "target_pct": 75,
+        "frozen": "VERIFIED",
+        "min_slots": 33,
+        "affected_windows": 4,
+        "sparse_bins": 2,
+        "spans_ms": [
+          [
+            2350,
+            2450
+          ],
+          [
+            2550,
+            2650
+          ]
+        ]
+      },
+      {
+        "attempt": 34,
+        "target_pct": 100,
+        "frozen": "UNKNOWN",
+        "min_slots": 81,
+        "affected_windows": 0,
+        "sparse_bins": 0,
+        "spans_ms": []
+      },
+      {
+        "attempt": 36,
+        "target_pct": 50,
+        "frozen": "VERIFIED",
+        "min_slots": 28,
+        "affected_windows": 4,
+        "sparse_bins": 3,
+        "spans_ms": [
+          [
+            1650,
+            1950
+          ]
+        ]
+      }
+    ]
+  },
+  "run2": {
+    "bins": 2000,
+    "sparse_bins": 4,
+    "episodes": 4,
+    "longest_ms": 100,
+    "sparse_bins_outside_band": 0,
+    "affected_commands": 4,
+    "affected_windows": 8,
+    "reported_rows": [
+      {
+        "attempt": 15,
+        "target_pct": 100,
+        "frozen": "VERIFIED",
+        "min_slots": 47,
+        "affected_windows": 2,
+        "sparse_bins": 1,
+        "spans_ms": [
+          [
+            1350,
+            1450
+          ]
+        ]
+      },
+      {
+        "attempt": 19,
+        "target_pct": 35,
+        "frozen": "VERIFIED",
+        "min_slots": 47,
+        "affected_windows": 2,
+        "sparse_bins": 1,
+        "spans_ms": [
+          [
+            1750,
+            1850
+          ]
+        ]
+      },
+      {
+        "attempt": 24,
+        "target_pct": 75,
+        "frozen": "VERIFIED",
+        "min_slots": 49,
+        "affected_windows": 2,
+        "sparse_bins": 1,
+        "spans_ms": [
+          [
+            1150,
+            1250
+          ]
+        ]
+      },
+      {
+        "attempt": 28,
+        "target_pct": 100,
+        "frozen": "VERIFIED",
+        "min_slots": 37,
+        "affected_windows": 2,
+        "sparse_bins": 1,
+        "spans_ms": [
+          [
+            3950,
+            4050
+          ]
+        ]
+      }
+    ]
+  },
+  "combined": {
+    "bins": 4000,
+    "sparse_bins": 17,
+    "episodes": 13,
+    "longest_ms": 300,
+    "sparse_bins_outside_band": 0,
+    "affected_windows": 30,
+    "affected_commands": 10,
+    "common_affected_positions": []
+  },
+  "paired_counts": {
+    "verified_all_match": 89,
+    "verified_later_sparse": 10,
+    "unknown_all_match": 1,
+    "unknown_later_sparse": 0
+  },
+  "interpretation": "Peak agreement cannot replace missing coverage. A sparse span is not evidence of an outage or divergence. Original verdicts unchanged.",
+  "separate_wp3_regression": {
+    "reference": "wp3_bindings_20261218.json",
+    "python": "3.12.3",
+    "cryptography": "41.0.7",
+    "matched": 10,
+    "total": 10,
+    "scope": "Synthetic approval predicate only. One original and three controls per case. A1 run, A2 maximum percentage, A3 target.",
+    "original": "ACCEPT",
+    "reused_approval": "REJECT",
+    "new_approval": "ACCEPT",
+    "damaged_signature": "REJECT"
+  }
+}

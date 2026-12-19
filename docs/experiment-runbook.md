@@ -250,7 +250,28 @@ base="$HOME/Downloads/ric-graded-assurance/evidence"
 bash experiments/reproduce_wp2_coverage.sh "$base/wp2-persistence-LPIGEl"
 ~~~
 
-Retain the 100 command rows and the audit summary privately. Check whether the original run 1 attempt 34 also lacked later coverage. Later evidence cannot change the earlier verdict. The wrapper separately compares the published synthetic A1–A3 checks with a fresh run, saving the runtime versions. The 8 January scenario review still needs independent evidence for each claimed divergence.
+Keep command rows private. The [coverage audit](../evidence/wp2_coverage_20261219.json) found 17 sparse bins in 13 episodes. All ten affected commands had initially verified. The initially UNKNOWN command had no later sparse bins. Later evidence cannot change the earlier verdict.
+
+### January scenario review
+
+The synthetic A1–A3 regression matched 10/10 checks. It tests approval binding to run, maximum percentage and target. Keep this separate from the three testbed observations due on 8 January 2027.
+
+| Probe | Evidence required | Status after the coverage audit |
+|---|---|---|
+| D3 gNB restart | A qualified lower cap before the restart, its ACK, identity and session continuity checks, and independent observations before any subsequent control | Open. The previous holdout ended at 100%. A new UE context may have a different scope. |
+| D2 second RC writer | Two attributable writers, both control transactions in order and observations after each. Distinguish supersession from failure to apply the first command. | Open. A sequence from one writer cannot establish this case. |
+| D4 out-of-range value | Record the validation outcome, any response and the independent effect. Keep local rejection, E2 failure, missing response and ACK separate. | Open. The earlier matrix used in-range settings. |
+
+Start with the archived D3 context and a read-only local status check. Run on the original laptop from the repository root.
+
+~~~bash
+base="$HOME/Downloads/ric-graded-assurance/evidence"
+bash experiments/reproduce_r1_restart_review.sh "$base" "$base/wp2-coverage-67BeMg"
+~~~
+
+The review checks the private coverage manifest, the separate synthetic regression and both WP2 archives. It compares the final and first control frames with the intervening setup capture when available. The historical recovery pcap is hashed at review time. It lacks the original holdout manifest protection. An E2 setup response establishes neither a quota acknowledgement nor continuous UE identity. No writer runs. The status check reads local process counts, selected Docker states, SCTP status, free space and the tail of the gNB log. It cannot establish current user-plane delivery.
+
+For the planned D3 observation, preserve the pre-restart cap, E2 transaction, DU and UE timeline and evidence of the target identity. Treat the interruption and any unqualified bins as UNKNOWN. Check whether the earlier command still applies to the post-restart context before interpreting a changed peak. A newly attached UE with a default quota does not alone prove an acknowledged mismatch. Record restoration and any missing observations separately. Only an independently adjudicated mismatch qualifies for the outstanding G2 criterion.
 
 **Venue.** Run [280] as a PST 2027 Security-track regular-paper project. The supervisor’s internal dates are **12 March 2027** for the full draft and **8 April 2027** for submission. The official deadline is **10 April 2027**. The regular-paper target is 10 IEEE two-column pages including references and appendices. The CFP requires double-blind review. The conference is 25–27 August in Sheffield. [Official PST CFP](https://pstnet.ca/pst2027/callforpapers.html)
 
