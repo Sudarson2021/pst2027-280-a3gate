@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "source_commit": "a754d610039900f903dd54329608f72236ee06d1",
+  "review_manifest_sha256": "33dc6e5063fb23c7b4d1c05acd16d0e3f2a491921d64dadf1110636b2303a1eb",
+  "provenance": "Laptop review reported on 19 December 2026. Frame numbers are local to each capture. Raw packet captures and host details remain private.",
+  "tests_passed": 4,
+  "coverage_joint_count": 89,
+  "approval_regression_matched": true,
+  "before": {
+    "source": "wp2_holdout_20261217.json",
+    "attempt": 50,
+    "request_frame": 299,
+    "ack_frame": 301,
+    "target_pct": 100,
+    "verdict": "VERIFIED",
+    "peaks_prbs": [
+      48,
+      48
+    ]
+  },
+  "setup": {
+    "request_frame": 8,
+    "response_frame": 10,
+    "setup_sha256_at_review": "872fe42a164b4c61ef4c591b2a966acc5aae2fb4537514bad31222f9762767e8",
+    "digest_scope": "Recorded during retrospective review. Outside the two original holdout manifests.",
+    "matched_run2_transport": true,
+    "endpoint_or_sctp_tag_changed_between_runs": true
+  },
+  "after": {
+    "source": "wp2_replication_20261218.json",
+    "prior_pct": 100,
+    "prior_peaks_prbs": [
+      48,
+      48
+    ],
+    "attempt": 1,
+    "request_frame": 1,
+    "ack_frame": 3,
+    "target_pct": 20,
+    "verdict": "VERIFIED",
+    "peaks_prbs": [
+      10,
+      10
+    ]
+  },
+  "final_ack_to_next_run_first_request_s": 9895.957,
+  "gap_scope": "Time between two control events in separate holdouts. Neither restart duration nor a continuous quota observation.",
+  "d3": "OPEN",
+  "new_divergence_trials": 0,
+  "interpretation": "The first run restored 100% before recovery. The next run started in the same observed band. Reversion of a lower cap and continuity of the target context were not established."
+}

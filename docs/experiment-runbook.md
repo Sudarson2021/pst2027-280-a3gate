@@ -258,7 +258,7 @@ The synthetic A1–A3 regression matched 10/10 checks. It tests approval binding
 
 | Probe | Evidence required | Status after the coverage audit |
 |---|---|---|
-| D3 gNB restart | A qualified lower cap before the restart, its ACK, identity and session continuity checks, and independent observations before any subsequent control | Open. The previous holdout ended at 100%. A new UE context may have a different scope. |
+| D3 gNB restart | A qualified lower cap before the restart, its ACK, identity and session continuity checks, and independent observations before any subsequent control | Open. The [archived review](../evidence/r1_restart_review_20261219.json) found 48 PRBs before recovery and at the next baseline. A new UE context may have a different scope. |
 | D2 second RC writer | Two attributable writers, both control transactions in order and observations after each. Distinguish supersession from failure to apply the first command. | Open. A sequence from one writer cannot establish this case. |
 | D4 out-of-range value | Record the validation outcome, any response and the independent effect. Keep local rejection, E2 failure, missing response and ACK separate. | Open. The earlier matrix used in-range settings. |
 
@@ -272,6 +272,26 @@ bash experiments/reproduce_r1_restart_review.sh "$base" "$base/wp2-coverage-67Be
 The review checks the private coverage manifest, the separate synthetic regression and both WP2 archives. It compares the final and first control frames with the intervening setup capture when available. The historical recovery pcap is hashed at review time. It lacks the original holdout manifest protection. An E2 setup response establishes neither a quota acknowledgement nor continuous UE identity. No writer runs. The status check reads local process counts, selected Docker states, SCTP status, free space and the tail of the gNB log. It cannot establish current user-plane delivery.
 
 For the planned D3 observation, preserve the pre-restart cap, E2 transaction, DU and UE timeline and evidence of the target identity. Treat the interruption and any unqualified bins as UNKNOWN. Check whether the earlier command still applies to the post-restart context before interpreting a changed peak. A newly attached UE with a default quota does not alone prove an acknowledged mismatch. Record restoration and any missing observations separately. Only an independently adjudicated mismatch qualifies for the outstanding G2 criterion.
+
+### Current UE check
+
+The original review observed a context release as the last event in the final 4 MiB of the gNB log. A process count or established E2 association cannot establish UE delivery. From the original laptop checkout, run the following with the lab session left open.
+
+~~~bash
+base="$HOME/Downloads/ric-graded-assurance/evidence"
+bash experiments/check_r1_ue.sh "$base/r1-restart-review-mTbp76"
+~~~
+
+The wrapper checks the private review manifest and five local tests. It uses sudo for the Open5GS and UE network namespaces. Only after checking both routes and the expected tunnel address does it send five ICMP echo requests through the UE tunnel to the lab core. It reads a bounded slice of the existing gNB log and counts matching new-transmission lines appended during the check. A grant appearing during the interval does not prove it carried a particular ping. No service is restarted and no radio control is issued.
+
+| Result | Interpretation |
+|---|---|
+| DELIVERY_OBSERVED | Five replies and at least one fresh matching grant line. Confirm current identity and a loaded baseline separately. |
+| RELEASE_WITHOUT_DELIVERY | The latest visible event was a release, with zero replies and no fresh matching grants. Re-establish the session before further measurement. |
+| CONTEXT_CHANGED | A setup or release was logged during the probe. Recheck the mapping before interpreting it. |
+| INCONCLUSIVE | A prerequisite failed, replies were partial or the available indicators disagree. Keep the diagnostic and resolve the cause first. |
+
+These are connectivity checks only. A later reattachment may establish a different UE context, even when numeric identifiers repeat. Keep any preparation restart separate from a planned D3 observation.
 
 **Venue.** Run [280] as a PST 2027 Security-track regular-paper project. The supervisor’s internal dates are **12 March 2027** for the full draft and **8 April 2027** for submission. The official deadline is **10 April 2027**. The regular-paper target is 10 IEEE two-column pages including references and appendices. The CFP requires double-blind review. The conference is 25–27 August in Sheffield. [Official PST CFP](https://pstnet.ca/pst2027/callforpapers.html)
 

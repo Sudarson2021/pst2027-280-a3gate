@@ -149,8 +149,14 @@ All 17 peaks were within tolerance. The missing coverage prevents verification o
 
 The [synthetic approval regression](../evidence/wp3_bindings_20261218.json) matched ten checks on Python 3.12.3 with cryptography 41.0.7. The original passed. For each change of run, quota or target, the predicate rejected reused approval and a damaged signature and accepted fresh approval. These fixtures do not test live enforcement.
 
+### R1 restart review
+
+The [laptop review](../evidence/r1_restart_review_20261219.json) passed four tests and corroborated the 89/100 joint count and the separate approval regression. Run 1 ended with a verified 100% restoration (frames 299 and 301, peaks 48 and 48 PRBs). Recovery setup frames 8 and 10 matched the transport of run 2. A control endpoint or SCTP tag changed across the two runs. The recovery capture was hashed at review time. Run 2 showed peaks of 48 and 48 PRBs before its first 20% command (frames 1 and 3), followed by verified peaks of 10 and 10 PRBs.
+
+The archived ACK and next request were 9,895.957 seconds apart. This interval spans two separate measurements. The evidence cannot establish restart duration, continuous quota enforcement, or reversion of a lower cap. No D3 trial was added. A subsequent status check found a UE release as the latest visible context event despite running processes and established E2 and AMF associations.
+
 ## Next checkpoint
 
-Review [restart evidence and lab status](experiment-runbook.md#january-scenario-review) before a dedicated D3 trial. The 8 January checkpoint also covers D2 and D4. R7 still requires instrumentation of live stages. Obtain a role map and verify the restricted adapter separately. The wider R2 comparison, mutation coverage and observed R5 containment remain open. The current fixture uses fixed schemas and a logical clock. Its 100 ms evidence age and 50 ms capability lifetime are test inputs only. Full graph handling, general canonicalisation, credential isolation and E2 dispatch remain open.
+Check [current UE delivery](experiment-runbook.md#current-ue-check) and re-establish a baseline before a dedicated D3 trial. The 8 January checkpoint also covers D2 and D4. R7 still requires instrumentation of live stages. Obtain a role map and verify the restricted adapter separately. The wider R2 comparison, mutation coverage and observed R5 containment remain open. The current fixture uses fixed schemas and a logical clock. Its 100 ms evidence age and 50 ms capability lifetime are test inputs only. Full graph handling, general canonicalisation, credential isolation and E2 dispatch remain open.
 
 For each planned R1 scenario, record the E2 response, evidence quality and independently observed outcome. G2 remains open pending a confirmed acknowledged divergence. Keep rejections and insufficient observations separate.
