@@ -1,0 +1,26 @@
+{
+  "source_commit": "15f80f7a37caa239df0fff61d3a0d074190a9247",
+  "source": "Laptop audit output supplied by the operator on 19 December 2026",
+  "manifest_sha256": "57250b34cf3c7432b1735fb2011a0510c3e9115c0def185b458a5637c6b095a9",
+  "tests_passed": 6,
+  "ping_reports_reproduced": 2,
+  "capture_series_and_bins_reproduced": true,
+  "baseline_record": "r1_loaded_20261219.json",
+  "previous_setup": {
+    "capture_sha256_at_review": "872fe42a164b4c61ef4c591b2a966acc5aae2fb4537514bad31222f9762767e8",
+    "frames": [8, 10]
+  },
+  "recovery_setup": {
+    "capture_sha256_at_review": "ca924ce7470dc1baba3df31950fb44eb441bef6683be9d4bdf038d1acb79159b",
+    "frames": [8, 10]
+  },
+  "endpoint_changed": true,
+  "directional_tag_changed": true,
+  "mapping_and_grant_signatures_in_first_16_MiB": {"previous": "SEEN", "current": "SEEN"},
+  "reference_source_files_matched": 7,
+  "reference_source_files_checked": 7,
+  "ue_scope_continuity": "UNESTABLISHED",
+  "lower_cap_across_restart": false,
+  "new_control_attempts": 0,
+  "D3": "OPEN"
+}

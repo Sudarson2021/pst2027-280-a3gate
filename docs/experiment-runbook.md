@@ -336,11 +336,27 @@ The audit checks the digests from the [loaded reference](../evidence/r1_loaded_2
 
 The [seven source hashes](../experiments/r1_d3_source.json) identify files from OCUDU revision [050a2bb](https://gitlab.com/ocudu/ocudu/-/tree/050a2bb72e1d794cd60570d809987c1fcda3e54b). They compare checkout contents only. Binary provenance requires a separate build record. The Action 6 executor translates the CU F1AP identifier. The DU configuration procedure resolves the UE and derives grant limits. The scheduler stores these in UE cell configuration and intersects them with cell constraints. Creation and deletion operate on UE contexts. A 48-PRB peak is an observed reference, not a direct reading of the configured ratio.
 
-#### Proposed D3 pilot
+#### D3 pilot observations
 
 For one isolated single-UE pilot, retain the 35 Mbit/s offered load and the two-bin demand, coverage and delivery checks above. Collect a new baseline immediately before the trial. Match one 20% request to its ACK or failure and require a peak of 10 ± 1 PRBs in each of the two bins starting 50 ms after ACK and again in the last two full bins before the planned stop. Collect continuous E2 evidence covering the interruption and any intervening writes. Record both process epochs, UE context events and any explicit policy reapplication. Mark the interruption UNKNOWN.
 
 After reattachment, observe two 100 ms bins beginning 4 s after the first matching source packet of a new eight-second flow, before issuing another control. Report the observed band, any competing control and whether the original policy still applies. Without evidence of continuing scope, report the post-attachment observation separately and leave persistence unresolved. Record a separate 100% restoration and its measured effect when the target is confirmed. Keep missing measurements and failed attempts. This audit never starts that pilot.
+
+### Single-UE D3 pilot
+
+The [local scope audit](../evidence/r1_d3_scope_20261219.json) reproduced the reference and found repeated numeric identifiers across differing E2 associations. A new attachment can instantiate a new target. This pilot measures grant behaviour following a controlled interruption of the gNB and replacement of the UE process. It cannot isolate a gNB-only causal effect or establish a continuing configuration contract. The test uses the direct lab writer. It provides no evidence of live A3Gate mediation.
+
+**Service interruption.** Use only the dedicated December lab when no other writer, traffic test or user relies on it. Keep both terminals open. Run once from the repository root in the free terminal. The explicit option permits one in-range 20% setting, a graceful restart of the pinned radio pair and a separate 100% restoration attempt. The original UE terminal should return to a prompt. The replacement runs in the invoking terminal. The core and RIC stay running.
+
+~~~bash
+bash experiments/run_r1_d3.sh --restart-lab-pair
+~~~
+
+The wrapper checks the audit and recovery manifests, current boot, container images, original binary and configuration hashes, target mapping, session, tunnel and live association. A 240 s E2 capture spans the intervention. UDP uses 1,200-byte payloads at 35 Mbit/s on the local tunnel. D3 uses temporary ports 5210–5212. The preliminary baseline and post-ACK checks use snapshots of complete packets. An ambiguous response, missing evidence or an unqualified initial band prevents the planned restart. The pilot records the host time immediately before requesting SIGINT on the gNB, then stops the original UE if still present. Two full 100 ms bins ending at that request timestamp are assessed retrospectively. This timestamp is a host-side marker, not a measurement of the final radio slot.
+
+After 65 s of association cleanup, the pilot verifies the new E2 setup, RC function and attachment. An eight-second flow measures the post-attachment band before the separate restoration. A further flow measures the restore effect. Each printed row gives populated slots, peak PRBs, source Mbit/s and UE Mbit/s. LOW_BAND means both peaks lie in 9–11 PRBs. REFERENCE_BAND means both lie in 47–49 PRBs. OTHER_BAND denotes other qualified peaks. UNKNOWN denotes inadequate observation. These labels describe bins. Review the request and ACK, context lifetime, policy applicability, intervening traffic and restoration independently. Never promote a new-context observation to an acknowledged divergence on identifiers alone.
+
+On an early fault the script can attempt one restore if a cap was attempted, the target remains bound and there is no known competing control. It never force-kills radio processes or repeats the restore. A failed transition can leave the pair stopped or the quota unconfirmed. Preserve the output and stop for review. Do not rerun automatically. Completed evidence is in the new private directory under pilot.sha256. The active console streams and the prior full gNB log are excluded. The script keeps the replacement UE running after END D3 PILOT.
 
 **Venue.** Run [280] as a PST 2027 Security-track regular-paper project. The supervisor’s internal dates are **12 March 2027** for the full draft and **8 April 2027** for submission. The official deadline is **10 April 2027**. The regular-paper target is 10 IEEE two-column pages including references and appendices. The CFP requires double-blind review. The conference is 25–27 August in Sheffield. [Official PST CFP](https://pstnet.ca/pst2027/callforpapers.html)
 
