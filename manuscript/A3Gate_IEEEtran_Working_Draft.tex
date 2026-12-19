@@ -358,6 +358,8 @@ Command 34 requested restoration from 20\% to 100\%. In both runs, each scored b
 
 We replayed the same 100 commands using two, three or five consecutive 100~ms bins after the guard and peak tolerances of 0, 1 or 2 PRBs. At every tolerance, the 200 and 300~ms windows reproduced all frozen verdicts. The 500~ms window reduced coverage to 98/100. The additional UNKNOWN was command 9 in run 1 (100\% to 20\%). In the fourth bin, 350--450~ms after the ACK, 48 slots carried new UE data against a minimum of 50, compared with 94 in run 2. Source demand and UE delivery qualified, and the peak matched the 10~PRB reference in all five bins of both runs. No setting yielded a DIVERGED verdict. These exploratory comparisons add no independent trials.
 
+We also examined the next four seconds, from 250 to 4,250~ms after each ACK. We applied the same criteria to 39 overlapping pairs of adjacent 100~ms bins per command. All pairs matched for 44/50 commands in run~1 and 46/50 in run~2. Across both runs, 3,870 of 3,900 pairs matched. The remaining 30 lacked sufficient slot coverage. No capped command exceeded the upper tolerance in both bins of a qualified pair. Adjacent pairs share a bin, so these counts describe persistence within the original trials. The frozen verdicts remain unchanged.
+
 \subsection{Read-back before the next reservation}
 Each run supplied 49 adjacent command pairs. For each pair we tested the same synthetic approval for the next command against three views of the previous target, each in a separate database (Table~\ref{tab:readback}). The original observation ended 4.751--4.761~s before the next request. Without refresh the 200~ms test lease expired by design. An unresolved state took precedence over expiry.
 

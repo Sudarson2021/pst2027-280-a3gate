@@ -124,8 +124,20 @@ Each tenfold size increase raised median time by about 10.2 times on each host. 
 
 The [threshold audit](../evidence/wp8/graph_thresholds_20261219.json) passed five tests and checked 5,000 elapsed values per host including encoding and signature verification. Both hosts recorded zero crossings at 10 events and 1,000 crossings at 1,000 events for both cutoffs. At 100 events the development counts were 5 and 0 at 25 and 50 ms. The laptop counts were 482 and 4, with longest runs of 11 and 3. Three laptop passes reached 50 ms in trials 201–300 and one in trials 501–600. No measured value equalled its cutoff. These are repeated validations of synthetic inputs. The private laptop audit manifest is recorded with the aggregates.
 
+### WP2 observations after the frozen window
+
+The laptop reproduced all 100 original reviews and E2 joins and matched all 12 published WP8 threshold rows. Seven persistence tests passed. The [exploratory screen](../evidence/wp2_persistence_20261219.json) examined the next four seconds after each frozen endpoint.
+
+| Run | Commands matching throughout | Commands with uncertainty | Matching windows | Sparse windows | Candidates |
+|---|---:|---:|---:|---:|---:|
+| 1 | 44/50 | 6 | 1,928/1,950 | 22 | 0 |
+| 2 | 46/50 | 4 | 1,942/1,950 | 8 | 0 |
+| Combined | 90/100 | 10 | 3,870/3,900 | 30 | 0 |
+
+Of the 3,120 capped windows, 3,100 matched. Of the 780 restoration windows, 770 matched. All remaining windows had insufficient slot coverage. Overlapping windows share a bin. The screen preserves the original 99 VERIFIED and one UNKNOWN and adds no independent trials. No candidate met the sustained overshoot rule.
+
 ## Next checkpoint
 
-Run the [exploratory persistence screen](experiment-runbook.md#wp2-persistence-screen) on the two archived WP2 holdouts. Results are pending. Preserve the frozen 99 VERIFIED and one UNKNOWN. R7 still requires instrumentation of live stages. Obtain a role map and verify the restricted adapter separately. The wider R2 comparison, mutation coverage and observed R5 containment remain open. The current fixture uses fixed schemas and a logical clock. Its 100 ms evidence age and 50 ms capability lifetime are test inputs only. Full graph handling, general canonicalisation, credential isolation and E2 dispatch remain open.
+Audit [distinct sparse bins](experiment-runbook.md#wp2-coverage-audit) and compare affected schedule positions across runs. Recheck the A1–A3 synthetic verdicts separately. R7 still requires instrumentation of live stages. Obtain a role map and verify the restricted adapter separately. The wider R2 comparison, mutation coverage and observed R5 containment remain open. The current fixture uses fixed schemas and a logical clock. Its 100 ms evidence age and 50 ms capability lifetime are test inputs only. Full graph handling, general canonicalisation, credential isolation and E2 dispatch remain open.
 
 For each planned R1 scenario, record the E2 response, evidence quality and independently observed outcome. G2 remains open pending a confirmed acknowledged divergence. Keep rejections and insufficient observations separate.

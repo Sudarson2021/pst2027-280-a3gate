@@ -14,6 +14,7 @@ Research progress and experiment preparation for IEEE PST 2027.
 | R1 benign exhibit | Complete. A separate three-command run aligns 100 ms DU grant peaks and UE payload arrivals on the lab host clock. [Derived evidence](evidence/wp1/r1_benign_20261217.json) · [Vector figure source](manuscript/R1_Benign_Quota_Timeline.tex) |
 | R1 benign variant matrix | Complete. 20 directed changes, 20 matched ACKs and 20 sustained DU effects. [Derived evidence](evidence/wp1/r1_benign_matrix_20261217.json) |
 | WP2 benign holdouts | [Run 1](evidence/wp2_holdout_20261217.json) verified 49/50. [Run 2](evidence/wp2_replication_20261218.json) verified 50/50 consecutively. Across the two runs, all 100 requests received ACKs, 99 were VERIFIED and one was UNKNOWN. |
+| WP2 [later observations](evidence/wp2_persistence_20261219.json) | All 39 later windows matched for 90/100 commands. Sparse slot coverage affected 30 of 3,900 overlapping windows across ten commands. No sustained overshoot candidate appeared. |
 | WP3 offline checks | [Approval](evidence/wp3_bindings_20261218.json) 10/10, [reservation](evidence/wp3_reservation_20261218.json) 21/21, [worker exit](evidence/wp3_process_exit_20261218.json) 26/26 and [integrated monitor](evidence/wp3_monitor_20261218.json) 38/38. [Reproduce locally](docs/experiment-runbook.md#wp3-offline-reproduction). |
 | WP3 paired pilot | [Eight arms on 32 synthetic cases](docs/wp3-paired-pilot.md). The offline monitor blocked all 24 specified violations and admitted all eight controls. [Per-case results](evidence/wp3_paired_20261218.json) |
 | WP7 formal pilot | [Bounded TLA+ model](docs/wp7-bounded-pilot.md). TLC checked 2,112 distinct states. An external change can remain unobserved at dispatch. [Searches and counterexamples](evidence/wp7/r3_pilot/summary.json) |
@@ -32,7 +33,7 @@ Research progress and experiment preparation for IEEE PST 2027.
 
 ## Next milestone
 
-Screen [later WP2 observations](docs/experiment-runbook.md#wp2-persistence-screen) for sustained overshoot and review any candidate against independent evidence. Verify the intended service identities, write permissions and recovery authority separately before claiming live mediation.
+Audit [distinct sparse bins](docs/experiment-runbook.md#wp2-coverage-audit) and compare the two runs by command before the January scenario review. Verify the intended service identities, write permissions and recovery authority separately before claiming live mediation.
 
 Run 2 meets the benign sequence requirement for G2. R1 and G2 still need an acknowledged divergence supported by independent observations. [Compare the two private runs locally](docs/experiment-runbook.md#wp2-replication).
 

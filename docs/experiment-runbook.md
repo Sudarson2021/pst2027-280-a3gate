@@ -239,6 +239,19 @@ Each bin requires at least 50 populated new-transmission slots, 30 Mbit/s source
 
 For a candidate inspect the referenced E2 frames, command value, UE mapping, DU decisions, clock alignment, concurrent writes and independent observations. UE throughput alone cannot prove a quota violation. Neither an empty screen nor a candidate closes G2 or substitutes for the three planned scenario reviews.
 
+The [recorded results](../evidence/wp2_persistence_20261219.json) show 3,870 matches and 30 UNKNOWN windows due to sparse slots. No window qualified as a candidate.
+
+### WP2 coverage audit
+
+The laptop audit checks the original persistence manifest and reconstructs 40 bins per command from 39 overlapping pairs. It checks shared values, window offsets, the two schedules, frozen labels, verdicts and all published counts. Each 100 ms bin is counted once within its run and command. A sparse episode is a maximal sequence of adjacent bins with fewer than 50 populated slots. Episodes stop at command boundaries. Duration describes the span of those bins, not a measured radio outage. Equal attempt numbers across the two runs identify matched schedule positions only.
+
+~~~bash
+base="$HOME/Downloads/ric-graded-assurance/evidence"
+bash experiments/reproduce_wp2_coverage.sh "$base/wp2-persistence-LPIGEl"
+~~~
+
+Retain the 100 command rows and the audit summary privately. Check whether the original run 1 attempt 34 also lacked later coverage. Later evidence cannot change the earlier verdict. The wrapper separately compares the published synthetic A1–A3 checks with a fresh run, saving the runtime versions. The 8 January scenario review still needs independent evidence for each claimed divergence.
+
 **Venue.** Run [280] as a PST 2027 Security-track regular-paper project. The supervisor’s internal dates are **12 March 2027** for the full draft and **8 April 2027** for submission. The official deadline is **10 April 2027**. The regular-paper target is 10 IEEE two-column pages including references and appendices. The CFP requires double-blind review. The conference is 25–27 August in Sheffield. [Official PST CFP](https://pstnet.ca/pst2027/callforpapers.html)
 
 **Current priority.** G1, the aligned benign R1 exhibit and both WP2 holdouts are recorded. For **8 January 2027**, review the three planned scenarios against the response and independent observations. Only a confirmed acknowledged divergence satisfies the outstanding G2 criterion. Keep rejections, missing evidence and synthetic examples separate.

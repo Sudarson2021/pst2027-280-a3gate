@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "source_commit": "4e2ffe91c332374ce283742ac2522333396d7207",
+  "persistence_manifest_sha256": "b90813d112ad6c32cda9300406ed6d41bbf2935ed8029a56c470970d06cf4344",
+  "provenance": "Laptop terminal summary supplied 2026-12-19. The private manifest covers commit.txt, tests.txt, windows.csv and summary.txt. No new commands or independent trials.",
+  "laptop_checks": {
+    "persistence_tests_passed": 7,
+    "wp8_audit_rows_matched": 12,
+    "original_reviews_and_joins_reproduced": 100
+  },
+  "design": {
+    "ack_relative_half_open_ms": [
+      250,
+      4250
+    ],
+    "bin_ms": 100,
+    "window_ms": 200,
+    "stride_ms": 100,
+    "bins_per_command": 40,
+    "windows_per_command": 39,
+    "minimum_slots": 50,
+    "minimum_source_mbps": 30,
+    "positive_ue_delivery_required": true,
+    "prb_tolerance": 1,
+    "candidate": "Both qualified peaks above reference plus one PRB for a capped setting only.",
+    "all_match": "All 39 window pairs matched. Overlapping pairs share one bin."
+  },
+  "frozen_verdicts": {
+    "VERIFIED": 99,
+    "UNKNOWN": 1,
+    "DIVERGED": 0
+  },
+  "run1": {
+    "commands": {
+      "ALL_MATCH": 44,
+      "UNKNOWN": 6,
+      "CANDIDATE": 0
+    },
+    "windows": {
+      "MATCH": 1928,
+      "UNKNOWN": 22,
+      "CANDIDATE": 0
+    },
+    "reasons": {
+      "cap_effect": 1544,
+      "restore_effect": 384,
+      "sparse_slots": 22
+    }
+  },
+  "run2": {
+    "commands": {
+      "ALL_MATCH": 46,
+      "UNKNOWN": 4,
+      "CANDIDATE": 0
+    },
+    "windows": {
+      "MATCH": 1942,
+      "UNKNOWN": 8,
+      "CANDIDATE": 0
+    },
+    "reasons": {
+      "cap_effect": 1556,
+      "restore_effect": 386,
+      "sparse_slots": 8
+    }
+  },
+  "combined": {
+    "commands": {
+      "ALL_MATCH": 90,
+      "UNKNOWN": 10,
+      "CANDIDATE": 0
+    },
+    "windows": {
+      "MATCH": 3870,
+      "UNKNOWN": 30,
+      "CANDIDATE": 0
+    },
+    "reasons": {
+      "cap_effect": 3100,
+      "restore_effect": 770,
+      "sparse_slots": 30
+    }
+  },
+  "scope": "Exploratory persistence screen on two benign WP2 captures. Sparse windows count overlapping pairs. Affected commands have at least one UNKNOWN. No evidence of confirmed acknowledged divergence or detection sensitivity."
+}
