@@ -75,10 +75,14 @@ The [local recording fixture](wp3-release-audit.md) matched all 14 cases in ten 
 
 At `a05ced0` the [laptop report](../evidence/wp7/local_replication_20261218.json) confirmed two matching boundary reports, ten matching receipt reports and the earlier TLC manifest. The reconstructed 15-entry manifest matches SHA-256 `0de8f7ad8ee21e6e711a4c3baa8820635457daf50306ef034c5e3a8586f1cb29`. The script grouped JSON files before text files and the matching order placed receipt-10 before receipt-1. This checks consistency with the supplied output. Raw laptop files remain local.
 
-The original benign writer directly invokes the control library. The manuscript distinguishes the live observations from the proposed restricted writer and synthetic release tests. The [read-only review](wp3-release-audit.md#read-only-review-of-the-lab-setup) has six offline tests. Laptop archive and current container results are pending.
+The original benign writer directly invokes the control library. The manuscript distinguishes the live observations from the proposed restricted writer and synthetic release tests. The [read-only review](wp3-release-audit.md#read-only-review-of-the-lab-setup) has six offline tests. The [laptop review](../evidence/wp3_deployment_20261218.json) matched both archived source pairs to WP2_DIRECT. The image IDs matched over time for each service. The shared network and default user settings leave effective access unresolved.
+
+## 19 December 2026
+
+The [offline process experiment](wp3-release-audit.md#process-handoff) reproduced 19 steps in four scenarios across ten development runs. An exit after reservation left no receipt. An exit after recording left one. Explicit restart handling retained each count and demoted PENDING to UNKNOWN in both cases. This test uses temporary databases and ephemeral keys. Laptop replication is pending.
 
 ## Next checkpoint
 
-Compare the two archived source pairs and image IDs with the known lab setup. Obtain a role map and verify the restricted adapter separately. The wider R2 comparison, mutation coverage and observed R5 containment remain open. The current fixture uses fixed schemas and a logical clock. Its 100 ms evidence age and 50 ms capability lifetime are test inputs only. Full graph handling, general canonicalisation, credential isolation and E2 dispatch remain open.
+Reproduce the process experiment and verify the private deployment manifest locally. Obtain a role map and verify the restricted adapter separately. The wider R2 comparison, mutation coverage and observed R5 containment remain open. The current fixture uses fixed schemas and a logical clock. Its 100 ms evidence age and 50 ms capability lifetime are test inputs only. Full graph handling, general canonicalisation, credential isolation and E2 dispatch remain open.
 
 For each planned R1 scenario, record the E2 response, evidence quality and independently observed outcome. G2 remains open pending a confirmed acknowledged divergence. Keep rejections and insufficient observations separate.

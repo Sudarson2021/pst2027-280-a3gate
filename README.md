@@ -2,7 +2,7 @@
 
 Research progress and experiment preparation for IEEE PST 2027.
 
-## Status on 18 December 2026
+## Status on 19 December 2026
 
 | Work | Status |
 |---|---|
@@ -19,10 +19,12 @@ Research progress and experiment preparation for IEEE PST 2027.
 | WP7 formal pilot | [Bounded TLA+ model](docs/wp7-bounded-pilot.md). TLC checked 2,112 distinct states. An external change can remain unobserved at dispatch. [Searches and counterexamples](evidence/wp7/r3_pilot/summary.json) |
 | WP7 implementation pilot | [Ten Python boundary changes](docs/wp7-mutation-plan.md). Existing suites detected 5/10, rising to 10/10 with targeted tests. [Report](evidence/wp7/boundaries_20261218.json) |
 | WP3 local release | [14 local receipt checks](docs/wp3-release-audit.md) matched. [Laptop replication](evidence/wp7/local_replication_20261218.json) matched. Live credential isolation and gated E2 release remain unverified. |
+| WP3 deployment review | Both [archive subsets](evidence/wp3_deployment_20261218.json) matched the direct scheduled writer. Each service retained its image ID across the two archives and the later snapshot. |
+| WP3 process handoff | [19 steps in four offline scenarios](evidence/wp3_handoff_20261219.json) matched in ten development runs. The signer and recorder share an OS account. |
 
 ## Next milestone
 
-[Review the two archived drivers and the current lab configuration](docs/wp3-release-audit.md#read-only-review-of-the-lab-setup). Record credential isolation separately from the evidence of radio behaviour.
+[Reproduce the handoff test](docs/experiment-runbook.md#wp3-process-handoff) on the laptop. Verify the intended service identities, write permissions and recovery authority separately before claiming live mediation.
 
 Run 2 meets the benign sequence requirement for G2. R1 and G2 still need an acknowledged divergence supported by independent observations. [Compare the two private runs locally](docs/experiment-runbook.md#wp2-replication).
 

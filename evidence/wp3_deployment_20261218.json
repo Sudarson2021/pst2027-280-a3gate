@@ -1,0 +1,29 @@
+{
+  "source": "Redacted laptop summary supplied by the researcher on 18 December 2026",
+  "commit": "6f6d440379a301ff24af655c69d097e06a0197ca",
+  "wrapper_sha256": "7ff4c56184ed4d36b458ed5512ea022b55b3ad29c1b7def41fe6ac4e010e28f4",
+  "reviewer_sha256": "297090b4aae15fe77eff3de3ab6842bd37acc85c407d360796901e7acf5d38ed",
+  "prior_wp7_manifest_and_files_matched_on_laptop": true,
+  "reported_review_manifest_sha256": "de13ecd9031a8f480e805c0e8356f34ce9039e17a2c822941afed487da174394",
+  "wp2_runs": [
+    {"run": 1, "status": "VERIFIED_SUBSET", "writer": "WP2_DIRECT"},
+    {"run": 2, "status": "VERIFIED_SUBSET", "writer": "WP2_DIRECT"}
+  ],
+  "current": {
+    "runner": {
+      "status": "RUNNING", "configured_user": "default",
+      "privileged": false, "read_only_root": false,
+      "image_run1_run2": "SAME", "image_run2_current": "SAME"
+    },
+    "termination": {
+      "status": "RUNNING", "configured_user": "default",
+      "privileged": false, "read_only_root": false,
+      "image_run1_run2": "SAME", "image_run2_current": "SAME"
+    },
+    "shared_docker_network": true
+  },
+  "restricted_adapter": "UNVERIFIED",
+  "exclusive_writer": "UNVERIFIED",
+  "credential_isolation": "UNVERIFIED",
+  "limits": "The laptop checked the specified archive subset and two configuration snapshots. Equality is per service across observations. No effective identity, executed files, permitted traffic or key access was measured. Private JSON and image identifiers remain on the laptop."
+}

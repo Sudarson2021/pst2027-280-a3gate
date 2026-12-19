@@ -73,6 +73,16 @@ bash experiments/wp3_review_lab.sh
 
 See the [scope and result definitions](wp3-release-audit.md#read-only-review-of-the-lab-setup). Run `python3 -IB experiments/test_wp3_deployment_review.py -v` for six offline tests with temporary manifests and simulated Docker responses. Keep evidence of the current runtime separate from evidence of the December holdouts.
 
+### WP3 process handoff
+
+Run from the repository root. The optional first argument is an existing private evidence parent directory. The wrapper creates a fresh directory and never touches either holdout. It needs only Bash, Git, Python with cryptography, and the standard checksum and comparison tools.
+
+```bash
+bash experiments/reproduce_wp3_handoff.sh
+```
+
+The wrapper compares three regenerated reports with the [reference](../evidence/wp3_handoff_20261219.json) and hashes the local outputs. See the [four scenarios](wp3-release-audit.md#process-handoff). A mismatch stops the run. Retain the directory for review. No live access, network probe or control action is involved.
+
 **Venue.** Run [280] as a PST 2027 Security-track regular-paper project. The supervisor’s internal dates are **12 March 2027** for the full draft and **8 April 2027** for submission. The official deadline is **10 April 2027**. The regular-paper target is 10 IEEE two-column pages including references and appendices. The CFP requires double-blind review. The conference is 25–27 August in Sheffield. [Official PST CFP](https://pstnet.ca/pst2027/callforpapers.html)
 
 **Current priority.** Report G1, the aligned benign R1 exhibit and both WP2 holdouts at the **18 December 2026** checkpoint. For **8 January 2027**, review the three planned scenarios against the response and independent observations. Only a confirmed acknowledged divergence satisfies the outstanding G2 criterion. Keep rejections, missing evidence and synthetic examples separate.

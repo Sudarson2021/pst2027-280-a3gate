@@ -1,0 +1,160 @@
+{
+  "scope": "Offline same-user Python workers, logical clock, SQLite only",
+  "script_sha256": "5d26d21eb5cd0f5c9975dfae40016a3dcbbbdf32b52963ebb0ffce54c164e6aa",
+  "receipt_fixture_sha256": "985f962d82ade7ff1bdfa7dee4bb2afe62be120d8d1c19ca2789b8eef22104c9",
+  "checks": [
+    {
+      "scenario": "admission",
+      "case": "missing_capability",
+      "expected": "FORMAT",
+      "observed": "FORMAT",
+      "state": "VERIFIED",
+      "receipts": 0
+    },
+    {
+      "scenario": "admission",
+      "case": "damaged_signature",
+      "expected": "SIGNATURE",
+      "observed": "SIGNATURE",
+      "state": "VERIFIED",
+      "receipts": 0
+    },
+    {
+      "scenario": "admission",
+      "case": "different_candidate",
+      "expected": "CAP_BINDING",
+      "observed": "CAP_BINDING",
+      "state": "VERIFIED",
+      "receipts": 0
+    },
+    {
+      "scenario": "admission",
+      "case": "signed_other_target",
+      "expected": "SCOPE",
+      "observed": "SCOPE",
+      "state": "VERIFIED",
+      "receipts": 0
+    },
+    {
+      "scenario": "admission",
+      "case": "expired_at_entry",
+      "expected": "CAP_TIME",
+      "observed": "CAP_TIME",
+      "state": "VERIFIED",
+      "receipts": 0
+    },
+    {
+      "scenario": "admission",
+      "case": "last_valid_tick",
+      "expected": "RECORDED",
+      "observed": "RECORDED",
+      "state": "PENDING",
+      "receipts": 1
+    },
+    {
+      "scenario": "admission",
+      "case": "repeat",
+      "expected": "NONCE_USED",
+      "observed": "NONCE_USED",
+      "state": "PENDING",
+      "receipts": 1
+    },
+    {
+      "scenario": "admission",
+      "case": "other_while_pending",
+      "expected": "STATE_BLOCKED",
+      "observed": "STATE_BLOCKED",
+      "state": "PENDING",
+      "receipts": 1
+    },
+    {
+      "scenario": "expiry",
+      "case": "expires_before_recording",
+      "expected": "CAP_TIME",
+      "observed": "CAP_TIME",
+      "state": "PENDING",
+      "receipts": 0
+    },
+    {
+      "scenario": "after_reserve",
+      "case": "terminate",
+      "expected": "EXIT_81",
+      "observed": "EXIT_81",
+      "state": "PENDING",
+      "receipts": 0
+    },
+    {
+      "scenario": "after_reserve",
+      "case": "restart",
+      "expected": "UNKNOWN",
+      "observed": "UNKNOWN",
+      "state": "UNKNOWN",
+      "receipts": 0
+    },
+    {
+      "scenario": "after_reserve",
+      "case": "repeat_recovery",
+      "expected": "UNCHANGED",
+      "observed": "UNCHANGED",
+      "state": "UNKNOWN",
+      "receipts": 0
+    },
+    {
+      "scenario": "after_reserve",
+      "case": "replay",
+      "expected": "NONCE_USED",
+      "observed": "NONCE_USED",
+      "state": "UNKNOWN",
+      "receipts": 0
+    },
+    {
+      "scenario": "after_reserve",
+      "case": "new_while_unknown",
+      "expected": "STATE_BLOCKED",
+      "observed": "STATE_BLOCKED",
+      "state": "UNKNOWN",
+      "receipts": 0
+    },
+    {
+      "scenario": "after_record",
+      "case": "terminate",
+      "expected": "EXIT_82",
+      "observed": "EXIT_82",
+      "state": "PENDING",
+      "receipts": 1
+    },
+    {
+      "scenario": "after_record",
+      "case": "restart",
+      "expected": "UNKNOWN",
+      "observed": "UNKNOWN",
+      "state": "UNKNOWN",
+      "receipts": 1
+    },
+    {
+      "scenario": "after_record",
+      "case": "repeat_recovery",
+      "expected": "UNCHANGED",
+      "observed": "UNCHANGED",
+      "state": "UNKNOWN",
+      "receipts": 1
+    },
+    {
+      "scenario": "after_record",
+      "case": "replay",
+      "expected": "NONCE_USED",
+      "observed": "NONCE_USED",
+      "state": "UNKNOWN",
+      "receipts": 1
+    },
+    {
+      "scenario": "after_record",
+      "case": "new_while_unknown",
+      "expected": "STATE_BLOCKED",
+      "observed": "STATE_BLOCKED",
+      "state": "UNKNOWN",
+      "receipts": 1
+    }
+  ],
+  "passed": 19
+}

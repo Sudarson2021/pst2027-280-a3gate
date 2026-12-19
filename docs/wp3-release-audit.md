@@ -50,3 +50,22 @@ Only two fixed names in Docker project `ric-m2` are considered. The CLI is direc
 Image equality says nothing about writable layers, mounted code or scripts supplied at run time. A configured user is distinct from a measured process identity. A shared Docker network does not establish permitted traffic or access to credentials. An unavailable service, inaccessible daemon, rootless socket or unconfirmed project leaves the affected comparison unknown. The two inspections are sequential snapshots.
 
 This review does not discover or certify a writer, a signing service or a reasoning process. The final isolation verdict stays UNVERIFIED. A later assessment needs an identified adapter revision, explicit role assignments and independent evidence of permitted and denied handoffs. Keep the private JSON and raw logs on the lab machine. Share only the printed summary.
+
+### Laptop result
+
+The [redacted review](../evidence/wp3_deployment_20261218.json) at `6f6d440` returned VERIFIED_SUBSET and WP2_DIRECT for both runs. The two services were running when inspected. Each service had the same image ID in both archives and at inspection. Both used the default user declaration, had privileged mode off, had a writable root filesystem and shared a recorded Docker network. These observations leave actual process privileges, permitted paths and key access unresolved. The laptop checked the prior WP7 manifest and its entries. The deployment manifest digest is transcribed from the terminal. Raw image IDs stay private.
+
+## Process handoff
+
+The [experiment](../experiments/wp3_handoff.py) separates a synthetic issuer from a local receipt recorder. It reuses the pinned reservation and release code. The parent creates fresh keys for the sensor, planner, critic, human and gate. It writes only their public keys to a per-scenario registry. A new interpreter receives a signed bundle on standard input. The trusted test supervisor selects logical times, interruption points and recovery outside that bundle. Both processes run under the same operating-system account. The parent can inspect and modify the temporary database. This is an explicit trust assumption.
+
+| Scenario | Steps | Required observations |
+|---|---:|---|
+| Admission | 8 | Five invalid or out-of-scope requests leave the ledger empty. The last valid tick records one receipt. Replay and another request while pending leave the count at one. |
+| Expiry | 1 | The capability expires between reservation and recording. The nonce stays consumed and the target remains PENDING with zero receipts. |
+| Exit after reservation commit | 5 | The worker exits with code 81. Explicit restart handling moves PENDING to UNKNOWN. Repeated recovery, replay and a fresh request leave zero receipts. |
+| Exit after receipt commit | 5 | The worker exits with code 82 before returning its decision. The same recovery sequence leaves one receipt. |
+
+The parent reopens the database after every step and checks integrity, both targets, the exact ledger, the active owner and the receipt contents against the expected values. A separate signed request has a fresh nonce and a different run and quota. Its denial after recovery tests the state check independently of replay. Logical time is fixed per step. The supervisor explicitly invokes recovery after each simulated interruption. The test stops at UNKNOWN and does not authorise a return to VERIFIED.
+
+The [reference report](../evidence/wp3_handoff_20261219.json) matched byte for byte over ten development executions with Python 3.12.16, SQLite 3.55.0 and cryptography 50.0.0. The 19 steps are dependent observations in four scenarios. Repetition checks reproducibility. No live radio, remote delivery, OS credential isolation or independent writer enforcement was tested.
