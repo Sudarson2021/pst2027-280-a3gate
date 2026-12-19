@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-19",
+  "source": "Operator-supplied terminal screenshot after R1 radio recovery",
+  "provenance": "Screen transcription. Private recovery manifest pending local comparison.",
+  "prior_check": "r1_ue_check_20261219.json",
+  "pdu_session_established": true,
+  "core_route_confirmed": true,
+  "ue_route_confirmed": true,
+  "prior_context": "setup",
+  "new_context": "unseen",
+  "pings_sent": 5,
+  "replies": 5,
+  "fresh_grant_lines": 10,
+  "fresh_log_bytes": 73728,
+  "outcome": "DELIVERY_OBSERVED",
+  "previous_release_cause": "undetermined",
+  "quota_requests": 0,
+  "loaded_baseline": "pending",
+  "d3_trial": false
+}

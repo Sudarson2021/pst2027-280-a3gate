@@ -308,6 +308,22 @@ The new private directory contains a 20-second setup capture, its checksum and t
 
 The recovery sends no quota request. Count it separately from D3. Confirm a fresh loaded baseline and the scope of any subsequent control before evaluating persistence across a planned restart.
 
+### Recheck the recovered UE
+
+Keep the terminal showing R1 UE DELIVERY CONFIRMED open. In a separate shell at the repository root, run the ping check. The script matches the gNB PID and log inode to a single recovery directory, verifies both local manifests and prints the recovery manifest digest for comparison. The manifests check internal consistency. Keep the raw files private.
+
+~~~bash
+bash experiments/check_r1_loaded.sh --ping
+~~~
+
+Only after RECHECK PASSED, with the single-UE lab idle, use the same free terminal for the optional baseline. Stop on any error or release.
+
+~~~bash
+bash experiments/check_r1_loaded.sh --load
+~~~
+
+This repeats the delivery check, then offers 35 Mbit/s of reverse UDP for eight seconds on the lab tunnel, using 1,200-byte payloads and port 5209. The two consecutive 100 ms bins begin 4 s after the first captured matching source packet. Each must have at least 50 populated target slots, a peak of 47–49 PRBs, source payload of at least 30 Mbit/s and positive UE payload. The two captures must agree on the flow and report zero kernel drops. The check uses the original WP2 readers and stores a fresh private directory for each invocation. A match establishes consistency with the loaded reference in those bins only. It cannot identify a configured quota or establish persistence across a restart. Neither mode issues E2 commands or restarts the radio.
+
 **Venue.** Run [280] as a PST 2027 Security-track regular-paper project. The supervisor’s internal dates are **12 March 2027** for the full draft and **8 April 2027** for submission. The official deadline is **10 April 2027**. The regular-paper target is 10 IEEE two-column pages including references and appendices. The CFP requires double-blind review. The conference is 25–27 August in Sheffield. [Official PST CFP](https://pstnet.ca/pst2027/callforpapers.html)
 
 **Current priority.** G1, the aligned benign R1 exhibit and both WP2 holdouts are recorded. For **8 January 2027**, review the three planned scenarios against the response and independent observations. Only a confirmed acknowledged divergence satisfies the outstanding G2 criterion. Keep rejections, missing evidence and synthetic examples separate.
