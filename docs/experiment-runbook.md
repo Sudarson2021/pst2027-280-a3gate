@@ -222,6 +222,23 @@ The [audit](../experiments/audit_wp8_graph.py) verifies the exact laptop manifes
 
 For each size and host count elapsed times greater than or equal to the threshold in integer nanoseconds. Report equal values separately within that count. The longest run is consecutive validations of the same size in trial order, with other sizes interleaved. Ten consecutive 100-trial blocks show temporal variation and share the original 1,000-trial denominator. They are neither new batches nor independent experiments. Development counts at 25 and 50 ms are 0 and 0 for 10 events, 5 and 0 for 100 events, and 1,000 and 1,000 for 1,000 events.
 
+The [laptop audit](../evidence/wp8/graph_thresholds_20261219.json) reports 482 and 4 crossings for 100 events at 25 and 50 ms respectively. Both hosts agreed at the two other sizes. The following wrapper checks all 12 aggregate rows against the original private audit CSV.
+
+### WP2 persistence screen
+
+Run once on the laptop with both original WP2 directories present. No radio, sudo or new control requests are needed.
+
+~~~bash
+base="$HOME/Downloads/ric-graded-assurance/evidence"
+bash experiments/reproduce_wp2_persistence.sh "$base" "$base/wp8-graph-audit-aqFQam"
+~~~
+
+This exploratory screen reuses the 100 acknowledged commands. Recheck manifests, the E2 joins and the original ACK +50 to +250 ms reviews first. Keep those labels unchanged. Inspect the next four seconds, [ACK +250, ACK +4250) ms, using 40 consecutive 100 ms bins. Score all 39 adjacent pairs at a 100 ms stride. The pairs overlap, so report commands as well as windows. The screen leaves a gap before the next scheduled request. A request inside a window or missing traffic coverage makes that window UNKNOWN.
+
+Each bin requires at least 50 populated new-transmission slots, 30 Mbit/s source demand and positive UE delivery. Both peaks within one PRB of the WP2 reference give MATCH. For a capped target only, both peaks above reference plus one give CANDIDATE. All other combinations give UNKNOWN. At command level count a candidate first, then any uncertainty, then all windows matched. The CSV retains every window and the frozen outcome. An isolated high peak cannot establish sustained overshoot.
+
+For a candidate inspect the referenced E2 frames, command value, UE mapping, DU decisions, clock alignment, concurrent writes and independent observations. UE throughput alone cannot prove a quota violation. Neither an empty screen nor a candidate closes G2 or substitutes for the three planned scenario reviews.
+
 **Venue.** Run [280] as a PST 2027 Security-track regular-paper project. The supervisor’s internal dates are **12 March 2027** for the full draft and **8 April 2027** for submission. The official deadline is **10 April 2027**. The regular-paper target is 10 IEEE two-column pages including references and appendices. The CFP requires double-blind review. The conference is 25–27 August in Sheffield. [Official PST CFP](https://pstnet.ca/pst2027/callforpapers.html)
 
 **Current priority.** G1, the aligned benign R1 exhibit and both WP2 holdouts are recorded. For **8 January 2027**, review the three planned scenarios against the response and independent observations. Only a confirmed acknowledged divergence satisfies the outstanding G2 criterion. Keep rejections, missing evidence and synthetic examples separate.

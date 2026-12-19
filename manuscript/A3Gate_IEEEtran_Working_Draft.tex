@@ -434,7 +434,7 @@ Verify signature & 0.107 & 0.212 & 0.474 & 0.218 & 0.383 & 0.482\\
 \end{tabular}
 \end{table}
 
-Each tenfold increase in event count raised median validation time by about $10.2\times$ on both hosts. At 100 events the laptop p99 was 43.152~ms, yet the maximum reached 68.066~ms. At 1,000 events the median alone exceeded 50~ms on both hosts. The number of direct inputs to the proposal grew from 3 to 498, so graph size and proposal fan-in varied together.
+Median validation time rose about $10.2\times$ per tenfold increase in size. Proposal fan-in also rose from 3 to 498. In an exploratory audit of the same 1,000 passes per size and host, all 10-event passes took less than 25~ms and all 1,000-event passes took at least 50~ms. At 100 events, 5 development and 482 laptop passes took at least 25~ms. At 50~ms the counts fell to 0 and 4, respectively. Three of the four laptop crossings were consecutive in the 100-event series.
 
 These measurements cover one synthetic topology, a restricted ASCII encoding and a fixed logical clock. They exclude signing and storage. We measured graph validation separately from local admission and radio control. The results cannot establish compliance with an online deadline.
 

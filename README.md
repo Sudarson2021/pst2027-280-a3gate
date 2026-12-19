@@ -28,10 +28,11 @@ Research progress and experiment preparation for IEEE PST 2027.
 | WP3 timing audit | [Laptop audit](evidence/wp3_readback_timing_20261219.json) matched 294 decisions. Eligibility was 96/98 at 50, 75, 100 and 150 ms and 97/98 at 0 and 25 ms. Only one pair changed. |
 | WP8 pilot | One batch of 1,000 local jobs per host. Median and p99 were 8.628 and 66.433 ms on [development](evidence/wp8/local_development_20261219.json) and 14.187 and 21.632 ms on the [laptop](evidence/wp8/local_laptop_20261219.json). |
 | WP8 graph timing | At 10, 100 and 1,000 signed events the medians were 1.301, 13.245 and 134.655 ms on the [development host](evidence/wp8/graph_development/graph.json) and 2.431, 24.791 and 252.917 ms on the [laptop](evidence/wp8/graph_laptop_20261219.json). Each host recorded 1,000 passes per size. |
+| WP8 [threshold audit](evidence/wp8/graph_thresholds_20261219.json) | At 100 events, 5/1,000 development passes and 482/1,000 laptop passes reached 25 ms. At 50 ms the counts were 0 and 4. This reuses the synthetic batches. |
 
 ## Next milestone
 
-Check the [graph timing thresholds](docs/experiment-runbook.md#graph-timing-thresholds) in the two existing batches. Verify the intended service identities, write permissions and recovery authority separately before claiming live mediation.
+Screen [later WP2 observations](docs/experiment-runbook.md#wp2-persistence-screen) for sustained overshoot and review any candidate against independent evidence. Verify the intended service identities, write permissions and recovery authority separately before claiming live mediation.
 
 Run 2 meets the benign sequence requirement for G2. R1 and G2 still need an acknowledged divergence supported by independent observations. [Compare the two private runs locally](docs/experiment-runbook.md#wp2-replication).
 

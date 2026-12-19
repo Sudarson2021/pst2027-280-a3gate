@@ -120,10 +120,12 @@ At 43665db the [laptop](../evidence/wp8/graph_laptop_20261219.json) matched the 
 | 100 | 13.245 | 20.890 | 24.791 | 43.152 | 68.066 |
 | 1,000 | 134.655 | 179.751 | 252.917 | 405.905 | 740.050 |
 
-Each tenfold size increase raised median time by about 10.2 times on each host. Graph size and proposal input count varied together. Neither the observed scaling nor the difference between hosts identifies a causal mechanism. For the 100-event laptop sample the p99 is below 50 ms and the maximum above it. Under the recorded nearest-rank rule, between 1 and 10 of the 1,000 passes reached 50 ms. The private CSV resolves the exact number.
+Each tenfold size increase raised median time by about 10.2 times on each host. Graph size and proposal input count varied together. Neither the observed scaling nor the difference between hosts identifies a causal mechanism.
+
+The [threshold audit](../evidence/wp8/graph_thresholds_20261219.json) passed five tests and checked 5,000 elapsed values per host including encoding and signature verification. Both hosts recorded zero crossings at 10 events and 1,000 crossings at 1,000 events for both cutoffs. At 100 events the development counts were 5 and 0 at 25 and 50 ms. The laptop counts were 482 and 4, with longest runs of 11 and 3. Three laptop passes reached 50 ms in trials 201–300 and one in trials 501–600. No measured value equalled its cutoff. These are repeated validations of synthetic inputs. The private laptop audit manifest is recorded with the aggregates.
 
 ## Next checkpoint
 
-[Count threshold crossings](experiment-runbook.md#graph-timing-thresholds) and check the private graph manifest. R7 still requires instrumentation of live stages. Obtain a role map and verify the restricted adapter separately. The wider R2 comparison, mutation coverage and observed R5 containment remain open. The current fixture uses fixed schemas and a logical clock. Its 100 ms evidence age and 50 ms capability lifetime are test inputs only. Full graph handling, general canonicalisation, credential isolation and E2 dispatch remain open.
+Run the [exploratory persistence screen](experiment-runbook.md#wp2-persistence-screen) on the two archived WP2 holdouts. Results are pending. Preserve the frozen 99 VERIFIED and one UNKNOWN. R7 still requires instrumentation of live stages. Obtain a role map and verify the restricted adapter separately. The wider R2 comparison, mutation coverage and observed R5 containment remain open. The current fixture uses fixed schemas and a logical clock. Its 100 ms evidence age and 50 ms capability lifetime are test inputs only. Full graph handling, general canonicalisation, credential isolation and E2 dispatch remain open.
 
 For each planned R1 scenario, record the E2 response, evidence quality and independently observed outcome. G2 remains open pending a confirmed acknowledged divergence. Keep rejections and insufficient observations separate.
