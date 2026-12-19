@@ -259,7 +259,7 @@ The synthetic A1–A3 regression matched 10/10 checks. It tests approval binding
 | Probe | Evidence required | Status after the coverage audit |
 |---|---|---|
 | D3 gNB restart | A qualified lower cap before the restart, its ACK, identity and session continuity checks, and independent observations before any subsequent control | One [inconclusive pilot](../evidence/r1_d3_timing_20261219.json). The source ended before the final scoring window. Scope across reattachment remains unestablished. |
-| D2 second RC writer | Two attributable writers, both control transactions in order and observations after each. Distinguish supersession from failure to apply the first command. | Open. A sequence from one writer cannot establish this case. |
+| D2 second RC writer | Two attributable writers, both control transactions in order and observations after each. Distinguish supersession from failure to apply the first command. | Open. Use the [single-writer comparison](#d2-single-writer-comparison) as a negative control. A service name or fresh request ID cannot establish a second writer. |
 | D4 out-of-range value | Record the validation outcome, any response and the independent effect. Keep local rejection, E2 failure, missing response and ACK separate. | Open. The earlier matrix used in-range settings. |
 
 Start with the archived D3 context and a read-only local status check. Run on the original laptop from the repository root.
@@ -367,6 +367,24 @@ The comparison verifies the two private manifests, timestamps, flow and record c
 Compare the two recorded PID and process-start tuples for each role and the E2 setup endpoints and tags. A new process or a reused numeric UE identifier cannot settle whether a prior policy applies. The 48-PRB observation preceded the explicit restoration. Neither the replay nor a matched datagram changes the original verdict.
 
 For a future trial, define the policy lifetime and testable target first. Measure demand directly while the flow is running. Allow enough source and capture time for decoding and controller overhead. If the remaining time or recent source rate is inadequate, skip the interruption, restore the bound target under the existing safety checks and retain the incomplete attempt. Keep the same final two bins for analysis. A trial in a new context is a separate observation.
+
+The [completed comparison](../evidence/r1_d3_delivery_20261219.json) found 123 unique earlier source-prefix matches and changed radio processes and E2 transport. Keep this as one inconclusive pilot. The original demand check failed and the UE policy lifetime remains unresolved.
+
+### D2 single-writer comparison
+
+The first D2 step asks how often a scheduled change by one writer would exceed the previous cap if an observer ignored the newer request. This is an exploratory comparison on existing data. It contributes zero new trials. Run from the repository root on the lab laptop.
+
+~~~bash
+bash experiments/review_r1_d2_control.sh --local-services
+~~~
+
+Omit the option for archive-only replay. The optional local Docker query lists just Compose service labels and states in the ric-m2 project, including stopped services. It reads no credentials, executes nothing in containers and changes no service. Its output stays in the private evidence directory. A runner may host multiple applications. An absent label cannot exclude another writer, and a second service does not confer permission to dispatch.
+
+The wrapper compares the previous D3 report with the private manifest, checks both WP2 freezes and their direct-writer collectors, and replays the original reviewer in temporary directories. Keep all 49 adjacent pairs per run and never join runs across a restart. Verify that the first command qualified, that the earlier band still matched in the two 100 ms bins immediately before the next request, and that the new band matched in the two bins starting 50 ms after the next ACK. The immediate pre-request window is a retrospective check with zero decision lead. Use at least 50 populated slots, 30 Mbit/s at source, positive UE delivery and tolerance of one PRB in every measured bin. Retain UNKNOWN pairs with reasons.
+
+For qualified pairs, compare the very same two later peaks with the previous reference. Count both above its upper bound only for a previous cap below 100%. Count both below its lower bound separately. Report by direction and keep adjacent pairs dependent. A later authorised increase can cause a stale comparison to flag an overshoot. This exercise does not measure an external intervention, a detector error rate or a failure of the original request. The two first scheduled transitions, 20% to 35%, provide matched examples across the two archives.
+
+For a subsequent live D2 comparison, document the approved writers, their independently attributable releases and their association with the E2 transactions. Keep the UE session, offered traffic and observation rules fixed. Compare the same ordered settings with writer A alone and with the second change by writer B. Preserve evidence before and after each change, check for intervening commands and verify the final restoration separately. Treat replacement of a confirmed effect by an authorised later command as supersession. Keep ambiguity, insufficient observations and loss of context separate. A repeated process under the same runner identity cannot by itself satisfy the attribution requirement.
 
 ### Single-UE D3 pilot
 

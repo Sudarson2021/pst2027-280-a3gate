@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-19",
+  "provenance": "Operator-reported laptop output of the offline delivery review. No additional live trial.",
+  "review_commit": "e63007061473907ab231c61711da861fea39e731",
+  "delivery_manifest_sha256": "3389c10d4677f7df865f76b855e2499247b21094072026f6cb693150ab7d7989",
+  "tests_passed": 8,
+  "bin_origin": "Host marker before requesting gNB SIGINT",
+  "bin_duration_ms": 100,
+  "intervals": "left-closed, right-open",
+  "match_rule": "Same IPv4 addresses, UDP ports and first 32 payload bytes, unique at each interface across the pre-restart flow, source timestamp no later than UE timestamp.",
+  "report": {
+    "context": {
+      "gnb_process_changed": true,
+      "ue_process_changed": true,
+      "endpoint_changed": true,
+      "tag_changed": true,
+      "ue_scope_continuity": "UNESTABLISHED"
+    },
+    "bins": [
+      {
+        "start_ms": -200,
+        "received": 61,
+        "unique": 61,
+        "absent": 0,
+        "ambiguous": 0,
+        "reversed_time": 0,
+        "capture_gap_min_median_max_ms": [8355.851, 8365.168, 8373.285]
+      },
+      {
+        "start_ms": -100,
+        "received": 62,
+        "unique": 62,
+        "absent": 0,
+        "ambiguous": 0,
+        "reversed_time": 0,
+        "capture_gap_min_median_max_ms": [8356.067, 8365.527, 8374.213]
+      }
+    ],
+    "prefix_bytes": 32,
+    "decision": "INCONCLUSIVE",
+    "timing_manifest_sha256": "ffb30366e73bb649fdfe0d28f2a3e774a36a3c7306475c2faa44403bf7f26d81"
+  },
+  "interpretation": "All 123 received datagrams had a unique earlier source-prefix match. Arrival in these bins cannot establish contemporaneous demand. The capture gaps neither locate a queue nor measure radio-only latency. The original scope remains unresolved and the terminal bins remain UNKNOWN."
+}

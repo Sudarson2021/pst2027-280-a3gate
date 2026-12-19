@@ -177,8 +177,14 @@ The [laptop replay](../evidence/r1_d3_timing_20261219.json) matched both control
 
 The nominal 30 s duration left insufficient time for the measured sequence. This explains the missing demand qualification. It does not establish where the late packets spent time. Keep the final bins UNKNOWN, count one inconclusive D3 trial and keep scope across reattachment unestablished.
 
+### D3 delivery and process comparison
+
+The [laptop comparison](../evidence/r1_d3_delivery_20261219.json) found a unique earlier source match for all 61 and 62 UE datagrams in the two bins, using the flow and first 32 payload bytes. The respective median capture gaps were 8,365.168 and 8,365.527 ms. No datagram in either bin was unmatched, ambiguous or reversed in time. All eight comparison tests passed. The matching rule does not verify full packet identity or locate the delay.
+
+The gNB and UE process records, E2 endpoint and a directional SCTP tag changed. The two transport observations and the earlier UE policy cannot be treated as one continuous context. Retain one inconclusive D3 pilot. A longer flow alone would leave the scope issue unresolved. Defer any further restart until the lifetime of the original limit can be established.
+
 ## Next checkpoint
 
-Run the [archived delivery comparison](experiment-runbook.md#d3-delivery-and-context) to examine late packets and process changes without another interruption. Review whether the policy applies to a fresh UE context before any further restart. If that contract cannot be established, retain D3 as inconclusive and prioritise the same-session D2 comparison. The 8 January checkpoint also covers D2 and D4. R7 still requires instrumentation of live stages. Obtain a role map and verify the restricted adapter separately. The wider R2 comparison, mutation coverage and observed R5 containment remain open. The current fixture uses fixed schemas and a logical clock. Its 100 ms evidence age and 50 ms capability lifetime are test inputs only. Full graph handling, general canonicalisation, credential isolation and E2 dispatch remain open.
+Start the [D2 single-writer comparison](experiment-runbook.md#d2-single-writer-comparison) with the two archived WP2 runs. Check the lab service list separately. The earlier deployment review identifies the direct writer and leaves other writer roles unverified. A live second-writer trial needs separate, attributable approval and dispatch records. The 8 January checkpoint also covers D4. R7 still requires instrumentation of live stages. Obtain a role map and verify the restricted adapter separately. The wider R2 comparison, mutation coverage and observed R5 containment remain open. The current fixture uses fixed schemas and a logical clock. Its 100 ms evidence age and 50 ms capability lifetime are test inputs only. Full graph handling, general canonicalisation, credential isolation and E2 dispatch remain open.
 
 For each planned R1 scenario, record the E2 response, evidence quality and independently observed outcome. G2 remains open pending a confirmed acknowledged divergence. Keep rejections and insufficient observations separate.
