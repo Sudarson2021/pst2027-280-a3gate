@@ -172,3 +172,20 @@ The [replay](experiment-runbook.md#wp3-readback-replay) reproduced the frozen ve
 The previous observation ended 4751.149 to 4761.033 ms before the next request. The assumed 200 ms lease therefore expired in every pair. The no-refresh arm tests the expiry rule by construction.
 
 Of 97 qualifying fresh windows, one followed an unresolved restoration (run 1, 34 to 35). A fresh match alone cannot authorise recovery. In run 2 the original 20% cap verified, but the new window before command 32 lacked slot coverage. Neither block demonstrates incorrect actuation. The archived writer issued both subsequent requests. The replay resets each database, so examining later pairs cannot establish how an actual gated sequence would have progressed.
+
+### Window timing on the laptop
+
+The [audit](../evidence/wp3_readback_timing_20261219.json) matched all 294 decisions at the original 50 ms allowance. Moving the two bins changes which slots they include. Only the second run's transition from 20% to 75% changed eligibility.
+
+| Lead (ms) | Run 1 eligible | Run 2 eligible | Total | Run 2 slots before command 32 |
+|---:|---:|---:|---:|---:|
+| 0 | 48/49 | 49/49 | 97/98 | 60, 77 |
+| 25 | 48/49 | 49/49 | 97/98 | 53, 74 |
+| 50 (reference) | 48/49 | 48/49 | 96/98 | 47, 65 |
+| 75 | 48/49 | 48/49 | 96/98 | 39, 60 |
+| 100 | 48/49 | 48/49 | 96/98 | 31, 60 |
+| 150 | 48/49 | 48/49 | 96/98 | 36, 47 |
+
+At 50 ms both bins reached 10 PRBs and source demand exceeded 34 Mbit/s. The UE received 2.784 and 4.032 Mbit/s. The first bin fell three slots short. The same pair in run 1 had 96 slots in each bin. Conversely, run 1 command 34 had originally scored 48 and 55 slots. The recent counts of 86 and 84 qualified but could not clear that earlier UNKNOWN. Run 2 qualified at both checks.
+
+The 588 evaluations reuse 98 pairs and share samples across leads. No divergence flag appeared. The zero-lead setting allows no time to compute a decision. Retain the 50 ms reference. Neither the gain of one eligible pair nor the absence of flags establishes online safety, processing capacity or detection sensitivity.

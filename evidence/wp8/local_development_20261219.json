@@ -1,0 +1,56 @@
+{
+  "environment": {
+    "utc": "2026-12-19T16:21:40.687012+00:00",
+    "python": "3.12.16",
+    "sqlite": "3.55.0",
+    "cryptography": "50.0.0",
+    "kernel": "6.18.64",
+    "arch": "x86_64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "available_cpus": 9,
+    "clock": "clock_gettime(CLOCK_MONOTONIC)",
+    "clock_resolution_s": 1e-09,
+    "warmup": 50,
+    "measured": 1000,
+    "journal": "DELETE",
+    "synchronous": "FULL",
+    "audit_verified": false,
+    "script_sha256": "003f49afa6864654a506048ff3de840b540ecbd9cae2056e1fa6106150e8f697"
+  },
+  "nearest_rank_ns": {
+    "issue_ns": {
+      "p50": 681067,
+      "p95": 1028390,
+      "p99": 1478999,
+      "max": 3034058
+    },
+    "reserve_ns": {
+      "p50": 3976909,
+      "p95": 13381184,
+      "p99": 35176080,
+      "max": 157580232
+    },
+    "receipt_ns": {
+      "p50": 3802857,
+      "p95": 14057074,
+      "p99": 29870985,
+      "max": 144724029
+    },
+    "total_ns": {
+      "p50": 8627906,
+      "p95": 31771624,
+      "p99": 66432594,
+      "max": 173979315
+    }
+  },
+  "batch_elapsed_ns": 12223930122,
+  "totals_ge_ms": {
+    "25": 66,
+    "50": 20
+  },
+  "reopened_rows": 1050,
+  "scope": "One synthetic development batch. Serial and pre-signed, fixed logical validity, no telemetry acquisition, radio, real credentials or online deadline test.",
+  "samples": "local_development_20261219.csv",
+  "samples_sha256": "b16db8d0109a6c8a8f2d7faa00ed1c5dbdb7da2beaf1ce11caae280f13b934a0",
+  "base_commit": "df747d28ae69fbecf816f2c804e0d7d4f388cc79"
+}

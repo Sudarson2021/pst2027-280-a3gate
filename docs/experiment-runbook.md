@@ -158,9 +158,27 @@ Compare pairs 31 to 32 and 34 to 35 in both sessions. Keep the reference at 50 m
 
 Count eligibility only if the prior state and recent observation are both VERIFIED. All leads are below the hypothetical 200 ms lease. Report gains and losses separately relative to 50 ms. Inspect any divergence candidates independently. These 588 overlapping evaluations reuse 98 pairs. They support exploratory timing comparisons only. The development test used generated traces with one unresolved prior state and a separate sparse refresh, and checked refusal of corrupt inputs and existing output paths. Keep the new CSV private.
 
+### Local admission timing
+
+Measure the latency of the pinned WP3 fixture on a single worker. Use an absolute private evidence directory. For the original laptop check, also pass the archived timing audit. The second argument verifies its manifest and files and checks the 588 rows against the [published counts and reference windows](../evidence/wp3_readback_timing_20261219.json). Omit this argument for an independent benchmark without private data.
+
+~~~bash
+base="$HOME/Downloads/ric-graded-assurance/evidence"
+bash experiments/reproduce_wp8_local.sh "$base" "$base/wp3-readback-audit-PMOLJh"
+~~~
+
+The [driver](../experiments/wp8_local_timing.py) generates synthetic keys and pre-signs four input events per job. Each job uses a fresh synthetic target, nonce and run ID. All jobs share one file-backed SQLite database and one connection. The ledger grows throughout the batch. SQLite uses DELETE journalling and synchronous FULL. Keep the machine on a stable power setting and record unusual background activity. Preserve the first complete run and any unsuccessful attempts.
+
+* Warm up on 50 jobs, then measure 1,000 in fixed cyclic order (200 per quota). Use monotonic nanosecond timestamps. The logical validity clock stays fixed at tick 1000 so long operations remain in the distribution.
+* Issue includes checking the four signed events, validating their links and signing the capability. Reservation includes rechecking, consuming the nonce, recording the owner and committing PENDING. The local receipt includes the final locked recheck and a second commit. Reopen and match all 1,050 records including ownership, quota, candidate, status and database integrity.
+* For each stage and total, report nearest-rank p50, p95, p99 and maximum. Measure total from entry to issue through receipt return, per job. The batch rate includes loop and result checks and excludes warm-up, preparation and final audit. Count totals at or above 25 and 50 ms. These thresholds describe elapsed time only. No real-time expiry or radio dispatch is tested.
+* Keep the private CSV, summary, test log, runtime versions and hashes. The [tests](../experiments/test_wp8_local_timing.py) cover the rank convention, persistence, output protection, the archived batch and a damaged manifest. The wrapper checks new samples against their own summary. Timing varies by machine and storage.
+
+The [development report](../evidence/wp8/local_development_20261219.json) and [samples](../evidence/wp8/local_development_20261219.csv) cover this local subset of R7. The development database was on ext4. A separate integration test on tmpfs used a generated audit and is excluded from the reported batch. Remaining measurements include graph scaling, isolated primitive costs, instrumentation of the online observer, model latency and live exchange. The underlying laptop radio observations were collected separately. Do not combine these distributions into a measured end-to-end latency.
+
 **Venue.** Run [280] as a PST 2027 Security-track regular-paper project. The supervisor’s internal dates are **12 March 2027** for the full draft and **8 April 2027** for submission. The official deadline is **10 April 2027**. The regular-paper target is 10 IEEE two-column pages including references and appendices. The CFP requires double-blind review. The conference is 25–27 August in Sheffield. [Official PST CFP](https://pstnet.ca/pst2027/callforpapers.html)
 
-**Current priority.** Report G1, the aligned benign R1 exhibit and both WP2 holdouts at the **18 December 2026** checkpoint. For **8 January 2027**, review the three planned scenarios against the response and independent observations. Only a confirmed acknowledged divergence satisfies the outstanding G2 criterion. Keep rejections, missing evidence and synthetic examples separate.
+**Current priority.** G1, the aligned benign R1 exhibit and both WP2 holdouts are recorded. For **8 January 2027**, review the three planned scenarios against the response and independent observations. Only a confirmed acknowledged divergence satisfies the outstanding G2 criterion. Keep rejections, missing evidence and synthetic examples separate.
 
 ## 1. WP1 / G1 execution order
 

@@ -25,10 +25,12 @@ Research progress and experiment preparation for IEEE PST 2027.
 | WP3 process startup | [Seven roles and four synthetic markers](docs/wp3-release-audit.md#descriptor-inheritance) yielded four intended grants and 24 closed slots under explicit assignment. [Development results](evidence/wp3_inheritance_20261219.json) and [three matching laptop reports](evidence/wp3_inheritance_laptop_20261219.json) |
 | WP3 named files | The [laptop](evidence/wp3_file_access_laptop_20261219.json) matched all three configurations in three runs. Landlock allowed four designated reads and denied the other 24 reads and all 28 write-only opens under the scoped policy. The [development host](evidence/wp3_file_access_development_20261219.json) lacked Landlock. |
 | WP3 read-back | [Offline replay](evidence/wp3_readback_laptop_20261219.json) reproduced 100 frozen reviews. Fresh evidence supported 96/98 local reservations. One prior UNKNOWN and one sparse refresh blocked the other two. |
+| WP3 timing audit | [Laptop audit](evidence/wp3_readback_timing_20261219.json) matched 294 decisions. Eligibility was 96/98 at 50, 75, 100 and 150 ms and 97/98 at 0 and 25 ms. Only one pair changed. |
+| WP8 pilot | [Development timing](evidence/wp8/local_development_20261219.json) for 1,000 synthetic local operations. Median 8.628 ms and p99 66.433 ms. Laptop measurement pending. |
 
 ## Next milestone
 
-[Audit both blocked pairs](docs/experiment-runbook.md#wp3-readback-audit) and measure sensitivity to the assumed processing allowance. Verify the intended service identities, write permissions and recovery authority separately before claiming live mediation.
+Measure [local processing time](docs/experiment-runbook.md#local-admission-timing) separately from the assumed lead time and the E2 response. Verify the intended service identities, write permissions and recovery authority separately before claiming live mediation.
 
 Run 2 meets the benign sequence requirement for G2. R1 and G2 still need an acknowledged divergence supported by independent observations. [Compare the two private runs locally](docs/experiment-runbook.md#wp2-replication).
 

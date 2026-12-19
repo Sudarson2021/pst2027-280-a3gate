@@ -95,8 +95,14 @@ The [laptop](../evidence/wp3_file_access_laptop_20261219.json) reported Landlock
 
 At 8cad069, six tests passed and the [laptop replay](../evidence/wp3_readback_laptop_20261219.json) reproduced all 100 WP2 reviews. The refreshed monitor reserved 48/49 pairs in each run. Run 1 retained the unresolved outcome of command 34. Run 2 lacked sufficient slot coverage immediately before command 32. No new radio commands were sent. These observations reuse two direct-writer traces and contribute no new trials to R4 or R5.
 
+The [timing audit](../evidence/wp3_readback_timing_20261219.json) at df747d2 matched 98 pairs and 294 recorded decisions. The original 50 ms lead remains the reference. Run 2 pair 31 to 32 was the only change at shorter leads. The first bin held 53 slots at 25 ms and 47 at 50 ms. The run 1 unresolved restoration remained blocked. All six settings produced zero divergence flags on these reused observations.
+
+### Local timing pilot
+
+The [development batch](../evidence/wp8/local_development_20261219.json) measured 1,000 serial operations after 50 warm-ups. The median, p95 and p99 were 8.628, 31.772 and 66.433 ms. The total reached 25 ms in 66 cases and 50 ms in 20. The worker completed 81.807 local receipts/s. Reopening the database confirmed all 1,050 entries. Five checks passed. This benchmark uses synthetic signed inputs and logical validity. It excludes network exchange and online observation.
+
 ## Next checkpoint
 
-[Audit the two blocked pairs](experiment-runbook.md#wp3-readback-audit) against their same-index counterparts and check sensitivity to processing time. Obtain a role map and verify the restricted adapter separately. The wider R2 comparison, mutation coverage and observed R5 containment remain open. The current fixture uses fixed schemas and a logical clock. Its 100 ms evidence age and 50 ms capability lifetime are test inputs only. Full graph handling, general canonicalisation, credential isolation and E2 dispatch remain open.
+Measure [local admission costs](experiment-runbook.md#local-admission-timing) on the laptop. This covers only part of R7. Obtain a role map and verify the restricted adapter separately. The wider R2 comparison, mutation coverage and observed R5 containment remain open. The current fixture uses fixed schemas and a logical clock. Its 100 ms evidence age and 50 ms capability lifetime are test inputs only. Full graph handling, general canonicalisation, credential isolation and E2 dispatch remain open.
 
 For each planned R1 scenario, record the E2 response, evidence quality and independently observed outcome. G2 remains open pending a confirmed acknowledged divergence. Keep rejections and insufficient observations separate.

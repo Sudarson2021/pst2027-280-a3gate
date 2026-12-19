@@ -1,0 +1,223 @@
+{
+  "provenance": "Laptop terminal output. Original audit files remain private.",
+  "source_commit": "df747d28ae69fbecf816f2c804e0d7d4f388cc79",
+  "script_sha256": "bd23734f40c5f41848bd5fdeb7dcc6d78db081d2a0c186db01e96aca044ae291",
+  "audit_manifest_sha256": "5aa6639dfcfe38165cc6c66c387305da111e6879ef22cebdf51729fa9931f60e",
+  "replay_summary": "wp3_readback_laptop_20261219.json",
+  "replay_manifest_and_entries_checked_on_laptop": true,
+  "reference_ms": 50,
+  "pairs_checked": 98,
+  "recorded_decisions_matched": 294,
+  "design": "Two consecutive 100 ms bins ending L ms before the next request. Each bin needs at least 50 populated slots. A prior UNKNOWN needs explicit recovery.",
+  "bin_fields": [
+    "populated_slots",
+    "peak_prbs",
+    "source_mbps",
+    "ue_mbps"
+  ],
+  "reference_examples": [
+    {
+      "run": 1,
+      "previous": 31,
+      "next": 32,
+      "previous_pct": 20,
+      "next_pct": 75,
+      "frozen_slots": [
+        96,
+        95
+      ],
+      "frozen": "VERIFIED",
+      "bins": [
+        [
+          96,
+          10,
+          34.944,
+          6.048
+        ],
+        [
+          96,
+          10,
+          35.04,
+          6.144
+        ]
+      ],
+      "recent": "VERIFIED",
+      "reason": "cap_effect",
+      "outcome": "RESERVED"
+    },
+    {
+      "run": 1,
+      "previous": 34,
+      "next": 35,
+      "previous_pct": 100,
+      "next_pct": 35,
+      "frozen_slots": [
+        48,
+        55
+      ],
+      "frozen": "UNKNOWN",
+      "bins": [
+        [
+          86,
+          48,
+          35.136,
+          24.192
+        ],
+        [
+          84,
+          48,
+          34.944,
+          23.136
+        ]
+      ],
+      "recent": "VERIFIED",
+      "reason": "restore_effect",
+      "outcome": "STATE_BLOCKED"
+    },
+    {
+      "run": 2,
+      "previous": 31,
+      "next": 32,
+      "previous_pct": 20,
+      "next_pct": 75,
+      "frozen_slots": [
+        94,
+        96
+      ],
+      "frozen": "VERIFIED",
+      "bins": [
+        [
+          47,
+          10,
+          34.272,
+          2.784
+        ],
+        [
+          65,
+          10,
+          35.712,
+          4.032
+        ]
+      ],
+      "recent": "UNKNOWN",
+      "reason": "sparse_slots",
+      "outcome": "STATE_BLOCKED"
+    },
+    {
+      "run": 2,
+      "previous": 34,
+      "next": 35,
+      "previous_pct": 100,
+      "next_pct": 35,
+      "frozen_slots": [
+        94,
+        97
+      ],
+      "frozen": "VERIFIED",
+      "bins": [
+        [
+          92,
+          48,
+          35.04,
+          25.44
+        ],
+        [
+          78,
+          48,
+          35.04,
+          21.984
+        ]
+      ],
+      "recent": "VERIFIED",
+      "reason": "restore_effect",
+      "outcome": "RESERVED"
+    }
+  ],
+  "timing": [
+    {
+      "lead_ms": 0,
+      "run1_eligible": 48,
+      "run2_eligible": 49,
+      "lost_vs_reference": 0,
+      "gained_vs_reference": 1,
+      "recent_unknown": 0,
+      "divergence_flags": 0,
+      "run2_pair_31_32_slots": [
+        60,
+        77
+      ],
+      "run2_pair_31_32_reason": "cap_effect"
+    },
+    {
+      "lead_ms": 25,
+      "run1_eligible": 48,
+      "run2_eligible": 49,
+      "lost_vs_reference": 0,
+      "gained_vs_reference": 1,
+      "recent_unknown": 0,
+      "divergence_flags": 0,
+      "run2_pair_31_32_slots": [
+        53,
+        74
+      ],
+      "run2_pair_31_32_reason": "cap_effect"
+    },
+    {
+      "lead_ms": 50,
+      "run1_eligible": 48,
+      "run2_eligible": 48,
+      "lost_vs_reference": 0,
+      "gained_vs_reference": 0,
+      "recent_unknown": 1,
+      "divergence_flags": 0,
+      "run2_pair_31_32_slots": [
+        47,
+        65
+      ],
+      "run2_pair_31_32_reason": "sparse_slots"
+    },
+    {
+      "lead_ms": 75,
+      "run1_eligible": 48,
+      "run2_eligible": 48,
+      "lost_vs_reference": 0,
+      "gained_vs_reference": 0,
+      "recent_unknown": 1,
+      "divergence_flags": 0,
+      "run2_pair_31_32_slots": [
+        39,
+        60
+      ],
+      "run2_pair_31_32_reason": "sparse_slots"
+    },
+    {
+      "lead_ms": 100,
+      "run1_eligible": 48,
+      "run2_eligible": 48,
+      "lost_vs_reference": 0,
+      "gained_vs_reference": 0,
+      "recent_unknown": 1,
+      "divergence_flags": 0,
+      "run2_pair_31_32_slots": [
+        31,
+        60
+      ],
+      "run2_pair_31_32_reason": "sparse_slots"
+    },
+    {
+      "lead_ms": 150,
+      "run1_eligible": 48,
+      "run2_eligible": 48,
+      "lost_vs_reference": 0,
+      "gained_vs_reference": 0,
+      "recent_unknown": 1,
+      "divergence_flags": 0,
+      "run2_pair_31_32_slots": [
+        36,
+        47
+      ],
+      "run2_pair_31_32_reason": "sparse_slots"
+    }
+  ],
+  "scope": "Six overlapping evaluations of the same 98 adjacent pairs. No new radio commands. Zero lead is diagnostic. No measured processing deadline or divergence."
+}
