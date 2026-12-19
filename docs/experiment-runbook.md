@@ -342,7 +342,21 @@ For one isolated single-UE pilot, retain the 35 Mbit/s offered load and the two-
 
 After reattachment, observe two 100 ms bins beginning 4 s after the first matching source packet of a new eight-second flow, before issuing another control. Report the observed band, any competing control and whether the original policy still applies. Without evidence of continuing scope, report the post-attachment observation separately and leave persistence unresolved. Record a separate 100% restoration and its measured effect when the target is confirmed. Keep missing measurements and failed attempts. This audit never starts that pilot.
 
+### D3 source timing audit
+
+Keep the replacement UE terminal open. Use the free terminal to run the following from the repository root. This reads the archived pilot and earlier setup capture. It starts no traffic, sends no controls and requires no elevated privileges.
+
+~~~bash
+bash experiments/audit_r1_d3_timing.sh
+~~~
+
+The [pilot summary](../evidence/r1_d3_pilot_20261219.json) comes from the operator transcript and screenshot. The initial flow was scheduled for 30 s. The stop marker came 34.238 s after the baseline marker, which precedes capture and traffic startup. Process liveness cannot confirm offered demand. The audit reports the first and last matching packet times, the nominal end estimated from the first source packet, and the final two packet counts on each interface. A negative last-packet offset means the packet preceded the stop request. A gap in the capture alone cannot identify a cause.
+
+The wrapper checks the private manifest before and after replay. It writes a separate timing report, checks control joins and compares all six decoded UDP streams and five fixed windows with the archives. Keep the original two 100 ms bins ending at the stop request even if earlier bins would qualify. Neither this replay nor a longer traffic flow resolves the original policy's scope after reattachment. Before a future trial, establish that scope, rebind the new session, budget for decoding delays and verify current source demand before interrupting service. Preserve inconclusive trials.
+
 ### Single-UE D3 pilot
+
+**Historical procedure only.** The December trial has run once. Do not rerun this command against the replacement session.
 
 The [local scope audit](../evidence/r1_d3_scope_20261219.json) reproduced the reference and found repeated numeric identifiers across differing E2 associations. A new attachment can instantiate a new target. This pilot measures grant behaviour following a controlled interruption of the gNB and replacement of the UE process. It cannot isolate a gNB-only causal effect or establish a continuing configuration contract. The test uses the direct lab writer. It provides no evidence of live A3Gate mediation.
 

@@ -360,6 +360,8 @@ In exploratory replays, 200 and 300~ms windows reproduced all frozen verdicts at
 
 From 250 to 4,250~ms after each ACK, 17 of 4,000 distinct 100~ms bins lacked slot coverage despite matching peaks. These 13 episodes (100--300~ms) affected 30 of 3,900 overlapping adjacent pairs. The other 3,870 matched. All 39 pairs matched for 44/50 commands in run~1 and 46/50 in run~2. All ten affected commands initially verified. Run~1 command~34 remained UNKNOWN despite at least 81 slots per later bin. Thus 89/100 commands met both the initial and all later checks. These overlapping observations add no independent trials.
 
+In a separate restart pilot, the peak fell from 48 to 10~PRBs in both 100~ms bins after the 20\% command's ACK. The last two bins before the gNB stop request still peaked at 10~PRBs across 93 and 94 populated slots. Neither bin contained matching source payload, although the UE received 5.856 and 5.952~Mbit/s. Both bins therefore failed the demand requirement. After the gNB restart and UE reattachment, both peaks reached 48~PRBs under load before the 100\% command and remained there afterwards. The final pre-stop state was UNKNOWN and the earlier command's scope across reattachment was unestablished. This pilot cannot distinguish persistence from a change of UE context.
+
 \subsection{Read-back before the next reservation}
 Each run supplied 49 adjacent command pairs. For each pair we tested the same synthetic approval for the next command against three views of the previous target, each in a separate database (Table~\ref{tab:readback}). The original observation ended 4.751--4.761~s before the next request. Without refresh the 200~ms test lease expired by design. An unresolved state took precedence over expiry.
 

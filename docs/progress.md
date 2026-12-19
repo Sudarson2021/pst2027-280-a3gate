@@ -165,8 +165,14 @@ Both follow-up checks returned five replies and ten new grant lines each. In the
 
 The [D3 scope audit](../evidence/r1_d3_scope_20261219.json) reproduced both ping reports and both baseline bins from the lab archives. All six audit tests passed. The two setup captures each contained the request at frame 8 and response at frame 10. The endpoint and a directional SCTP tag differed. The same numeric mapping and target grant pattern appeared in the first 16 MiB of both logs. Seven source files matched the reference. None of these findings establishes that the new UE context inherited an earlier limit. The archive contains no test of a lower cap across this restart.
 
+### Single-UE restart pilot
+
+The [operator report](../evidence/r1_d3_pilot_20261219.json) records one inconclusive attempt. The 20% request received an ACK after 0.896 ms. Both post-ACK bins peaked at 10 PRBs under load. In the last 200 ms before the stop request the DU peaks still measured 10 PRBs, but both source bins recorded zero matching payload. UE delivery alone cannot qualify the demand check. The final state and interruption remain UNKNOWN.
+
+The original UE console reported a forced exit after five seconds. The replacement received five of five ping replies and reached 48 PRBs in both loaded bins before the restore request. The 100% request received an ACK after 0.799 ms and both subsequent peaks were 48 PRBs. No additional change can be attributed to that request. The applicability of the old UE limit after reattachment remains unresolved. This pilot contributes no confirmed divergence and leaves the WP2 denominator unchanged.
+
 ## Next checkpoint
 
-The [single-UE D3 pilot](experiment-runbook.md#single-ue-d3-pilot) is prepared. Live execution and independent scope review are pending. The 8 January checkpoint also covers D2 and D4. R7 still requires instrumentation of live stages. Obtain a role map and verify the restricted adapter separately. The wider R2 comparison, mutation coverage and observed R5 containment remain open. The current fixture uses fixed schemas and a logical clock. Its 100 ms evidence age and 50 ms capability lifetime are test inputs only. Full graph handling, general canonicalisation, credential isolation and E2 dispatch remain open.
+Run the [offline timing audit](experiment-runbook.md#d3-source-timing-audit) before considering another trial. D3 still needs an independent check of policy scope. The 8 January checkpoint also covers D2 and D4. R7 still requires instrumentation of live stages. Obtain a role map and verify the restricted adapter separately. The wider R2 comparison, mutation coverage and observed R5 containment remain open. The current fixture uses fixed schemas and a logical clock. Its 100 ms evidence age and 50 ms capability lifetime are test inputs only. Full graph handling, general canonicalisation, credential isolation and E2 dispatch remain open.
 
 For each planned R1 scenario, record the E2 response, evidence quality and independently observed outcome. G2 remains open pending a confirmed acknowledged divergence. Keep rejections and insufficient observations separate.

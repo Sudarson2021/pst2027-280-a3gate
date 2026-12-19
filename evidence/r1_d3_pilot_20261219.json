@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-19",
+  "provenance": "Operator terminal transcript and screenshot. Private capture replay pending.",
+  "commit": "8b7815daa871ebdcd0b4664c0fdb1da4ea95af0d",
+  "pilot_manifest_sha256": "82371f753aebae7edb967f5e3fcfafd0addc8e1ed4a57a0de3c40363a595cc6e",
+  "old_setup_sha256": "ca924ce7470dc1baba3df31950fb44eb441bef6683be9d4bdf038d1acb79159b",
+  "new_setup_snapshot_sha256": "40888d321d9618c6581242bec0993cf4f8939094a748243d3250ab8a4fd63055",
+  "trial_count": 1,
+  "nominal_before_flow_s": 30,
+  "offered_mbps": 35,
+  "before_ping_replies_of_five": 5,
+  "after_ping_replies_of_five": 5,
+  "timeline_ns": {
+    "baseline": 1797718902128911877,
+    "send_cap": 1797718914776026589,
+    "finished_cap": 1797718920813900648,
+    "gnb_SIGINT_request": 1797718936367050640,
+    "gnb_absent": 1797718936916025512,
+    "ue_absent": 1797718942108009906,
+    "gnb_start": 1797719007968028144,
+    "ue_start": 1797719021675028324,
+    "reattached": 1797719027541933596,
+    "send_restore": 1797719050840054966,
+    "finished_restore": 1797719057025633673
+  },
+  "observations": {
+    "cap": {"frames":[5,6],"request_ns":1797718919200110000,"ack_ns":1797718919201006000,"request_to_ack_ms":0.896},
+    "restore": {"frames":[26,27],"request_ns":1797719055409935000,"ack_ns":1797719055410734000,"request_to_ack_ms":0.799},
+    "setup_frames": [18,20],
+    "pre_qualified": false,
+    "interruption": "UNKNOWN",
+    "scope": "UNESTABLISHED"
+  },
+  "columns": ["populated_slots", "peak_prbs", "source_mbps", "ue_mbps"],
+  "windows": {
+    "baseline": {"band":"REFERENCE_BAND","bins":[[75,48,35.136,20.736],[87,48,34.944,24.96]]},
+    "after_ack": {"band":"LOW_BAND","bins":[[96,10,34.944,6.048],[95,10,35.04,5.952]]},
+    "last_before_stop": {"band":"UNKNOWN","bins":[[93,10,0.0,5.856],[94,10,0.0,5.952]]},
+    "post_before_write": {"band":"REFERENCE_BAND","bins":[[93,48,35.04,26.592],[93,48,34.944,26.304]]},
+    "after_restore": {"band":"REFERENCE_BAND","bins":[[88,48,34.944,24.672],[93,48,35.04,26.304]]}
+  },
+  "previous_ue_shutdown": "Original UE console reported forced exit after five seconds. Replacement attached.",
+  "decision": "INCONCLUSIVE",
+  "interpretation": "No matching source payload in either final 100 ms bin, below the 30 Mbit/s requirement. The new attachment showed the reference band before the restore. Applicability of the earlier UE-specific setting across the interruption is unestablished. No confirmed divergence."
+}
