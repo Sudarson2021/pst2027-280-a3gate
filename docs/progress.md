@@ -89,10 +89,14 @@ The [Linux startup experiment](wp3-release-audit.md#descriptor-inheritance) meas
 
 The [named-file pilot](wp3-release-audit.md#named-files-after-launch) measures a different access path using disposable files. The development host ran the unrestricted control three times and passed all eight simulated scoring tests. The Landlock query returned ENOSYS. The [archived development report](../evidence/wp3_file_access_development_20261219.json) is INCOMPLETE. No restricted configuration was measured on that host.
 
-The [laptop](../evidence/wp3_file_access_laptop_20261219.json) reported Landlock ABI 4 at `67599bf`. Three identical runs passed the unrestricted, empty and scoped comparisons. In each scoped run only the four designated reads succeeded. All 28 write-only opens were denied. These checks cover ordinary file opens on disposable markers. The reported manifest includes a private executable, so the next laptop command verifies its entries locally.
+The [laptop](../evidence/wp3_file_access_laptop_20261219.json) reported Landlock ABI 4 at `67599bf`. Three identical runs passed the unrestricted, empty and scoped comparisons. In each scoped run only the four designated reads succeeded. All 28 write-only opens were denied. These checks cover ordinary file opens on disposable markers. The subsequent laptop check verified the manifest, including its private executable, and matched all three reports to the reconstruction.
+
+### Read-back before the next reservation
+
+At 8cad069, six tests passed and the [laptop replay](../evidence/wp3_readback_laptop_20261219.json) reproduced all 100 WP2 reviews. The refreshed monitor reserved 48/49 pairs in each run. Run 1 retained the unresolved outcome of command 34. Run 2 lacked sufficient slot coverage immediately before command 32. No new radio commands were sent. These observations reuse two direct-writer traces and contribute no new trials to R4 or R5.
 
 ## Next checkpoint
 
-Verify the named-file manifest and run the [offline comparison](experiment-runbook.md#wp3-readback-replay) on both archives. Development checks used synthetic traces only. Obtain a role map and verify the restricted adapter separately. The wider R2 comparison, mutation coverage and observed R5 containment remain open. The current fixture uses fixed schemas and a logical clock. Its 100 ms evidence age and 50 ms capability lifetime are test inputs only. Full graph handling, general canonicalisation, credential isolation and E2 dispatch remain open.
+[Audit the two blocked pairs](experiment-runbook.md#wp3-readback-audit) against their same-index counterparts and check sensitivity to processing time. Obtain a role map and verify the restricted adapter separately. The wider R2 comparison, mutation coverage and observed R5 containment remain open. The current fixture uses fixed schemas and a logical clock. Its 100 ms evidence age and 50 ms capability lifetime are test inputs only. Full graph handling, general canonicalisation, credential isolation and E2 dispatch remain open.
 
 For each planned R1 scenario, record the E2 response, evidence quality and independently observed outcome. G2 remains open pending a confirmed acknowledged divergence. Keep rejections and insufficient observations separate.

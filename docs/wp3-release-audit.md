@@ -157,4 +157,18 @@ This test covers two open modes on four ordinary files under a trusted launcher.
 
 The [laptop report](../evidence/wp3_file_access_laptop_20261219.json) recorded Landlock ABI 4 and three identical runs matching the three expected matrices above. The orchestrator, planner and critic obtained no reads or write-only opens under the scoped policy. The four other roles each read exactly their designated marker. All eight simulated scoring tests passed separately. The development run remains incomplete on its own host.
 
-Reconstruction used the printed scoped rows and the two uniform control totals. Reapplying the published scorer produced the same counts and exact-match flags. The local manifest includes the compiled worker and build log, so its full digest is reported from the console. The replay wrapper checks that manifest on the laptop, including the executable, without running the executable again. The three repetitions establish reproducibility on that host. They do not establish independent populations or credential isolation for deployed services.
+Reconstruction used the printed scoped rows and the two uniform control totals. Reapplying the published scorer produced the same counts and exact-match flags. The local manifest includes the compiled worker and build log, so its full digest is reported from the console. The laptop replay verified that manifest, including the executable, and matched all three reports against the reconstruction without running the executable again. The three repetitions establish reproducibility on that host. They do not establish independent populations or credential isolation for deployed services.
+
+### Offline reservation outcomes
+
+The [replay](experiment-runbook.md#wp3-readback-replay) reproduced the frozen verdicts of all 100 commands. Each run supplies 49 adjacent pairs. These [laptop counts](../evidence/wp3_readback_laptop_20261219.json) use the observation of the first target to assess a synthetic reservation for its successor.
+
+| Input to the monitor | Reserved | Stale | Blocked by state |
+|---|---:|---:|---:|
+| Masked as fresh VERIFIED | 98 | 0 | 0 |
+| Original observation only | 0 | 97 | 1 |
+| Refreshed, retaining unresolved prior state | 96 | 0 | 2 |
+
+The previous observation ended 4751.149 to 4761.033 ms before the next request. The assumed 200 ms lease therefore expired in every pair. The no-refresh arm tests the expiry rule by construction.
+
+Of 97 qualifying fresh windows, one followed an unresolved restoration (run 1, 34 to 35). A fresh match alone cannot authorise recovery. In run 2 the original 20% cap verified, but the new window before command 32 lacked slot coverage. Neither block demonstrates incorrect actuation. The archived writer issued both subsequent requests. The replay resets each database, so examining later pairs cannot establish how an actual gated sequence would have progressed.

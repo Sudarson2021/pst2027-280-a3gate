@@ -140,6 +140,24 @@ This exploratory [replay](../experiments/wp3_readback_replay.py) links archived 
 
 Report the fresh observation categories and reservation counts separately for each run. Keep all blocked rows. The simulator checks the updated status and lease through the monitor. It creates each pair independently, without carrying a simulated reservation into the next pair. This measures one-step eligibility under the chosen assumptions. It cannot measure sustained availability, live containment, closed-loop timing or false-belief dispatch. Any overshoot flag needs independent review. This reanalysis adds zero new trials to G2 or R4.
 
+### WP3 readback audit
+
+Use the original replay directory from the laptop run at 8cad069. Its exact manifest digest is part of the [published summary](../evidence/wp3_readback_laptop_20261219.json). A regenerated directory with a new timestamp will fail this check. The [audit](../experiments/audit_wp3_readback.py) verifies the three archive manifests for each holdout, checks the replay manifest and compares the 98 rows with the original reviewed schedule. It reuses the frozen parser and WP2 classifier with a positive UE delivery check, then independently computes the expected reservation outcome for all three inputs. It compares the recorded decisions without reissuing any command.
+
+~~~bash
+set -euo pipefail
+umask 077
+base="$HOME/Downloads/ric-graded-assurance/evidence"
+out=$(mktemp -d "$base/wp3-readback-audit-XXXXXX")
+python3 -IBu experiments/audit_wp3_readback.py "$base" \
+  "$base/wp3-readback-t2SX0d" "$out/lead.csv" | tee "$out/summary.txt"
+(cd "$out" && sha256sum lead.csv summary.txt > audit.sha256 && sha256sum -c audit.sha256)
+~~~
+
+Compare pairs 31 to 32 and 34 to 35 in both sessions. Keep the reference at 50 ms even if another setting would permit more reservations. For each processing allowance L in 0, 25, 50, 75, 100 and 150 ms, end the observation L ms before the next recorded request and retain two consecutive 100 ms bins. Each window must start after the previous frozen observation. At zero lead, cross-check the next command's archived prior peaks and coverage. This boundary has no processing time and serves only as a diagnostic.
+
+Count eligibility only if the prior state and recent observation are both VERIFIED. All leads are below the hypothetical 200 ms lease. Report gains and losses separately relative to 50 ms. Inspect any divergence candidates independently. These 588 overlapping evaluations reuse 98 pairs. They support exploratory timing comparisons only. The development test used generated traces with one unresolved prior state and a separate sparse refresh, and checked refusal of corrupt inputs and existing output paths. Keep the new CSV private.
+
 **Venue.** Run [280] as a PST 2027 Security-track regular-paper project. The supervisor’s internal dates are **12 March 2027** for the full draft and **8 April 2027** for submission. The official deadline is **10 April 2027**. The regular-paper target is 10 IEEE two-column pages including references and appendices. The CFP requires double-blind review. The conference is 25–27 August in Sheffield. [Official PST CFP](https://pstnet.ca/pst2027/callforpapers.html)
 
 **Current priority.** Report G1, the aligned benign R1 exhibit and both WP2 holdouts at the **18 December 2026** checkpoint. For **8 January 2027**, review the three planned scenarios against the response and independent observations. Only a confirmed acknowledged divergence satisfies the outstanding G2 criterion. Keep rejections, missing evidence and synthetic examples separate.

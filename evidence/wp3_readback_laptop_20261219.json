@@ -1,0 +1,124 @@
+{
+  "source": "Laptop console summary. The private CSV stays local. The accompanying audit checks all 98 rows.",
+  "commit": "8cad069eb807e372bb52213676cfef322a6ecec6",
+  "utc": "2026-12-19T16:11:31Z",
+  "environment": {
+    "python": "3.12.3",
+    "sqlite": "3.45.1",
+    "cryptography": "41.0.7"
+  },
+  "readback_manifest_sha256": "68dc2f5a11c87c3bfe9d12e5e2138a4417e5b9a32ad4e9502e8f683b1c9f512b",
+  "replay_sha256": "5f112b226b7e92b3cdd8b7650b4b0d3a9140fa19bb55e3e1f7e3a8abb5919e4e",
+  "previous_file_access_manifest_checked_on_laptop": true,
+  "previous_file_access_reports_matching_reconstruction": 3,
+  "replay_unit_tests_passed": 6,
+  "design": {
+    "previous_target_window_ms_relative_to_next_request": [
+      -250,
+      -50
+    ],
+    "bins_ms": [
+      100,
+      100
+    ],
+    "assumed_state_lease_ms": 200,
+    "gap_origin": "previous ACK + 250 ms",
+    "gap_end": "next request",
+    "eligible_pairs_per_run": 49,
+    "unit": "One observed within-run pair with three separate local databases and fresh synthetic approval. No state propagates across pairs."
+  },
+  "runs": {
+    "run1": {
+      "frozen_reviews_matched": 50,
+      "gap_ms_min_median_max": [
+        4751.149,
+        4756.01,
+        4759.547
+      ],
+      "recent": {
+        "VERIFIED": 49
+      },
+      "reason": {
+        "cap_effect": 40,
+        "restore_effect": 9
+      },
+      "masked": {
+        "RESERVED": 49
+      },
+      "no_refresh": {
+        "STATE_STALE": 48,
+        "STATE_BLOCKED": 1
+      },
+      "refresh": {
+        "RESERVED": 48,
+        "STATE_BLOCKED": 1
+      },
+      "blocked_pair": {
+        "previous": 34,
+        "next": 35,
+        "prior_pct": 100,
+        "next_pct": 35,
+        "frozen": "UNKNOWN",
+        "recent": "VERIFIED",
+        "reason": "restore_effect"
+      }
+    },
+    "run2": {
+      "frozen_reviews_matched": 50,
+      "gap_ms_min_median_max": [
+        4753.306,
+        4756.141,
+        4761.033
+      ],
+      "recent": {
+        "VERIFIED": 48,
+        "UNKNOWN": 1
+      },
+      "reason": {
+        "cap_effect": 39,
+        "restore_effect": 9,
+        "sparse_slots": 1
+      },
+      "masked": {
+        "RESERVED": 49
+      },
+      "no_refresh": {
+        "STATE_STALE": 49
+      },
+      "refresh": {
+        "RESERVED": 48,
+        "STATE_BLOCKED": 1
+      },
+      "blocked_pair": {
+        "previous": 31,
+        "next": 32,
+        "prior_pct": 20,
+        "next_pct": 75,
+        "frozen": "VERIFIED",
+        "recent": "UNKNOWN",
+        "reason": "sparse_slots"
+      }
+    }
+  },
+  "total": {
+    "frozen_reviews_matched": 100,
+    "pairs": 98,
+    "databases": 294,
+    "recent": {
+      "VERIFIED": 97,
+      "UNKNOWN": 1
+    },
+    "masked": {
+      "RESERVED": 98
+    },
+    "no_refresh": {
+      "STATE_STALE": 97,
+      "STATE_BLOCKED": 1
+    },
+    "refresh": {
+      "RESERVED": 96,
+      "STATE_BLOCKED": 2
+    }
+  },
+  "scope": "Secondary analysis of existing direct-writer traces. No live dispatch, new trials, confirmed divergence, online latency or sustained availability measurement."
+}

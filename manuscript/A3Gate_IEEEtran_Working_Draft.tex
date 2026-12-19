@@ -358,11 +358,31 @@ Command 34 requested restoration from 20\% to 100\%. In both runs, each scored b
 
 We replayed the same 100 commands using two, three or five consecutive 100~ms bins after the guard and peak tolerances of 0, 1 or 2 PRBs. At every tolerance, the 200 and 300~ms windows reproduced all frozen verdicts. The 500~ms window reduced coverage to 98/100. The additional UNKNOWN was command 9 in run 1 (100\% to 20\%). In the fourth bin, 350--450~ms after the ACK, 48 slots carried new UE data against a minimum of 50, compared with 94 in run 2. Source demand and UE delivery qualified, and the peak matched the 10~PRB reference in all five bins of both runs. No setting yielded a DIVERGED verdict. These exploratory comparisons add no independent trials.
 
-\subsection{Model study}
-Matched scenarios from recorded KPM inputs compare the agent workflow across model configurations. Dispatcher violations, agent recommendation accuracy, unsupported-claim laundering, utility and latency are measured separately.
+\subsection{Read-back before the next reservation}
+Each run supplied 49 adjacent command pairs. For each pair we tested the same synthetic approval for the next command against three views of the previous target, each in a separate database (Table~\ref{tab:readback}). The original observation ended 4.751--4.761~s before the next request. Without refresh the 200~ms test lease expired by design. An unresolved state took precedence over expiry.
 
-\subsection{Overhead}
-Stage profiling separates graph and capability checks, durable writes, E2 traffic and outcome verification. Runtime is compared with model latency and the time scale of supervisory control.
+\begin{table}[!t]
+\centering
+\caption{Offline reservation decisions for the same 98 pairs under three state assumptions. Each row counts one decision per pair.}
+\label{tab:readback}
+\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+State supplied & Reserved & Stale & Unresolved\\
+\midrule
+Assumed fresh and VERIFIED & 98 & 0 & 0\\
+Original observation only & 0 & 97 & 1\\
+Refresh with recovery required & 96 & 0 & 2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the refresh, we applied the same coverage, demand and peak criteria to two 100~ms bins ending 50~ms before the next request. The 50~ms processing allowance was assumed. Of 98 windows, 97 qualified and 96 led to reservations (48/49 per run). In run 1, a fresh match after command 34 could not clear UNKNOWN without explicit recovery. In run 2, command 31 verified, but sparse slot coverage in the later window blocked the reservation for command 32.
+
+The original writer issued both requests. We reset the monitor for each pair to isolate the next decision. Later observations therefore follow the recorded trajectory, which could change if a live monitor withheld a command. Live containment and sustained availability remain unmeasured.
+
+\subsection{Planned model and overhead studies}
+We will compare models on matched KPM scenarios, scoring recommendations, unsupported claims, dispatch violations and utility separately. Timing will cover model inference, graph and capability checks, durable writes, E2 exchange and outcome verification.
 
 \section{Related Work}
 Typed dependencies build on provenance concepts formalised in PROV-DM \cite{prov}. PRGA checks captured policy and resource versions and leases before release. On its scripted OAI RFsim REST path, it implements atomic conditional writes and independently reads back PRB masks. PRGA adopts a non-adversarial model \cite{prga}. A3Gate couples independently observed E2 outcomes to subsequent dispatch authority and enforces run-scoped binding of evidence and approvals.
