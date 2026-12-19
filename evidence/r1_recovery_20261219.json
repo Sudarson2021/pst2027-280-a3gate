@@ -1,7 +1,7 @@
 {
   "date": "2026-12-19",
   "source": "Operator-supplied terminal screenshot after R1 radio recovery",
-  "provenance": "Screen transcription. Private recovery manifest pending local comparison.",
+  "provenance": "Screen transcription. Both subsequent checks reported successful local verification of the same recovery manifest.",
   "prior_check": "r1_ue_check_20261219.json",
   "pdu_session_established": true,
   "core_route_confirmed": true,
@@ -15,6 +15,6 @@
   "outcome": "DELIVERY_OBSERVED",
   "previous_release_cause": "undetermined",
   "quota_requests": 0,
-  "loaded_baseline": "pending",
+  "loaded_baseline": "r1_loaded_20261219.json",
   "d3_trial": false
 }

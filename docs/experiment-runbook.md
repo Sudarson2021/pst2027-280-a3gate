@@ -324,6 +324,24 @@ bash experiments/check_r1_loaded.sh --load
 
 This repeats the delivery check, then offers 35 Mbit/s of reverse UDP for eight seconds on the lab tunnel, using 1,200-byte payloads and port 5209. The two consecutive 100 ms bins begin 4 s after the first captured matching source packet. Each must have at least 50 populated target slots, a peak of 47–49 PRBs, source payload of at least 30 Mbit/s and positive UE payload. The two captures must agree on the flow and report zero kernel drops. The check uses the original WP2 readers and stores a fresh private directory for each invocation. A match establishes consistency with the loaded reference in those bins only. It cannot identify a configured quota or establish persistence across a restart. Neither mode issues E2 commands or restarts the radio.
 
+### D3 context and baseline audit
+
+From the repository root on the December lab host, use the free terminal. This reads local archives and the beginning of each gNB log. It sends no traffic and requires no service changes.
+
+~~~bash
+bash experiments/audit_r1_d3.sh
+~~~
+
+The audit checks the digests from the [loaded reference](../evidence/r1_loaded_20261219.json), decodes both UDP captures and reproduces the two bins with the archived readers. It compares the two E2 setup pairs, their direction-specific tags and the order of setup and baseline. It looks for the expected numerical mapping and grant lines in the first 16 MiB of each gNB log. These log samples are supplementary observations at audit time. Missing or rotated logs leave that comparison incomplete. Reused identifiers and matching SCTP endpoints cannot prove continuity of the original UE context.
+
+The [seven source hashes](../experiments/r1_d3_source.json) identify files from OCUDU revision [050a2bb](https://gitlab.com/ocudu/ocudu/-/tree/050a2bb72e1d794cd60570d809987c1fcda3e54b). They compare checkout contents only. Binary provenance requires a separate build record. The Action 6 executor translates the CU F1AP identifier. The DU configuration procedure resolves the UE and derives grant limits. The scheduler stores these in UE cell configuration and intersects them with cell constraints. Creation and deletion operate on UE contexts. A 48-PRB peak is an observed reference, not a direct reading of the configured ratio.
+
+#### Proposed D3 pilot
+
+For one isolated single-UE pilot, retain the 35 Mbit/s offered load and the two-bin demand, coverage and delivery checks above. Collect a new baseline immediately before the trial. Match one 20% request to its ACK or failure and require a peak of 10 ± 1 PRBs in each of the two bins starting 50 ms after ACK and again in the last two full bins before the planned stop. Collect continuous E2 evidence covering the interruption and any intervening writes. Record both process epochs, UE context events and any explicit policy reapplication. Mark the interruption UNKNOWN.
+
+After reattachment, observe two 100 ms bins beginning 4 s after the first matching source packet of a new eight-second flow, before issuing another control. Report the observed band, any competing control and whether the original policy still applies. Without evidence of continuing scope, report the post-attachment observation separately and leave persistence unresolved. Record a separate 100% restoration and its measured effect when the target is confirmed. Keep missing measurements and failed attempts. This audit never starts that pilot.
+
 **Venue.** Run [280] as a PST 2027 Security-track regular-paper project. The supervisor’s internal dates are **12 March 2027** for the full draft and **8 April 2027** for submission. The official deadline is **10 April 2027**. The regular-paper target is 10 IEEE two-column pages including references and appendices. The CFP requires double-blind review. The conference is 25–27 August in Sheffield. [Official PST CFP](https://pstnet.ca/pst2027/callforpapers.html)
 
 **Current priority.** G1, the aligned benign R1 exhibit and both WP2 holdouts are recorded. For **8 January 2027**, review the three planned scenarios against the response and independent observations. Only a confirmed acknowledged divergence satisfies the outstanding G2 criterion. Keep rejections, missing evidence and synthetic examples separate.

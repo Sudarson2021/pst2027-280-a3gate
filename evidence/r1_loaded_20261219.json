@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-19",
+  "source": "Operator terminal reports at commit 789a065. Raw traces remain on the lab host.",
+  "commit": "789a06521c085415137afb8f03a865d753ea6963",
+  "recovery_manifest_sha256": "7ddff9c43c7adb32f7e6bbb256a9a0de94b441ef026fe99cb831353a309fcf14",
+  "ping_only": {
+    "manifest_sha256": "62d2ee164be59451c2ded618fab70db37a5e0977e4dd779bd35afdcf159b6d0a",
+    "replies": 5, "sent": 5, "mean_rtt_ms": 32.344, "fresh_grant_lines": 10,
+    "fresh_log_bytes": 69632, "outcome": "DELIVERY_OBSERVED"
+  },
+  "pre_load_ping": {
+    "manifest_sha256": "9574f6581c14ab36d7eabd85841dcb7991d8c75537f20e5f392d9524749dc30e",
+    "replies": 5, "sent": 5, "mean_rtt_ms": 29.279, "fresh_grant_lines": 10,
+    "fresh_log_bytes": 73728, "outcome": "DELIVERY_OBSERVED"
+  },
+  "loaded_manifest_sha256": "4ccf1eda097c831ae16c3cba3fc0a2d0e20fcc5d4c7d256317e3322fc75f4c9a",
+  "protocol": {
+    "offered_udp_mbps": 35, "duration_s": 8, "payload_bytes": 1200,
+    "anchor": "First captured matching source datagram",
+    "bin_ms": 100, "min_slots": 50, "min_source_mbps": 30, "min_ue_mbps_exclusive": 0,
+    "reference_peak_prbs": 48, "tolerance_prbs": 1
+  },
+  "report": {
+    "bins": [
+      {"start_ms": 4000, "slots": 80, "peak_prbs": 48, "source_mbps": 35.136, "ue_mbps": 22.56, "issues": []},
+      {"start_ms": 4100, "slots": 91, "peak_prbs": 48, "source_mbps": 34.944, "ue_mbps": 25.344, "issues": []}
+    ],
+    "outcome": "BASELINE_MATCH"
+  },
+  "quota_requests": 0,
+  "d3_trial": false,
+  "scope": "One loaded reference observation with two adjacent bins. No configured ratio or carry-over inferred."
+}
