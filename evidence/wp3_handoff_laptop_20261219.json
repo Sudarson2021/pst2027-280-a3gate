@@ -1,0 +1,25 @@
+{
+  "source": "Researcher-supplied laptop terminal report and reconstruction of handoff.sha256 from the published reference and console text",
+  "source_commit": "fa055652746e2d09390ad0ee48f9ef18a282b5d2",
+  "utc": "2026-12-19T15:45:00Z",
+  "python": "3.12.3",
+  "sqlite": "3.45.1",
+  "cryptography": "41.0.7",
+  "wrapper_sha256": "dd514f415856d6233531e543fb0fbe4f1952da78a86b39acabd2132f8714a0bc",
+  "script_sha256": "5d26d21eb5cd0f5c9975dfae40016a3dcbbbdf32b52963ebb0ffce54c164e6aa",
+  "reference": "wp3_handoff_20261219.json",
+  "reference_sha256": "a6f577423a3ac3bdbb7d3ccd3efbd1c9b050472189a17cb1b548be44dfafdc53",
+  "reports_matching_reference": 3,
+  "reports_generated": 3,
+  "steps_per_report": 19,
+  "scenarios_per_report": 4,
+  "reconstructed_environment_sha256": "1ab1aed22e679e6539b67302d9f57ad6e488a614523b41a13668e15e877aecd3",
+  "reconstructed_summary_sha256": "9b0e6c0798f48e9a7f1c09c924eec8749fc0a6c278147f3ab0aa5d6b4ddcf09b",
+  "reported_manifest_sha256": "b5abb70a4a969a9760e34ac0f174b461573697a0ecf3b92aa9b1addc1ae632a7",
+  "reconstruction_matches": true,
+  "restart_results": [
+    {"interruption": "after_reserve", "state": "UNKNOWN", "receipts": 0},
+    {"interruption": "after_record", "state": "UNKNOWN", "receipts": 1}
+  ],
+  "limits": "The reconstruction checks consistency with the supplied output. Private files remain on the laptop. Same-account processes and local receipts do not establish credential isolation or delivery."
+}

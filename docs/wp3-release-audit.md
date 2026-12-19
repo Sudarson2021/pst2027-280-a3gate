@@ -69,3 +69,26 @@ The [experiment](../experiments/wp3_handoff.py) separates a synthetic issuer fro
 The parent reopens the database after every step and checks integrity, both targets, the exact ledger, the active owner and the receipt contents against the expected values. A separate signed request has a fresh nonce and a different run and quota. Its denial after recovery tests the state check independently of replay. Logical time is fixed per step. The supervisor explicitly invokes recovery after each simulated interruption. The test stops at UNKNOWN and does not authorise a return to VERIFIED.
 
 The [reference report](../evidence/wp3_handoff_20261219.json) matched byte for byte over ten development executions with Python 3.12.16, SQLite 3.55.0 and cryptography 50.0.0. The 19 steps are dependent observations in four scenarios. Repetition checks reproducibility. No live radio, remote delivery, OS credential isolation or independent writer enforcement was tested.
+
+### Laptop handoff replication
+
+At `fa05565`, the [laptop](../evidence/wp3_handoff_laptop_20261219.json) generated three copies matching the development report. The two interruptions left different receipt counts but the same UNKNOWN state. The new test starts from that state on freshly generated fixtures.
+
+## Checked recovery
+
+The [reconciliation experiment](../experiments/wp3_reconcile.py) reuses the pinned worker and a fresh temporary SQLite database for each interruption. One worker exits immediately after reservation. The other exits after committing the receipt. The supervisor invokes the earlier restart handler in each case. A local receipt can establish neither the current quota nor whether the original operation completed remotely.
+
+For this fixture the operator has selected a 100% baseline on cell-A. The harness supplies the observation, a qualification flag and distinct ephemeral observer and recovery keys. The observer signs the target, candidate, active nonce, version, policy, sample tick, quota and qualification flag. Recovery authority signs the exact read-back digest and validity interval. The supervisor supplies logical time and the restart tick outside the submitted events. No radio restoration occurs.
+
+Under a SQLite write lock, the checker requires UNKNOWN, both signatures and an exact match with the active reservation. Sampling must follow restart, with age at most 100 ticks. Approval must follow or coincide with sampling, have a lifetime of at most 50 ticks and remain unexpired. The fixture permits only the qualified baseline. A different quota in one synthetic report cannot establish sustained divergence. It leaves this target UNKNOWN.
+
+| Sequence positions | Input and expected change |
+|---|---|
+| 1–20 | Timing, scope, binding, version, quality, role, format and signature controls leave every checked row unchanged. |
+| 21 | Accept the approved read-back, advance version 1 to 2, bound the lease by evidence and approval expiry, remove active ownership and append a recovery record. Preserve the consumed nonce and receipt history. |
+| 22–24 | Refuse a repeated approval, a fresh capability reusing the old nonce and a fresh nonce with the prior version. |
+| 25 | A fresh nonce with the current version permits a new local receipt and leaves the target PENDING. |
+
+The harness reopens the database and checks integrity, both targets, ledger, ownership, receipts and the recovery record after every step. The [reference report](../evidence/wp3_reconcile_20261219.json) was byte-identical across ten development executions using Python 3.12.16, SQLite 3.55.0 and cryptography 50.0.0. Final cumulative receipt counts were one and two, respectively. Each sequence added exactly one new receipt.
+
+Steps are dependent within each sequence. The harness controls both keys in one process under one account. It assumes a trusted clock, truthful observer, valid qualification flag and authorised recovery policy. Effective credential isolation, real observer behaviour, live recovery and R5 containment remain open.

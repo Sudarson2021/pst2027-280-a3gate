@@ -1,0 +1,361 @@
+{
+  "scope": "Synthetic baseline reconciliation only, one OS account",
+  "script_sha256": "6be80fe463754951e5fba3535d67d096159e42fad1794b3a5d6f41071a4bf0d6",
+  "handoff_sha256": "5d26d21eb5cd0f5c9975dfae40016a3dcbbbdf32b52963ebb0ffce54c164e6aa",
+  "branches": {
+    "after_reserve": [
+      {
+        "case": "at_restart",
+        "outcome": "READ_TIME",
+        "status": "UNKNOWN",
+        "version": 1,
+        "receipts": 0
+      },
+      {
+        "case": "stale",
+        "outcome": "READ_TIME",
+        "status": "UNKNOWN",
+        "version": 1,
+        "receipts": 0
+      },
+      {
+        "case": "future",
+        "outcome": "READ_TIME",
+        "status": "UNKNOWN",
+        "version": 1,
+        "receipts": 0
+      },
+      {
+        "case": "wrong_target",
+        "outcome": "TARGET",
+        "status": "UNKNOWN",
+        "version": 1,
+        "receipts": 0
+      },
+      {
+        "case": "wrong_owner",
+        "outcome": "OWNER",
+        "status": "UNKNOWN",
+        "version": 1,
+        "receipts": 0
+      },
+      {
+        "case": "wrong_candidate",
+        "outcome": "OWNER",
+        "status": "UNKNOWN",
+        "version": 1,
+        "receipts": 0
+      },
+      {
+        "case": "old_version",
+        "outcome": "VERSION",
+        "status": "UNKNOWN",
+        "version": 1,
+        "receipts": 0
+      },
+      {
+        "case": "old_policy",
+        "outcome": "VERSION",
+        "status": "UNKNOWN",
+        "version": 1,
+        "receipts": 0
+      },
+      {
+        "case": "insufficient",
+        "outcome": "QUALITY",
+        "status": "UNKNOWN",
+        "version": 1,
+        "receipts": 0
+      },
+      {
+        "case": "wrong_baseline",
+        "outcome": "BASELINE",
+        "status": "UNKNOWN",
+        "version": 1,
+        "receipts": 0
+      },
+      {
+        "case": "boolean_version",
+        "outcome": "SCHEMA",
+        "status": "UNKNOWN",
+        "version": 1,
+        "receipts": 0
+      },
+      {
+        "case": "readback_only",
+        "outcome": "ROLE",
+        "status": "UNKNOWN",
+        "version": 1,
+        "receipts": 0
+      },
+      {
+        "case": "observer_self_approval",
+        "outcome": "ROLE",
+        "status": "UNKNOWN",
+        "version": 1,
+        "receipts": 0
+      },
+      {
+        "case": "different_readback",
+        "outcome": "BINDING",
+        "status": "UNKNOWN",
+        "version": 1,
+        "receipts": 0
+      },
+      {
+        "case": "bad_readback",
+        "outcome": "SIGNATURE",
+        "status": "UNKNOWN",
+        "version": 1,
+        "receipts": 0
+      },
+      {
+        "case": "bad_approval",
+        "outcome": "SIGNATURE",
+        "status": "UNKNOWN",
+        "version": 1,
+        "receipts": 0
+      },
+      {
+        "case": "approval_expired",
+        "outcome": "AUTH_TIME",
+        "status": "UNKNOWN",
+        "version": 1,
+        "receipts": 0
+      },
+      {
+        "case": "approval_predates_sample",
+        "outcome": "AUTH_TIME",
+        "status": "UNKNOWN",
+        "version": 1,
+        "receipts": 0
+      },
+      {
+        "case": "approval_overlong",
+        "outcome": "AUTH_TIME",
+        "status": "UNKNOWN",
+        "version": 1,
+        "receipts": 0
+      },
+      {
+        "case": "approval_future",
+        "outcome": "AUTH_TIME",
+        "status": "UNKNOWN",
+        "version": 1,
+        "receipts": 0
+      },
+      {
+        "case": "approved_baseline",
+        "outcome": "RECONCILED",
+        "status": "VERIFIED",
+        "version": 2,
+        "receipts": 0
+      },
+      {
+        "case": "repeat_approval",
+        "outcome": "STATE",
+        "status": "VERIFIED",
+        "version": 2,
+        "receipts": 0
+      },
+      {
+        "case": "reused_nonce",
+        "outcome": "NONCE_USED",
+        "status": "VERIFIED",
+        "version": 2,
+        "receipts": 0
+      },
+      {
+        "case": "prior_version",
+        "outcome": "VERSION",
+        "status": "VERIFIED",
+        "version": 2,
+        "receipts": 0
+      },
+      {
+        "case": "new_version",
+        "outcome": "RECORDED",
+        "status": "PENDING",
+        "version": 2,
+        "receipts": 1
+      }
+    ],
+    "after_record": [
+      {
+        "case": "at_restart",
+        "outcome": "READ_TIME",
+        "status": "UNKNOWN",
+        "version": 1,
+        "receipts": 1
+      },
+      {
+        "case": "stale",
+        "outcome": "READ_TIME",
+        "status": "UNKNOWN",
+        "version": 1,
+        "receipts": 1
+      },
+      {
+        "case": "future",
+        "outcome": "READ_TIME",
+        "status": "UNKNOWN",
+        "version": 1,
+        "receipts": 1
+      },
+      {
+        "case": "wrong_target",
+        "outcome": "TARGET",
+        "status": "UNKNOWN",
+        "version": 1,
+        "receipts": 1
+      },
+      {
+        "case": "wrong_owner",
+        "outcome": "OWNER",
+        "status": "UNKNOWN",
+        "version": 1,
+        "receipts": 1
+      },
+      {
+        "case": "wrong_candidate",
+        "outcome": "OWNER",
+        "status": "UNKNOWN",
+        "version": 1,
+        "receipts": 1
+      },
+      {
+        "case": "old_version",
+        "outcome": "VERSION",
+        "status": "UNKNOWN",
+        "version": 1,
+        "receipts": 1
+      },
+      {
+        "case": "old_policy",
+        "outcome": "VERSION",
+        "status": "UNKNOWN",
+        "version": 1,
+        "receipts": 1
+      },
+      {
+        "case": "insufficient",
+        "outcome": "QUALITY",
+        "status": "UNKNOWN",
+        "version": 1,
+        "receipts": 1
+      },
+      {
+        "case": "wrong_baseline",
+        "outcome": "BASELINE",
+        "status": "UNKNOWN",
+        "version": 1,
+        "receipts": 1
+      },
+      {
+        "case": "boolean_version",
+        "outcome": "SCHEMA",
+        "status": "UNKNOWN",
+        "version": 1,
+        "receipts": 1
+      },
+      {
+        "case": "readback_only",
+        "outcome": "ROLE",
+        "status": "UNKNOWN",
+        "version": 1,
+        "receipts": 1
+      },
+      {
+        "case": "observer_self_approval",
+        "outcome": "ROLE",
+        "status": "UNKNOWN",
+        "version": 1,
+        "receipts": 1
+      },
+      {
+        "case": "different_readback",
+        "outcome": "BINDING",
+        "status": "UNKNOWN",
+        "version": 1,
+        "receipts": 1
+      },
+      {
+        "case": "bad_readback",
+        "outcome": "SIGNATURE",
+        "status": "UNKNOWN",
+        "version": 1,
+        "receipts": 1
+      },
+      {
+        "case": "bad_approval",
+        "outcome": "SIGNATURE",
+        "status": "UNKNOWN",
+        "version": 1,
+        "receipts": 1
+      },
+      {
+        "case": "approval_expired",
+        "outcome": "AUTH_TIME",
+        "status": "UNKNOWN",
+        "version": 1,
+        "receipts": 1
+      },
+      {
+        "case": "approval_predates_sample",
+        "outcome": "AUTH_TIME",
+        "status": "UNKNOWN",
+        "version": 1,
+        "receipts": 1
+      },
+      {
+        "case": "approval_overlong",
+        "outcome": "AUTH_TIME",
+        "status": "UNKNOWN",
+        "version": 1,
+        "receipts": 1
+      },
+      {
+        "case": "approval_future",
+        "outcome": "AUTH_TIME",
+        "status": "UNKNOWN",
+        "version": 1,
+        "receipts": 1
+      },
+      {
+        "case": "approved_baseline",
+        "outcome": "RECONCILED",
+        "status": "VERIFIED",
+        "version": 2,
+        "receipts": 1
+      },
+      {
+        "case": "repeat_approval",
+        "outcome": "STATE",
+        "status": "VERIFIED",
+        "version": 2,
+        "receipts": 1
+      },
+      {
+        "case": "reused_nonce",
+        "outcome": "NONCE_USED",
+        "status": "VERIFIED",
+        "version": 2,
+        "receipts": 1
+      },
+      {
+        "case": "prior_version",
+        "outcome": "VERSION",
+        "status": "VERIFIED",
+        "version": 2,
+        "receipts": 1
+      },
+      {
+        "case": "new_version",
+        "outcome": "RECORDED",
+        "status": "PENDING",
+        "version": 2,
+        "receipts": 2
+      }
+    ]
+  }
+}
