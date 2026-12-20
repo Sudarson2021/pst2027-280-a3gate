@@ -46,6 +46,32 @@ The replay checks the file digest again before isolating the dictionary construc
 
 The [laptop record](evidence/r1_d4_prepack_laptop_20261220.json) identifies the earlier private kit and the reported digest. The public check reconstructs the four-entry manifest from recorded digests and checks the report bytes. Original runtime logs, the DU source digest check and the previous lab archive verification belong to the [lab procedure](docs/experiment-runbook.md#d4-before-message-packing). Repeated inputs on a second host do not expand the sample size.
 
+## Optional D4 codec replay
+
+The default public test checks the [archived codec report](evidence/r1_d4_codec_20261220.json) and its invariants. For an actual encode/decode pass, use these steps from the repository root. Setup uses the network to install three packages into a new virtual environment and retrieve five upstream files. The replay itself runs offline. If the pinned upstream tree is already available, use its `xApps/python/lib` directory as the first argument to the wrapper and omit the downloads.
+
+~~~bash
+(
+  set -euo pipefail
+  umask 077
+  work=$(mktemp -d)
+  sha256sum --quiet -c SHA256SUMS
+  python3.12 -m venv "$work/venv"
+  export D4_PYTHON="$work/venv/bin/python"
+  "$D4_PYTHON" -m pip install -r experiments/d4-requirements.txt
+  source_url=https://raw.githubusercontent.com/srsran/oran-sc-ric/621ade26251f69a4ad079ba98bb708d8e5aeeb98/xApps/python/lib
+  mkdir -p "$work/lib/asn1"
+  for file in e2sm_rc_module.py utils.py asn1/e2sm_rc_packer.py asn1/e2sm-v5.00.asn asn1/e2sm-rc-v5.00.asn; do
+    curl -fsSL "$source_url/$file" -o "$work/lib/$file"
+  done
+  bash experiments/review_r1_d4_codec.sh "$work/lib" "$work"
+)
+~~~
+
+The check requires all five files to match the digests in the [script](experiments/r1_d4_codec.py). It runs the upstream packer with the v5.00 schemas and tests both header and message with aligned PER. A second compiler instance from the same library decodes each value. The decoded structure must equal the encoder input and re-encode to identical bytes. The wrapper compares the complete report against the development reference, then writes a local manifest. Local manifests vary with execution time and commit.
+
+Expect 103 sweep entries, 101 distinct messages, one constant header and two separate ordering controls. The messages for −1 and 0 are byte-identical, as are those for 100 and 101. The helper maps each pair to a common value before packing. This comparison tests neither a separate implementation nor the deployed DU. There is no E2AP transmission.
+
 ## Bounded model and paper
 
 Run `bash experiments/wp7/reproduce.sh "$(mktemp -d)"` separately with Java, curl and Python 3. It downloads a checksum-pinned TLC jar unless TLA_JAR points to an existing copy. Compare search counts, depth and witnesses as described in the [model notes](docs/wp7-bounded-pilot.md). The full bounded search visited 2,112 distinct states. Its guarantees apply within the model bounds.

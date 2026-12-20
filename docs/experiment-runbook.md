@@ -447,6 +447,14 @@ The test isolates the Python helper through construction of its message dictiona
 
 Two additional checks held the minimum at 20. A maximum of 19 returned before dictionary construction and 20 produced the expected equal bounds. These are controls outside the 103-case count. Passing a value into a dictionary establishes neither successful encoding nor acceptance at the DU.
 
+### D4 offline ASN.1 round trip
+
+Use the [public procedure](../REPRODUCE.md#optional-d4-codec-replay) with the pinned upstream files, or pass the lab checkout’s existing `xApps/python/lib` directory and an existing output parent to `bash experiments/review_r1_d4_codec.sh`. Set `D4_PYTHON` to the Python interpreter with the three pinned dependencies. This stage never starts the xApp, builds an E2AP request or opens a transport.
+
+The script verifies five source digests and restores the helper’s original PLMN conversion and header packing. It stops the helper at the message dictionary, passes that dictionary to the original packer and decodes in a fresh compiler instance using the same ASN.1 library and schemas. It checks the full structure, ratios by identifier and byte equality after re-encoding. The 103 proposals use the same synthetic identifier, minimum and dedicated ratios. The two ordering controls remain separate. A mismatch stops the check. Preserve it with the package versions and checkout revision.
+
+The [development report](../evidence/r1_d4_codec_20261220.json) contains a digest per encoded message. The two equal pairs follow from the helper mapping. A second host would test replication, while an independent codec would test interoperability.
+
 For D4, distinguish the proposed value, the value approved by the gate, the value handed to the encoder, the decoded request and the independently observed effect. An observed maximum of 100 alone cannot identify the original input. A local rejection, pre-packing adjustment or missing transaction does not count as an acknowledged divergence. Keep live D4 open until those stages are independently evidenced.
 
 ### Single-UE D3 pilot

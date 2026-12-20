@@ -1,0 +1,18 @@
+{
+  "provenance": "Laptop terminal transcript supplied by the researcher. Public offline verification with the pinned upstream helper. No independent recollection of radio data.",
+  "commit": "3abb98c4aa76744b21623162504af7a2958496be",
+  "manifest_sha256": "a9d9b8eeb9e52394727134dfe14b515df4c100f067d44cc14e0be7160fde4e0a",
+  "verified_files": 172,
+  "unittest": {"passed": 144, "elapsed_seconds": 9.022},
+  "wp1": {"synthetic_checks": "PASS", "matrix_transitions": 20, "peaks_prbs": [48, 10, 26, 48], "median_payload_mbps": [25.392, 6.048, 14.880, 26.112]},
+  "wp2_published_totals": {"VERIFIED": 99, "UNKNOWN": 1, "DIVERGED": 0},
+  "wp2_synthetic_only": {"VERIFIED": 47, "UNKNOWN": 2, "DIVERGED": 1},
+  "d2_wp3_overlap": {"qualified_blocked": 1, "qualified_reserved": 95, "unknown_blocked": 1, "unknown_reserved": 1},
+  "exact_synthetic_reports": ["wp3_handoff_20261219", "wp3_reconcile_20261219", "wp7/boundaries_20261218"],
+  "d4_local": {"POLICY": 98, "RESERVED": 5, "SCHEMA": 10},
+  "d4_helper": {"integer_maxima": 103, "ordering_controls": 2, "matched": true},
+  "codec_executed": false,
+  "live_control": false,
+  "private_capture_replay": false,
+  "git_status_clean": true
+}
