@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-19",
+  "source": "Operator-reported laptop replay of two frozen WP2 direct-writer runs. No new live trial.",
+  "commit": "436e60d759614de0bf0e9f3a1dc54fb709fd5464",
+  "comparison_manifest_sha256": "131f26b06b782d29a467e35d7ae9446a1de619bb9bc675a5c0567d9538ffe4db",
+  "tests_passed": 10,
+  "d3_delivery_manifest_and_report_matched": true,
+  "service_observation": {
+    "status": "OBSERVED",
+    "running_service_labels": 7,
+    "python_runner_instances": 1,
+    "approved_second_writer": "UNVERIFIED"
+  },
+  "report": {
+    "source": "WP2_DIRECT",
+    "second_writer_established": false,
+    "new_trials": 0,
+    "comparison": {
+      "increase": {"planned":54,"qualified":53,"above_earlier":53,"below_earlier":0,"unknown":1,"other":0},
+      "decrease": {"planned":44,"qualified":43,"above_earlier":0,"below_earlier":43,"unknown":1,"other":0},
+      "all": {"planned":98,"qualified":96,"above_earlier":53,"below_earlier":43,"unknown":2,"other":0}
+    }
+  },
+  "windows_ms": {
+    "before_second_request": [-200, -100, 0],
+    "after_second_ack": [50, 150, 250]
+  },
+  "columns": ["populated_slots","peak_prbs","source_mbps","ue_mbps"],
+  "first_pair_pct": [20,35],
+  "runs": {
+    "run1": {
+      "matched_rows": 50,
+      "pairs": 49,
+      "outcomes": {"ABOVE_EARLIER_BAND":26,"BELOW_EARLIER_BAND":21,"UNKNOWN":2},
+      "exclusions": [[33,34,"after_sparse_slots"],[34,35,"initial_sparse_slots"]],
+      "first_pair": {
+        "before":[[95,10,35.04,6.048],[88,10,34.656,5.664]],
+        "after":[[94,18,35.04,10.656],[94,18,34.944,10.464]]
+      }
+    },
+    "run2": {
+      "matched_rows": 50,
+      "pairs": 49,
+      "outcomes": {"ABOVE_EARLIER_BAND":27,"BELOW_EARLIER_BAND":22},
+      "exclusions": [],
+      "first_pair": {
+        "before":[[95,10,35.04,6.048],[93,10,34.944,5.952]],
+        "after":[[95,18,34.944,10.56],[93,18,35.04,10.464]]
+      }
+    }
+  },
+  "limits": "Qualification requires both effects to match and the earlier band to hold just before the change. The calibrated bands are disjoint. Directional counts are descriptive, not an independent accuracy estimate. Adjacent pairs share commands. No external writer or acknowledged divergence established."
+}

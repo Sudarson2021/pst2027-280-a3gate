@@ -183,8 +183,16 @@ The [laptop comparison](../evidence/r1_d3_delivery_20261219.json) found a unique
 
 The gNB and UE process records, E2 endpoint and a directional SCTP tag changed. The two transport observations and the earlier UE policy cannot be treated as one continuous context. Retain one inconclusive D3 pilot. A longer flow alone would leave the scope issue unresolved. Defer any further restart until the lifetime of the original limit can be established.
 
+### D2 scheduled changes on 19 December
+
+The [laptop control](../evidence/r1_d2_control_20261219.json) at `436e60d` reproduced all 100 frozen outcomes. With one scheduled writer per run, 53/54 increases and 43/44 decreases qualified. Both 20% to 35% examples moved from 10 to 18 PRBs. Run 1 command 34 affected both neighbouring pairs. These dependent comparisons added zero trials. The direction follows from the disjoint bands once the later effect qualifies.
+
+The [WP3 refresh replay](../evidence/wp3_readback_laptop_20261219.json) reserved 96/98 pairs. Published exclusions imply an overlap of 95. Run 1 pair 33 to 34 received a reservation before sparse coverage made the second effect uncertain. Run 2 pair 31 to 32 lacked recent coverage at admission, although the recorded change later qualified. Both methods excluded run 1 pair 34 to 35. The [paired audit](experiment-runbook.md#d2-paired-audit-and-synthetic-attribution) awaits confirmation on the private CSVs.
+
+The service snapshot showed seven running labels and one Python runner. A second approved writer remains unverified. The [synthetic comparison](../evidence/r1_d2_attribution_fixture_20261219.json) distinguished the two fully documented examples and left 13 controls unattributed on the development host. These examples assume a trusted observer and key registry.
+
 ## Next checkpoint
 
-Start the [D2 single-writer comparison](experiment-runbook.md#d2-single-writer-comparison) with the two archived WP2 runs. Check the lab service list separately. The earlier deployment review identifies the direct writer and leaves other writer roles unverified. A live second-writer trial needs separate, attributable approval and dispatch records. The 8 January checkpoint also covers D4. R7 still requires instrumentation of live stages. Obtain a role map and verify the restricted adapter separately. The wider R2 comparison, mutation coverage and observed R5 containment remain open. The current fixture uses fixed schemas and a logical clock. Its 100 ms evidence age and 50 ms capability lifetime are test inputs only. Full graph handling, general canonicalisation, credential isolation and E2 dispatch remain open.
+Run the paired audit offline. Keep live D2 open until each writer has documented approval and an attributable dispatch linked to the corresponding E2 transaction. If a second approved writer is unavailable, proceed with offline D4 input validation for the 8 January checkpoint. R7 still requires instrumentation of live stages. Obtain a role map and verify the restricted adapter separately. The wider R2 comparison, mutation coverage and observed R5 containment remain open. The current fixture uses fixed schemas and a logical clock. Its 100 ms evidence age and 50 ms capability lifetime are test inputs only. Full graph handling, general canonicalisation, credential isolation and E2 dispatch remain open.
 
 For each planned R1 scenario, record the E2 response, evidence quality and independently observed outcome. G2 remains open pending a confirmed acknowledged divergence. Keep rejections and insufficient observations separate.

@@ -259,7 +259,7 @@ The synthetic A1–A3 regression matched 10/10 checks. It tests approval binding
 | Probe | Evidence required | Status after the coverage audit |
 |---|---|---|
 | D3 gNB restart | A qualified lower cap before the restart, its ACK, identity and session continuity checks, and independent observations before any subsequent control | One [inconclusive pilot](../evidence/r1_d3_timing_20261219.json). The source ended before the final scoring window. Scope across reattachment remains unestablished. |
-| D2 second RC writer | Two attributable writers, both control transactions in order and observations after each. Distinguish supersession from failure to apply the first command. | Open. Use the [single-writer comparison](#d2-single-writer-comparison) as a negative control. A service name or fresh request ID cannot establish a second writer. |
+| D2 second RC writer | Two attributable writers, both control transactions in order and observations after each. Distinguish supersession from failure to apply the first command. | Open. The [single-writer control](#d2-single-writer-comparison) qualified 96/98 pairs. A service name or fresh request ID cannot establish a second writer. |
 | D4 out-of-range value | Record the validation outcome, any response and the independent effect. Keep local rejection, E2 failure, missing response and ACK separate. | Open. The earlier matrix used in-range settings. |
 
 Start with the archived D3 context and a read-only local status check. Run on the original laptop from the repository root.
@@ -385,6 +385,25 @@ The wrapper compares the previous D3 report with the private manifest, checks bo
 For qualified pairs, compare the very same two later peaks with the previous reference. Count both above its upper bound only for a previous cap below 100%. Count both below its lower bound separately. Report by direction and keep adjacent pairs dependent. A later authorised increase can cause a stale comparison to flag an overshoot. This exercise does not measure an external intervention, a detector error rate or a failure of the original request. The two first scheduled transitions, 20% to 35%, provide matched examples across the two archives.
 
 For a subsequent live D2 comparison, document the approved writers, their independently attributable releases and their association with the E2 transactions. Keep the UE session, offered traffic and observation rules fixed. Compare the same ordered settings with writer A alone and with the second change by writer B. Preserve evidence before and after each change, check for intervening commands and verify the final restoration separately. Treat replacement of a confirmed effect by an authorised later command as supersession. Keep ambiguity, insufficient observations and loss of context separate. A repeated process under the same runner identity cannot by itself satisfy the attribution requirement.
+
+### D2 paired audit and synthetic attribution
+
+Run from the repository root on the laptop that holds the original D2 and WP3 archives.
+
+~~~bash
+bash experiments/review_r1_d2_attribution.sh
+~~~
+
+The wrapper verifies both pinned manifests and all listed files. It reads the saved service snapshot without querying Docker. The only new files go into a fresh private evidence directory. No privileges, network traffic or lab processes are required.
+
+Join each run by the two adjacent command numbers and check the quotas against the frozen schedule. D2 asks whether the earlier effect held immediately before the next request and whether the new effect subsequently qualified. WP3 asks whether to reserve using the earlier verdict and a refresh ending 50 ms before the request. Never feed the later outcome into that decision. Published exclusions predict the following counts, pending laptop verification.
+
+| Retrospective D2 comparison | WP3 reserved | WP3 blocked |
+|---|---:|---:|
+| Qualified | 95 | 1 |
+| UNKNOWN | 1 | 1 |
+
+The second part uses [synthetic records](../evidence/r1_d2_attribution_fixture_20261219.json) for one fixed two-command trace. Operator approval and writer release each cover the writer, session, target, request and quota. A separate observer signs the association with the ACK and observed peak. The two complete histories assign the second change to A and B respectively. The fixture requires distinct registered keys, uses ephemeral Ed25519 keys and publishes no secrets. Missing, mismatched or ambiguous evidence leaves attribution unresolved. This illustrates what an observer would need to attest. It does not test real identity enrolment, key custody, observer independence, freshness or the live dispatch path.
 
 ### Single-UE D3 pilot
 

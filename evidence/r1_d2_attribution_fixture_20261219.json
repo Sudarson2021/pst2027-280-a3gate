@@ -1,0 +1,38 @@
+{
+  "scope": "Synthetic fixed trace, trusted key registry and independent observer assumed",
+  "trace": [
+    {
+      "session": "toy-session",
+      "target": "toy-ue",
+      "request": 1,
+      "ack": 2,
+      "quota": 20,
+      "peak": 10
+    },
+    {
+      "session": "toy-session",
+      "target": "toy-ue",
+      "request": 3,
+      "ack": 4,
+      "quota": 35,
+      "peak": 18
+    }
+  ],
+  "outcomes": {
+    "AA": "SAME_WRITER",
+    "AB": "DISTINCT_WRITERS",
+    "observations_only": "UNATTRIBUTED",
+    "aliased_key": "UNATTRIBUTED",
+    "switched_label": "UNATTRIBUTED",
+    "wrong_approval": "UNATTRIBUTED",
+    "missing_ack": "UNATTRIBUTED",
+    "missing_approve": "UNATTRIBUTED",
+    "missing_release": "UNATTRIBUTED",
+    "missing_observe": "UNATTRIBUTED",
+    "wrong_session": "UNATTRIBUTED",
+    "wrong_target": "UNATTRIBUTED",
+    "wrong_request": "UNATTRIBUTED",
+    "wrong_quota": "UNATTRIBUTED",
+    "wrong_ack": "UNATTRIBUTED"
+  }
+}
