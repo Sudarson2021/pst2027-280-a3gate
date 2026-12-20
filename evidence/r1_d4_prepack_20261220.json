@@ -1,0 +1,94 @@
+{
+  "scope": "Independent offline paths. Python dictionary before packing. DU source hash only.",
+  "helper_commit": "621ade26251f69a4ad079ba98bb708d8e5aeeb98",
+  "helper_sha256": "5f9ae0e6b8547ec7a85a79233e08e270bf9c0625931d3f6af6e6f033edd677ee",
+  "du_source_sha256": "fc4cd2ee03235b233e8c9454672165af099b3a0a65a61d708bf1826a6f73df71",
+  "e2_requests": 0,
+  "radio_effect": "UNMEASURED",
+  "selected_columns": [
+    "input_max",
+    "local_monitor",
+    "dictionary_max"
+  ],
+  "integers": 103,
+  "comparison": {
+    "SCHEMA_changed": 1,
+    "POLICY_unchanged": 96,
+    "RESERVED_unchanged": 5,
+    "POLICY_changed": 1
+  },
+  "selected": [
+    [
+      -1,
+      "SCHEMA",
+      0
+    ],
+    [
+      0,
+      "POLICY",
+      0
+    ],
+    [
+      19,
+      "POLICY",
+      19
+    ],
+    [
+      20,
+      "RESERVED",
+      20
+    ],
+    [
+      35,
+      "RESERVED",
+      35
+    ],
+    [
+      50,
+      "RESERVED",
+      50
+    ],
+    [
+      75,
+      "RESERVED",
+      75
+    ],
+    [
+      99,
+      "POLICY",
+      99
+    ],
+    [
+      100,
+      "RESERVED",
+      100
+    ],
+    [
+      101,
+      "POLICY",
+      100
+    ]
+  ],
+  "ordering_controls": [
+    {
+      "input": [
+        20,
+        19,
+        0
+      ],
+      "message_ratios": null
+    },
+    {
+      "input": [
+        20,
+        20,
+        0
+      ],
+      "message_ratios": [
+        20,
+        20,
+        0
+      ]
+    }
+  ]
+}

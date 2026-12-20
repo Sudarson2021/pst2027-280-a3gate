@@ -1,0 +1,19 @@
+{
+  "utc": "2026-12-20T13:26:00Z",
+  "commit": "7a569a098bb8348d87208167ec9f92a74bcd82b0",
+  "source": "Reported laptop transcript. Reconstructed the manifest from the pinned report, console output, test duration and environment. Original files remain private.",
+  "environment": {"python":"3.12.3","sqlite":"3.45.1","cryptography":"41.0.7"},
+  "script_sha256": "4c5163ac47f80e3f3f1ffbea39bbfd491662e17240d14e73d50bc59e16aa2a67",
+  "local_manifest_sha256": "8028bbc24c3e6db63cfa5a0be925c0abc75ebc9c10df5b4ce17b25691b222440",
+  "results_sha256": "6cba66ddb1137d5916d44a27a3607589dffe54e074b22359f5c0cc4326cd6f81",
+  "reference": "r1_d4_local_20261220.json",
+  "tests": {"passed":6,"total":6,"elapsed_seconds":4.051},
+  "d2_comparison": {"manifests_checked":2,"reports_identical":true,"summaries_identical":true},
+  "local_cases":113,
+  "counts":{"RESERVED":5,"POLICY":98,"SCHEMA":10},
+  "reserved_percentages":[20,35,50,75,100],
+  "reopened_state_checks_matched":113,
+  "reference_report_identical":true,
+  "new_radio_trials":0,
+  "interpretation":"Same synthetic cases on two hosts. Rejections occurred before local reservation. No E2 request, response or radio state was measured. Live D4 remains open."
+}

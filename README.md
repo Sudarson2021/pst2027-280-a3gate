@@ -2,7 +2,11 @@
 
 Research progress and experiment preparation for IEEE PST 2027.
 
-## Status on 19 December 2026
+[Reproduce the public results](REPRODUCE.md) · [Anonymised working draft](manuscript/A3Gate_Public_Reproduction.pdf) · [LaTeX source](manuscript/A3Gate_IEEEtran_Working_Draft.tex) · [File checksums](SHA256SUMS)
+
+Run `python3 -IB experiments/reproduce_public.py` with Python 3.12 and cryptography on Linux. This offline check uses public data and synthetic inputs. The [guide](REPRODUCE.md) also covers the optional upstream helper and bounded model.
+
+## Status on 20 December 2026
 
 | Work | Status |
 |---|---|
@@ -21,7 +25,7 @@ Research progress and experiment preparation for IEEE PST 2027.
 | R1 [D3 scope audit](evidence/r1_d3_scope_20261219.json) | The two setups differed in transport while UE numbers recurred. Scope continuity remains unestablished. |
 | R1 [D3 restart pilot](evidence/r1_d3_pilot_20261219.json) | One inconclusive attempt. Peaks fell to 10 PRBs after the 20% ACK. The [timing replay](evidence/r1_d3_timing_20261219.json) placed the last source packet 3.521 s before the stop marker. All 123 final UE datagrams had [unique earlier source-prefix matches](evidence/r1_d3_delivery_20261219.json), with capture gaps of 8.356–8.374 s. The new attachment reached 48 PRBs before the 100% control. |
 | R1 D2 second writer | [Single-writer control](evidence/r1_d2_control_20261219.json) qualified 96/98 adjacent pairs. [Paired audit](evidence/r1_d2_attribution_laptop_20261220.json) found 95 pairs that also received a refreshed reservation. A second approved writer remains unverified. |
-| R1 D4 input limits | [Local monitor](docs/experiment-runbook.md#d4-local-quota-validation) reserved five permitted quotas and rejected 108 inputs. Live D4 remains open. |
+| R1 D4 input limits | [Two hosts](evidence/r1_d4_local_laptop_20261220.json) reproduced the same 113 cases. The [replicated helper comparison](evidence/r1_d4_prepack_laptop_20261220.json) mapped −1 to 0 and 101 to 100 before packing. It preserved all 101 integer maxima in between. Live D4 remains open. |
 | WP3 offline checks | [Approval](evidence/wp3_bindings_20261218.json) 10/10, [reservation](evidence/wp3_reservation_20261218.json) 21/21, [worker exit](evidence/wp3_process_exit_20261218.json) 26/26 and [integrated monitor](evidence/wp3_monitor_20261218.json) 38/38. [Reproduce locally](docs/experiment-runbook.md#wp3-offline-reproduction). |
 | WP3 paired pilot | [Eight arms on 32 synthetic cases](docs/wp3-paired-pilot.md). The offline monitor blocked all 24 specified violations and admitted all eight controls. [Per-case results](evidence/wp3_paired_20261218.json) |
 | WP7 formal pilot | [Bounded TLA+ model](docs/wp7-bounded-pilot.md). TLC checked 2,112 distinct states. An external change can remain unobserved at dispatch. [Searches and counterexamples](evidence/wp7/r3_pilot/summary.json) |
@@ -40,7 +44,7 @@ Research progress and experiment preparation for IEEE PST 2027.
 
 ## Next milestone
 
-[Recover the released UE session](docs/experiment-runbook.md#released-session-recovery) and confirm a fresh loaded baseline before the [8 January probes](docs/experiment-runbook.md#january-scenario-review). The archived restart followed a 100% restoration, leaving reversion of a lower cap untested. Verify the intended service identities, write permissions and recovery authority separately before claiming live mediation.
+The D3 lower-cap restart was inconclusive. The last two pre-stop bins lacked source traffic and UE scope continuity remains unestablished. Before the [8 January probes](docs/experiment-runbook.md#january-scenario-review), keep the original proposal and the effective value distinct and document the observation window. Verify the intended service identities, write permissions and recovery authority separately before claiming live mediation.
 
 Run 2 meets the benign sequence requirement for G2. R1 and G2 still need an acknowledged divergence supported by independent observations. [Compare the two private runs locally](docs/experiment-runbook.md#wp2-replication).
 

@@ -260,7 +260,7 @@ The synthetic A1–A3 regression matched 10/10 checks. It tests approval binding
 |---|---|---|
 | D3 gNB restart | A qualified lower cap before the restart, its ACK, identity and session continuity checks, and independent observations before any subsequent control | One [inconclusive pilot](../evidence/r1_d3_timing_20261219.json). The source ended before the final scoring window. Scope across reattachment remains unestablished. |
 | D2 second RC writer | Two attributable writers, both control transactions in order and observations after each. Distinguish supersession from failure to apply the first command. | Open. The [single-writer control](#d2-single-writer-comparison) qualified 96/98 pairs. A service name or fresh request ID cannot establish a second writer. |
-| D4 out-of-range value | Record the validation outcome, any response and the independent effect. Keep local rejection, E2 failure, missing response and ACK separate. | Live D4 open. The [offline test](#d4-local-quota-validation) checks the local policy only. |
+| D4 out-of-range value | Record the validation outcome, any response and the independent effect. Keep local rejection, E2 failure, missing response and ACK separate. | Live D4 open. [Local policy](#d4-local-quota-validation) and [helper output](#d4-before-message-packing) have separate observation points. |
 
 Start with the archived D3 context and a read-only local status check. Run on the original laptop from the repository root.
 
@@ -424,6 +424,30 @@ The [reference report](../evidence/r1_d4_local_20261220.json) covers one fixed s
 | −1, 2^53, two booleans, null, a string, two floats, a list and an object | 10 schema rejections at issuance. |
 
 The distinction between −1 and 101 follows from the monitor's nonnegative integer schema and its five-value policy. These are application-level decisions. A local rejection produces no E2 transaction, so no response is expected. For any separately approved live evaluation, distinguish local rejection, E2 failure, missing response after dispatch and ACK. Measure the resulting radio state independently. This wrapper never imports a radio writer, queries Docker or changes any service.
+
+### D4 before message packing
+
+The [laptop replication](../evidence/r1_d4_local_laptop_20261220.json) matched the 113 local cases and compared both D2 output pairs byte for byte. The [laptop helper replay](../evidence/r1_d4_prepack_laptop_20261220.json) matched the development report on the overlapping integer inputs. Reviewers can use the [public helper replay](../REPRODUCE.md#optional-d4-helper-replay) without either private archive.
+
+The following wrapper is for the original lab checkout only.
+
+~~~bash
+bash experiments/review_r1_d4_prepack.sh
+~~~
+
+The wrapper reads the D4 laptop archive, checks its pinned manifest and compares the report with the reference. It verifies the local [OSC helper](https://github.com/srsran/oran-sc-ric/blob/621ade26251f69a4ad079ba98bb708d8e5aeeb98/xApps/python/lib/e2sm_rc_module.py#L121-L183) and [DU source](https://gitlab.com/ocudu/ocudu/-/blob/050a2bb72e1d794cd60570d809987c1fcda3e54b/lib/du/du_high/du_manager/procedures/du_ue_ric_configuration_procedure.cpp#L73-109) by digest. A mismatch stops the comparison. Retain the discrepancy for review. The DU file provides source provenance only. The test cannot attest to the running binary or installed container.
+
+The test isolates the Python helper through construction of its message dictionary. It replaces PLMN conversion and header packing with local stubs, preserves the ratio guard and returns the dictionary before message packing. The xApp module is never imported. There is no transport, live writer or radio operation. Parameters 11, 12 and 13 are read by identifier. The [development report](../evidence/r1_d4_prepack_20261220.json) covers 103 integer maxima from −1 to 101 with minimum and dedicated ratios set to zero. The remaining ten WP3 cases test types or the integer representation limit and are outside this sweep.
+
+| Original maximum | Local WP3 result | Separate helper dictionary |
+|---|---|---|
+| −1 | Schema rejection | 0 |
+| 0 through 100 | 5 reserved, 96 policy rejections | All 101 unchanged |
+| 101 | Policy rejection | 100 |
+
+Two additional checks held the minimum at 20. A maximum of 19 returned before dictionary construction and 20 produced the expected equal bounds. These are controls outside the 103-case count. Passing a value into a dictionary establishes neither successful encoding nor acceptance at the DU.
+
+For D4, distinguish the proposed value, the value approved by the gate, the value handed to the encoder, the decoded request and the independently observed effect. An observed maximum of 100 alone cannot identify the original input. A local rejection, pre-packing adjustment or missing transaction does not count as an acknowledged divergence. Keep live D4 open until those stages are independently evidenced.
 
 ### Single-UE D3 pilot
 

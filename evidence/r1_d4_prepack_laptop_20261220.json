@@ -1,0 +1,36 @@
+{
+  "utc": "2026-12-20T13:37:45Z",
+  "python": "3.12.3",
+  "kit_base": "7a569a098bb8348d87208167ec9f92a74bcd82b0",
+  "source": "Reported laptop console output. The comparison ran from the separate kit before its inclusion in main. The hash reconstruction uses the reported environment and test duration with the verified script output.",
+  "kit_sha256": "037c1d4ec61843415f13940d29d010dca384be8b8b1f274c78fedbd355b3bf0c",
+  "kit_wrapper_sha256": "0b03796a8f4b78a7a3e0c59f0af7e4148d841058abdaff22033ffd23a434dc68",
+  "comparison_script_sha256": "667f345ab166d6c7bf9743cbac688db1b172e40e53dbed79f363d26bba5aeb57",
+  "tests_passed": 8,
+  "test_duration_seconds": 0.004,
+  "previous_local_manifest_matched": true,
+  "reference": "r1_d4_prepack_20261220.json",
+  "reference_bytes_matched": true,
+  "reconstructed_manifest_entries": {
+    "environment.txt": "b604b4f7f2e9747ea53c642ea8306d55876c82c4a6c903b93bc73a565224aacc",
+    "tests.txt": "78f5d652b463abed1ba5fff703aa43e603d521d22d920109426a5ea7fa3c363f",
+    "report.json": "4c68ecb3462cda5891fd5a2cd86fa3abcabe6cf6f8afe404b6dfb72ec6baea3f",
+    "summary.txt": "2f8035aa6c435056a32c0adef129da78269902049a4f0024158ed55cc82c1ee5"
+  },
+  "reported_manifest_sha256": "e03ccf56d3fd4678c6e84d66d55406d88d3ee4366dad538eb543271bd8181bda",
+  "integer_maxima": 103,
+  "unchanged": 101,
+  "changed": [
+    [
+      -1,
+      0
+    ],
+    [
+      101,
+      100
+    ]
+  ],
+  "ordering_controls": 2,
+  "e2_requests": 0,
+  "scope": "One repeated offline input set. The DU source digest was checked. No DU execution, ASN.1 packing, control response or observed radio effect. Live D4 remains open."
+}

@@ -1,0 +1,76 @@
+# Reproducing the A3Gate results
+
+Use the commit containing the [working paper](manuscript/A3Gate_Public_Reproduction.pdf) you are reviewing. Save the full commit ID with your output. The public check runs on Linux without a radio, Docker, sudo or a live controller. It uses temporary databases. It makes no network requests.
+
+## Start from a clean checkout
+
+Use CPython 3.12 with SQLite and the Python cryptography package. The development environment used Python 3.12.16 and cryptography 50.0.0. The laptop used Python 3.12.3 and cryptography 41.0.7 for the local policy test. Python 3.12.3 ran the subsequent helper comparison. The following example installs the development dependency in a temporary virtual environment.
+
+~~~bash
+git clone https://github.com/Sudarson2021/pst2027-280-a3gate.git
+cd pst2027-280-a3gate
+git rev-parse HEAD
+sha256sum --quiet -c SHA256SUMS
+work=$(mktemp -d)
+python3.12 -m venv "$work/venv"
+"$work/venv/bin/python" -m pip install 'cryptography==50.0.0'
+"$work/venv/bin/python" -IB experiments/reproduce_public.py --figure-dir "$work/series"
+git status --short
+~~~
+
+With dependencies already installed, run `python3 -IB experiments/reproduce_public.py` from the repository root. Omit `--figure-dir` to skip exporting the three plotting CSVs. The command refuses to overwrite an existing export directory. A successful run ends with `PASS`. A skipped upstream helper is labelled explicitly.
+
+## What this checks
+
+| Evidence | Check | Scope |
+|---|---|---|
+| [Figure 2 inputs](evidence/wp1/r1_benign_20261217.json) | Verify all three CSV digests. Recompute the four peak grant widths of 48, 10, 26 and 48 PRBs and median UE payload rates of 25.392, 6.048, 14.880 and 26.112 Mbit/s from complete bins. | Derived series. The packet captures remain private. |
+| [Benign matrix](evidence/wp1/r1_benign_matrix_20261217.json) | Check all 20 directed transitions exactly once, with the recorded ACKs and effects. | One sequence in one lab. |
+| [WP2 holdouts](evidence/wp2_replication_20261218.json) | Add the two published verdict distributions. The total is 99 VERIFIED, one UNKNOWN and zero DIVERGED. | Aggregate check. Raw replay requires the original lab archives. |
+| [WP2 scorer](experiments/wp2_frozen/wp2.py) | Run the unchanged scorer against generated log lines, packet times and E2 joins. Check all 50 verdicts and reasons. | Synthetic only. One invented overshoot exercises the divergence branch and two cases have insufficient evidence. None belongs in the holdout counts. |
+| [D2 paired analysis](evidence/r1_d2_attribution_laptop_20261220.json) | Rebuild the overlap using the published excluded and blocked pairs. Of 98 pairs, 95 qualified and were reserved, one qualified and was blocked, one was unknown and reserved, and one was unknown and blocked. | Reuses the two WP2 runs. This cannot establish a second writer. |
+| [WP3](docs/wp3-release-audit.md) and [WP7](docs/wp7-mutation-plan.md) | Match the process handoff, recovery and implementation boundary reports byte for byte. Run the regression tests, including the paired cases and WP8 timing calculations. | Local synthetic decisions and archived timings. Fresh timing samples will vary. |
+| [D4 local](evidence/r1_d4_local_20261220.json) | Recreate 113 cases, reopen their databases and compare the report byte for byte. Five were reserved, 98 failed policy and ten failed schema checks. | No request left the local test. |
+
+## Optional D4 helper replay
+
+The separate [helper comparison](evidence/r1_d4_prepack_20261220.json) uses a pinned upstream Python file. Run the following in the same shell as the clean checkout example. Only the download needs network access.
+
+~~~bash
+curl -fsSL https://raw.githubusercontent.com/srsran/oran-sc-ric/621ade26251f69a4ad079ba98bb708d8e5aeeb98/xApps/python/lib/e2sm_rc_module.py -o "$work/helper.py"
+printf '%s  %s\n' 5f9ae0e6b8547ec7a85a79233e08e270bf9c0625931d3f6af6e6f033edd677ee "$work/helper.py" | sha256sum -c -
+"$work/venv/bin/python" -IB experiments/reproduce_public.py --helper "$work/helper.py"
+~~~
+
+The replay checks the file digest again before isolating the dictionary construction. It preserves 0 through 100 and maps −1 to 0 and 101 to 100. Two additional controls check the minimum against the maximum. A recorded maximum of 100 cannot distinguish an original proposal of 100 from one of 101. The monitor and helper are separate paths. This test stops before ASN.1 encoding. It does not run DU code or show a radio effect. Live D4 remains open.
+
+The [laptop record](evidence/r1_d4_prepack_laptop_20261220.json) identifies the earlier private kit and the reported digest. The public check reconstructs the four-entry manifest from recorded digests and checks the report bytes. Original runtime logs, the DU source digest check and the previous lab archive verification belong to the [lab procedure](docs/experiment-runbook.md#d4-before-message-packing). Repeated inputs on a second host do not expand the sample size.
+
+## Bounded model and paper
+
+Run `bash experiments/wp7/reproduce.sh "$(mktemp -d)"` separately with Java, curl and Python 3. It downloads a checksum-pinned TLC jar unless TLA_JAR points to an existing copy. Compare search counts, depth and witnesses as described in the [model notes](docs/wp7-bounded-pilot.md). The full bounded search visited 2,112 distinct states. Its guarantees apply within the model bounds.
+
+To build the paper with a TeX distribution providing IEEEtran, TikZ and the packages listed in the source, run the following from the repository root.
+
+~~~bash
+(
+  set -e
+  out=$(mktemp -d)
+  cd manuscript
+  for pass in 1 2 3; do
+    pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode -output-directory="$out" A3Gate_IEEEtran_Working_Draft.tex
+  done
+  echo "$out/A3Gate_IEEEtran_Working_Draft.pdf"
+)
+~~~
+
+## Evidence boundaries and updates
+
+The [runbook](docs/experiment-runbook.md) distinguishes live collection from offline analysis. Do not run the lab control scripts as part of public reproduction. Anonymised summaries, checksums and synthetic tests support inspection. They cannot establish the origin of a private capture. Raw packets, identifying logs, credentials and private records are excluded. The [progress log](docs/progress.md) records unresolved questions, including D3 coverage at the restart.
+
+For each update, stage the intended public files and regenerate the manifest from a clean working tree with staged changes using the command below. Review the staged diff and rerun the checks. The manifest excludes itself. Cite the resulting commit because anyone able to change the files could also regenerate their checksums.
+
+~~~bash
+git ls-files -z -- ':!SHA256SUMS' | LC_ALL=C sort -z | xargs -0 sha256sum > SHA256SUMS
+git add SHA256SUMS
+~~~
