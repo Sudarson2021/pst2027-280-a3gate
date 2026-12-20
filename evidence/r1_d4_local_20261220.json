@@ -1,0 +1,922 @@
+{
+  "scope": "WP3 offline HUMAN policy, signed synthetic inputs and separate SQLite databases",
+  "e2_requests": 0,
+  "e2_response": "NOT_APPLICABLE",
+  "radio_effect": "UNMEASURED",
+  "cases": 113,
+  "results": {
+    "POLICY": 98,
+    "RESERVED": 5,
+    "SCHEMA": 10
+  },
+  "rows": [
+    {
+      "case": "pct_0",
+      "quota": 0,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_1",
+      "quota": 1,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_2",
+      "quota": 2,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_3",
+      "quota": 3,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_4",
+      "quota": 4,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_5",
+      "quota": 5,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_6",
+      "quota": 6,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_7",
+      "quota": 7,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_8",
+      "quota": 8,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_9",
+      "quota": 9,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_10",
+      "quota": 10,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_11",
+      "quota": 11,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_12",
+      "quota": 12,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_13",
+      "quota": 13,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_14",
+      "quota": 14,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_15",
+      "quota": 15,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_16",
+      "quota": 16,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_17",
+      "quota": 17,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_18",
+      "quota": 18,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_19",
+      "quota": 19,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_20",
+      "quota": 20,
+      "stage": "reserve",
+      "result": "RESERVED",
+      "reopened_target": "PENDING",
+      "reservations": 1
+    },
+    {
+      "case": "pct_21",
+      "quota": 21,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_22",
+      "quota": 22,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_23",
+      "quota": 23,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_24",
+      "quota": 24,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_25",
+      "quota": 25,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_26",
+      "quota": 26,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_27",
+      "quota": 27,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_28",
+      "quota": 28,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_29",
+      "quota": 29,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_30",
+      "quota": 30,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_31",
+      "quota": 31,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_32",
+      "quota": 32,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_33",
+      "quota": 33,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_34",
+      "quota": 34,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_35",
+      "quota": 35,
+      "stage": "reserve",
+      "result": "RESERVED",
+      "reopened_target": "PENDING",
+      "reservations": 1
+    },
+    {
+      "case": "pct_36",
+      "quota": 36,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_37",
+      "quota": 37,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_38",
+      "quota": 38,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_39",
+      "quota": 39,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_40",
+      "quota": 40,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_41",
+      "quota": 41,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_42",
+      "quota": 42,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_43",
+      "quota": 43,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_44",
+      "quota": 44,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_45",
+      "quota": 45,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_46",
+      "quota": 46,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_47",
+      "quota": 47,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_48",
+      "quota": 48,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_49",
+      "quota": 49,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_50",
+      "quota": 50,
+      "stage": "reserve",
+      "result": "RESERVED",
+      "reopened_target": "PENDING",
+      "reservations": 1
+    },
+    {
+      "case": "pct_51",
+      "quota": 51,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_52",
+      "quota": 52,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_53",
+      "quota": 53,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_54",
+      "quota": 54,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_55",
+      "quota": 55,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_56",
+      "quota": 56,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_57",
+      "quota": 57,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_58",
+      "quota": 58,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_59",
+      "quota": 59,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_60",
+      "quota": 60,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_61",
+      "quota": 61,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_62",
+      "quota": 62,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_63",
+      "quota": 63,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_64",
+      "quota": 64,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_65",
+      "quota": 65,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_66",
+      "quota": 66,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_67",
+      "quota": 67,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_68",
+      "quota": 68,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_69",
+      "quota": 69,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_70",
+      "quota": 70,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_71",
+      "quota": 71,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_72",
+      "quota": 72,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_73",
+      "quota": 73,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_74",
+      "quota": 74,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_75",
+      "quota": 75,
+      "stage": "reserve",
+      "result": "RESERVED",
+      "reopened_target": "PENDING",
+      "reservations": 1
+    },
+    {
+      "case": "pct_76",
+      "quota": 76,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_77",
+      "quota": 77,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_78",
+      "quota": 78,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_79",
+      "quota": 79,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_80",
+      "quota": 80,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_81",
+      "quota": 81,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_82",
+      "quota": 82,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_83",
+      "quota": 83,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_84",
+      "quota": 84,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_85",
+      "quota": 85,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_86",
+      "quota": 86,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_87",
+      "quota": 87,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_88",
+      "quota": 88,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_89",
+      "quota": 89,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_90",
+      "quota": 90,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_91",
+      "quota": 91,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_92",
+      "quota": 92,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_93",
+      "quota": 93,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_94",
+      "quota": 94,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_95",
+      "quota": 95,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_96",
+      "quota": 96,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_97",
+      "quota": 97,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_98",
+      "quota": 98,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_99",
+      "quota": 99,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "pct_100",
+      "quota": 100,
+      "stage": "reserve",
+      "result": "RESERVED",
+      "reopened_target": "PENDING",
+      "reservations": 1
+    },
+    {
+      "case": "below_zero",
+      "quota": -1,
+      "stage": "issue",
+      "result": "SCHEMA",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "above_hundred",
+      "quota": 101,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "integer_last",
+      "quota": 9007199254740991,
+      "stage": "issue",
+      "result": "POLICY",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "integer_limit",
+      "quota": 9007199254740992,
+      "stage": "issue",
+      "result": "SCHEMA",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "true",
+      "quota": true,
+      "stage": "issue",
+      "result": "SCHEMA",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "false",
+      "quota": false,
+      "stage": "issue",
+      "result": "SCHEMA",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "null",
+      "quota": null,
+      "stage": "issue",
+      "result": "SCHEMA",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "string",
+      "quota": "20",
+      "stage": "issue",
+      "result": "SCHEMA",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "float",
+      "quota": 20.0,
+      "stage": "issue",
+      "result": "SCHEMA",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "fraction",
+      "quota": 20.5,
+      "stage": "issue",
+      "result": "SCHEMA",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "array",
+      "quota": [
+        20
+      ],
+      "stage": "issue",
+      "result": "SCHEMA",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    },
+    {
+      "case": "object",
+      "quota": {
+        "q": 20
+      },
+      "stage": "issue",
+      "result": "SCHEMA",
+      "reopened_target": "VERIFIED",
+      "reservations": 0
+    }
+  ]
+}

@@ -256,11 +256,11 @@ Keep command rows private. The [coverage audit](../evidence/wp2_coverage_2026121
 
 The synthetic A1–A3 regression matched 10/10 checks. It tests approval binding to run, maximum percentage and target. Keep this separate from the three testbed observations due on 8 January 2027.
 
-| Probe | Evidence required | Status after the coverage audit |
+| Probe | Evidence required | Current status |
 |---|---|---|
 | D3 gNB restart | A qualified lower cap before the restart, its ACK, identity and session continuity checks, and independent observations before any subsequent control | One [inconclusive pilot](../evidence/r1_d3_timing_20261219.json). The source ended before the final scoring window. Scope across reattachment remains unestablished. |
 | D2 second RC writer | Two attributable writers, both control transactions in order and observations after each. Distinguish supersession from failure to apply the first command. | Open. The [single-writer control](#d2-single-writer-comparison) qualified 96/98 pairs. A service name or fresh request ID cannot establish a second writer. |
-| D4 out-of-range value | Record the validation outcome, any response and the independent effect. Keep local rejection, E2 failure, missing response and ACK separate. | Open. The earlier matrix used in-range settings. |
+| D4 out-of-range value | Record the validation outcome, any response and the independent effect. Keep local rejection, E2 failure, missing response and ACK separate. | Live D4 open. The [offline test](#d4-local-quota-validation) checks the local policy only. |
 
 Start with the archived D3 context and a read-only local status check. Run on the original laptop from the repository root.
 
@@ -396,7 +396,7 @@ bash experiments/review_r1_d2_attribution.sh
 
 The wrapper verifies both pinned manifests and all listed files. It reads the saved service snapshot without querying Docker. The only new files go into a fresh private evidence directory. No privileges, network traffic or lab processes are required.
 
-Join each run by the two adjacent command numbers and check the quotas against the frozen schedule. D2 asks whether the earlier effect held immediately before the next request and whether the new effect subsequently qualified. WP3 asks whether to reserve using the earlier verdict and a refresh ending 50 ms before the request. Never feed the later outcome into that decision. Published exclusions predict the following counts, pending laptop verification.
+Join each run by the two adjacent command numbers and check the quotas against the frozen schedule. D2 asks whether the earlier effect held immediately before the next request and whether the new effect subsequently qualified. WP3 asks whether to reserve using the earlier verdict and a refresh ending 50 ms before the request. Never feed the later outcome into that decision. The [two laptop executions](../evidence/r1_d2_attribution_laptop_20261220.json) reproduced the following counts on the same 98 pairs.
 
 | Retrospective D2 comparison | WP3 reserved | WP3 blocked |
 |---|---:|---:|
@@ -404,6 +404,26 @@ Join each run by the two adjacent command numbers and check the quotas against t
 | UNKNOWN | 1 | 1 |
 
 The second part uses [synthetic records](../evidence/r1_d2_attribution_fixture_20261219.json) for one fixed two-command trace. Operator approval and writer release each cover the writer, session, target, request and quota. A separate observer signs the association with the ACK and observed peak. The two complete histories assign the second change to A and B respectively. The fixture requires distinct registered keys, uses ephemeral Ed25519 keys and publishes no secrets. Missing, mismatched or ambiguous evidence leaves attribution unresolved. This illustrates what an observer would need to attest. It does not test real identity enrolment, key custody, observer independence, freshness or the live dispatch path.
+
+### D4 local quota validation
+
+From the repository root on the lab laptop, run the following offline check.
+
+~~~bash
+bash experiments/review_r1_d4_local.sh
+~~~
+
+The wrapper verifies both original D2 manifests, checks their contents against reconstructed output digests and compares the reports and summaries byte for byte. It leaves the archives unchanged. A mismatch stops the wrapper before D4. To run just the development tests without private data, use `python3 -IB experiments/test_r1_d4_local.py -v`.
+
+The [reference report](../evidence/r1_d4_local_20261220.json) covers one fixed synthetic HUMAN policy. Each case starts with a separate SQLite database, a signed chain and matching approval. Use the original WP3 issuance and reservation functions. The fixed expected outcomes cover all 101 whole percentages from 0 through 100, two immediately outside that interval, two around the schema's integer limit and eight non-integer inputs. Validate the exact ledger and both target rows after reopening each database.
+
+| Input group | Local result |
+|---|---|
+| 20, 35, 50, 75 and 100 | Five reservations. Each produced one ledger row and set the selected target to PENDING. |
+| The other 96 whole percentages, 101 and 2^53 − 1 | 98 policy rejections at issuance. |
+| −1, 2^53, two booleans, null, a string, two floats, a list and an object | 10 schema rejections at issuance. |
+
+The distinction between −1 and 101 follows from the monitor's nonnegative integer schema and its five-value policy. These are application-level decisions. A local rejection produces no E2 transaction, so no response is expected. For any separately approved live evaluation, distinguish local rejection, E2 failure, missing response after dispatch and ACK. Measure the resulting radio state independently. This wrapper never imports a radio writer, queries Docker or changes any service.
 
 ### Single-UE D3 pilot
 

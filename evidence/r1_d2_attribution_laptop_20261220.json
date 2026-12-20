@@ -1,0 +1,33 @@
+{
+  "recorded": "2026-12-20",
+  "provenance": "Laptop console transcripts for two executions on the same archived data. The date is the report date.",
+  "first": {
+    "kit_base": "436e60d759614de0bf0e9f3a1dc54fb709fd5464",
+    "kit_sha256": "78abb12bda722afef55c90f384f1ca067d942793fc71fd913fd5abd38cc063b8",
+    "tests_passed": 8,
+    "test_seconds": 0.137,
+    "manifest_sha256": "8704515d01123138effda58abc27129787c894f02ee52f8d2343de142c5fef7d"
+  },
+  "second": {
+    "commit": "388272977995e7a6dc4ab440f92c5eb65e393bc1",
+    "tests_passed": 8,
+    "test_seconds": 0.062,
+    "manifest_sha256": "8b8204902820bfc5aaf32e77ed257f1b2f43b5f0020a2971f84303b79dff7bbf"
+  },
+  "reconstruction": {
+    "method": "Reconstructed both reported manifests from the output format, summaries, commit labels and test durations. Direct comparison of private outputs is included in the next laptop wrapper.",
+    "report_sha256": "275599470d3a9588f467df118cd0e7660a480d8100d1dc885264febab45c9962",
+    "summary_sha256": "717efd2b584103863e233f676a7962a1deeed8fbf7887d4ad9d6bb86ea89d66a"
+  },
+  "archived_within_run_pairs": 98,
+  "counts": {"qualified_reserved": 95, "unknown_reserved": 1, "unknown_blocked": 1, "qualified_blocked": 1},
+  "exceptions": [
+    {"run":1,"pair":[33,34],"comparison":"UNKNOWN","reason":"after_sparse_slots","refresh":"RESERVED"},
+    {"run":1,"pair":[34,35],"comparison":"UNKNOWN","reason":"initial_sparse_slots","refresh":"STATE_BLOCKED"},
+    {"run":2,"pair":[31,32],"comparison":"ABOVE_EARLIER_BAND","reason":"later_band_matched","recent":"UNKNOWN","recent_reason":"sparse_slots","refresh":"STATE_BLOCKED"}
+  ],
+  "synthetic_cases_per_execution": {"SAME_WRITER":1,"DISTINCT_WRITERS":1,"UNATTRIBUTED":13},
+  "approved_second_lab_writer": "UNVERIFIED",
+  "new_live_trials": 0,
+  "limits": "Reservation used prior evidence. Retrospective qualification used later evidence. These decisions have different endpoints. No external dispatch or divergence established."
+}
