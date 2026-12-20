@@ -1,0 +1,58 @@
+{
+  "provenance": "Researcher-supplied laptop transcript. The reported manifest was reconstructed from the displayed environment, test duration, test list, summary and matched public report. The private archive stays on the laptop.",
+  "commit": "07b0f8c5d397df1ca3ac55c737c08d40fd32948e",
+  "utc": "2026-12-20T14:01:36Z",
+  "python": "3.12.3",
+  "packages": {
+    "asn1tools": "0.167.0",
+    "bitstruct": "8.24.0",
+    "pyparsing": "3.3.4"
+  },
+  "public_manifest_sha256": "9b7d4ffe5330d5dc4002100abee364863618a1320059fc0f4e6fb0ee838ef67b",
+  "tests_passed": 9,
+  "test_duration_seconds": 0.006,
+  "report": "r1_d4_codec_20261220.json",
+  "report_byte_match": true,
+  "reconstructed_entries": {
+    "environment.txt": "b7bf0f246ee5df7fe7da0a085f84749be13b04f4a5c3f4a59f8bf86121e8077b",
+    "tests.txt": "649022c157ab457f0714af6c7f190507eef901303f585a8d391457f6f2cdc616",
+    "codec.json": "f6361d5ad1a959c9782d086834897a22065224fef9fdaf0479f7d8e582e268b7",
+    "summary.txt": "bfc161261faaa449e9831d220944dbd538a5808a05194e93f2692cd3b35c2ffc"
+  },
+  "reported_manifest_sha256": "6ab8b557a70fec891d93cc0b8cbd90c3bb3bbed7ea875f3730161f1ec85a8dd3",
+  "integer_maxima": 103,
+  "distinct_messages": 101,
+  "equal_message_groups": [
+    [
+      -1,
+      0
+    ],
+    [
+      100,
+      101
+    ]
+  ],
+  "ordering_controls": [
+    [
+      [
+        20,
+        19,
+        0
+      ],
+      null
+    ],
+    [
+      [
+        20,
+        20,
+        0
+      ],
+      [
+        20,
+        20,
+        0
+      ]
+    ]
+  ],
+  "scope": "Same inputs and asn1tools implementation on a second host. No new radio trials, E2AP messages, DU execution or live quota effects."
+}

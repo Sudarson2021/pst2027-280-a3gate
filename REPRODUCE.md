@@ -72,6 +72,18 @@ The check requires all five files to match the digests in the [script](experimen
 
 Expect 103 sweep entries, 101 distinct messages, one constant header and two separate ordering controls. The messages for −1 and 0 are byte-identical, as are those for 100 and 101. The helper maps each pair to a common value before packing. This comparison tests neither a separate implementation nor the deployed DU. There is no E2AP transmission.
 
+## Second ASN.1 decoder
+
+The [laptop replication](evidence/r1_d4_codec_laptop_20261220.json) used asn1tools on both sides. The [second comparison](evidence/r1_d4_decode_20261220.json) uses pycrate to decode messages produced by the pinned asn1tools packer. To reproduce both checks, follow the optional D4 codec procedure above and substitute `experiments/d4-decode-requirements.txt` for `experiments/d4-requirements.txt`. Inside the same subshell, after the codec wrapper, run
+
+~~~bash
+bash experiments/review_r1_d4_decode.sh "$work/lib" "$work"
+~~~
+
+No private data is needed. If you hold the original 20 December laptop archive, append its directory as the third argument to verify its manifest and all four files. A fresh run has a different timestamp and is not a substitute for that archive.
+
+The [script](experiments/r1_d4_decode.py) checks each header and message against the earlier report by length and SHA-256. Pycrate independently compiles the two pinned schemas. The script compares complete structures and all three ratios, then checks that the decoder consumed every bit. Expect 103 matches, one distinct header and 101 distinct messages. In a separate exploratory check at 20%, pycrate 0.8.1 raised `IndexError` when asked to re-encode the message. A matching report reproduces that limitation. If a result differs, preserve the output for review. The default public suite tests the report and comparison logic without running the optional codecs.
+
 ## Bounded model and paper
 
 Run `bash experiments/wp7/reproduce.sh "$(mktemp -d)"` separately with Java, curl and Python 3. It downloads a checksum-pinned TLC jar unless TLA_JAR points to an existing copy. Compare search counts, depth and witnesses as described in the [model notes](docs/wp7-bounded-pilot.md). The full bounded search visited 2,112 distinct states. Its guarantees apply within the model bounds.

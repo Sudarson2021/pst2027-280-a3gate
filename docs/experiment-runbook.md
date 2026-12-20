@@ -453,7 +453,11 @@ Use the [public procedure](../REPRODUCE.md#optional-d4-codec-replay) with the pi
 
 The script verifies five source digests and restores the helper’s original PLMN conversion and header packing. It stops the helper at the message dictionary, passes that dictionary to the original packer and decodes in a fresh compiler instance using the same ASN.1 library and schemas. It checks the full structure, ratios by identifier and byte equality after re-encoding. The 103 proposals use the same synthetic identifier, minimum and dedicated ratios. The two ordering controls remain separate. A mismatch stops the check. Preserve it with the package versions and checkout revision.
 
-The [development report](../evidence/r1_d4_codec_20261220.json) contains a digest per encoded message. The two equal pairs follow from the helper mapping. A second host would test replication, while an independent codec would test interoperability.
+The [development report](../evidence/r1_d4_codec_20261220.json) contains a digest per encoded message. The two equal pairs follow from the helper mapping. The [laptop run](../evidence/r1_d4_codec_laptop_20261220.json) reproduced this report using the same codec. It repeats the input set.
+
+### D4 second decoder
+
+See the [public procedure](../REPRODUCE.md#second-asn1-decoder). Pycrate compiles the same schema text independently. Check both full consumption and structural agreement, including the fixed header, and retain the original maximum in every row. The [development result](../evidence/r1_d4_decode_20261220.json) covers asn1tools encoding followed by pycrate decoding only. The separate 20% re-encoding probe raised `IndexError`. Its outcome is recorded after all decode checks. Reproducing this exception confirms the report, while successful re-encoding would require a new comparison. Neither outcome establishes DU behaviour.
 
 For D4, distinguish the proposed value, the value approved by the gate, the value handed to the encoder, the decoded request and the independently observed effect. An observed maximum of 100 alone cannot identify the original input. A local rejection, pre-packing adjustment or missing transaction does not count as an acknowledged divergence. Keep live D4 open until those stages are independently evidenced.
 

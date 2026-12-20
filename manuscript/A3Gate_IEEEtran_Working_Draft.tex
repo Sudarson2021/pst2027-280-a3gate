@@ -262,7 +262,9 @@ Two hosts reproduced identical decisions and reopened states for the same 113 si
 
 Both hosts tested the Style~2, Action~6 helper on the same 103 integer maxima with minimum and dedicated ratios fixed at zero. The helper preserved 0 through 100, mapped $-1$ to 0 and mapped 101 to 100 before packing. In two separate controls with a minimum of 20, it rejected 19 and retained 20.
 
-On the development host we then encoded and decoded the E2SM-RC header and message with aligned PER using \texttt{asn1tools} 0.167.0. All 103 decoded messages matched the helper dictionaries. The sweep produced 101 distinct 79-byte messages. The pairs $(-1,0)$ and $(100,101)$ each produced identical bytes. The helper had already removed the distinction before encoding. An audit must therefore retain the original proposal alongside the effective quota. This same-library test measures no DU response or radio effect. Neither path sent an E2 request.
+Both hosts reproduced the same aligned PER round trip with \texttt{asn1tools} 0.167.0. The 103 proposals produced 101 distinct 79-byte E2SM-RC messages. Each pair $(-1,0)$ and $(100,101)$ produced identical bytes because the helper had already mapped the inputs to the same value. An audit must retain the original proposal alongside the effective quota.
+
+On the development host, \texttt{pycrate} 0.8.1 compiled the same two v5.00 schemas independently. It consumed every bit and matched the full decoded structure for all 103 messages and the shared header. In a separate check, its attempt to re-encode the 20\% message raised \texttt{IndexError}. These results establish decoding agreement in one direction on this input set. No E2 request was sent and no radio effect was measured.
 
 \subsection{Paired admission pilot}
 We specified 24 cases to block and eight controls to allow before applying eight rules to the same inputs. We scored each decision against that specification, regardless of whether the rule used a capability. Table~\ref{tab:wp3-pairs} reports local decisions. The cases were deliberately selected and do not estimate population error rates.
