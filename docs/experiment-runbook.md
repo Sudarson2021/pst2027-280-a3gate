@@ -463,6 +463,10 @@ See the [public procedure](../REPRODUCE.md#second-asn1-decoder). Pycrate compile
 
 The [second-host report](../evidence/r1_d4_decode_laptop_20261220.json) repeats the one-way result. Use the [OCUDU procedure](../REPRODUCE.md#standalone-ocudu-codec) to assess the reverse direction offline. Compare decoded parameter IDs 11, 12 and 13 separately from byte equality. Re-decode the OCUDU output with each Python implementation. Retain any error as an outcome separate from a decoded value mismatch. The [development results](../evidence/r1_d4_native_20261220.json) include the proposal, decoded maximum, output length, equality flag, asn1tools outcome and native digest per case. No E2AP request or DU process takes part.
 
+### D4 quota field audit
+
+The [laptop comparison](../evidence/r1_d4_native_laptop_20261221.json) reproduced the 103 native cases. Follow the [length procedure](../REPRODUCE.md#quota-integer-lengths) with the original locally built executable or a fresh trusted build. Keep the two zero maxima in the denominator and report the positive controls separately. Stop on an input digest mismatch, an incomplete decode or any difference outside the three fields. Archive the new report separately from the input build. No controller or radio service is required.
+
 For D4, distinguish the proposed value, the value approved by the gate, the value handed to the encoder, the decoded request and the independently observed effect. An observed maximum of 100 alone cannot identify the original input. A local rejection, pre-packing adjustment or missing transaction does not count as an acknowledged divergence. Keep live D4 open until those stages are independently evidenced.
 
 ### Single-UE D3 pilot

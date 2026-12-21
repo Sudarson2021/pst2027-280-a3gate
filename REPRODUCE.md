@@ -100,7 +100,7 @@ The lab can append its original second-decoder evidence directory as the fourth 
 
 The harness regenerates the 103 fixed input cases, checks each header and message against the first codec reference and passes only those synthetic bytes to OCUDU. It checks consumption, the native header fields and three decoded quota parameters, then compares the re-encoded bytes. For the reverse direction, it checks full pycrate structures and consumption and records the asn1tools result separately. An isolated interpreter also attempts pycrate encoding of the original 20% dictionary with no previous decode.
 
-| Check on the development host | Recorded result |
+| Check on each host | Recorded result |
 |---|---|
 | OCUDU inputs | One constant header, 101 distinct messages, 103 proposals |
 | OCUDU decoded ratios | All 103 triplets agreed |
@@ -111,6 +111,31 @@ The harness regenerates the 103 fixed input cases, checks each header and messag
 | Fresh pycrate encoder, 20% only | IndexError |
 
 A [matching report](evidence/r1_d4_native_20261220.json) reproduces the recorded discrepancies. This test cannot decide which encoding conforms to the standard or how the deployed radio handles a request. Preserve any unexpected result and the recorded environment. The default public test suite checks the archived counts and comparison logic without compiling OCUDU.
+
+## Quota integer lengths
+
+The [laptop replication](evidence/r1_d4_native_laptop_20261221.json) used Python 3.12.3 and GCC 13.3.0. The laptop wrapper reported an exact match to the public OCUDU report. The manifest digest in the replication record comes from the terminal output. The original executable and build log remain private.
+
+To repeat the [field audit](evidence/r1_d4_lengths_20261221.json), continue in the same environment immediately after the standalone build. Use the exact directory printed by that build. In a fresh workspace containing one native run, use the following commands.
+
+~~~bash
+set -- "$work"/r1-d4-native-*
+[[ $# == 1 && -d "$1" ]] || exit 1
+bash experiments/review_r1_d4_lengths.sh "$work/lib" "$1" "$work"
+~~~
+
+Use only the binary you built from trusted source. The wrapper checks all six local files against their manifest and compares the native report with the published reference. The optional fourth argument `--original-laptop` also pins the manifest to the 21 December laptop run. Omit this flag for a new build.
+
+The script regenerates the fixed grid and checks both messages in each pair against the archived lengths and SHA-256 digests. It compares complete decoded structures with pycrate 0.8.1, verifies that no bits remain and reads each short length determinant from the structured APER trace. It checks the determinant and value against the original bytes, then compares the four byte segments around the three fields separately, including padding. The parser is specific to these schemas and the observed short fields.
+
+| Effective ratios (minimum, maximum, dedicated) | Cases | Content octets per field, asn1tools | Content octets per field, OCUDU | Message lengths in bytes |
+|---|---:|---|---|---|
+| 0, 0, 0 | 2 | 1, 1, 1 | 0, 0, 0 | 79 and 76 |
+| 0, positive, 0 | 101 | 1, 1, 1 | 0, 1, 0 | 79 and 77 |
+
+Across 103 pairs, 208 of the 309 ratio fields were zero. In these fields each encoder wrote a one-octet length determinant. Asn1tools followed it with one content octet and OCUDU with none. Each of the 101 positive values occupied one content octet on both paths. All four outside segments matched in every pair. The 208-octet difference counts proposals, including the two repeated message pairs. The grid contains 101 distinct inputs after mapping.
+
+[ITU-T X.691 (02/2021)](https://www.itu.int/rec/T-REC-X.691-202102-I/en), clauses 11.4, 11.8 and 13.2, describes the integer encoding and the length rules. This audit locates the observed differences. It does not certify conformance, establish the cause of either library exception or measure a radio effect.
 
 ## Bounded model and paper
 

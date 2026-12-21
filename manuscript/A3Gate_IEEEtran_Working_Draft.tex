@@ -266,7 +266,9 @@ Both hosts reproduced the same aligned PER round trip with \texttt{asn1tools} 0.
 
 On both hosts, \texttt{pycrate} 0.8.1 compiled the same v5.00 schemas independently. It consumed every bit and matched the decoded structures for all 103 messages and the shared header. Its separate attempt to re-encode the 20\% message raised \texttt{IndexError} on both hosts. A fresh encoder given the helper dictionary on the development host also raised this error.
 
-A standalone OCUDU codec on the development host recovered all three ratios in every case. It reproduced the header bytes but encoded the messages in 76 bytes for the two zero maxima and 77 bytes otherwise. Pycrate recovered all 103 original structures from these messages. In the same direction, \texttt{asn1tools} raised \texttt{ValueError} in every case. Agreement on decoded quotas thus depended on the codec pair and direction. These comparisons reuse one synthetic grid. They establish neither standards conformance nor a live radio effect.
+On both hosts, a standalone OCUDU codec recovered all three ratios in every case and reproduced the header bytes. It encoded the messages in 76 bytes for the two zero maxima and 77 bytes otherwise. Pycrate recovered all 103 original structures from these messages. In the same direction, \texttt{asn1tools} raised \texttt{ValueError} in every case.
+
+To locate the length difference, we traced the three quota integers in each message on the development host. We counted content octets separately from the length determinants~\cite{x691}. For each of 208 zero values, \texttt{asn1tools} emitted one content octet and OCUDU emitted none. Both emitted one for each of 101 positive values. All bytes outside these fields matched. This accounts for the two or three bytes per message on the same synthetic grid. The trace does not establish the cause of either exception, standards conformance or a live radio effect.
 
 \subsection{Paired admission pilot}
 We specified 24 cases to block and eight controls to allow before applying eight rules to the same inputs. We scored each decision against that specification, regardless of whether the rule used a capability. Table~\ref{tab:wp3-pairs} reports local decisions. The cases were deliberately selected and do not estimate population error rates.
@@ -493,6 +495,11 @@ W3C Recommendation, 2013.
 Z. Liu, Y. Ma, and R. Tafazolli, \emph{Executor-side progressive risk-gated
 actuation for agentic AI in wireless supervisory control},
 arXiv:2605.02697v2, 2026.
+
+\bibitem{x691}
+ITU-T, \emph{Information technology---ASN.1 encoding rules:
+Specification of Packed Encoding Rules (PER)}, Recommendation X.691,
+Feb. 2021, clauses 11.4, 11.8 and 13.2.
 
 \end{thebibliography}
 
