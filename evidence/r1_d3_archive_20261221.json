@@ -1,0 +1,98 @@
+{
+  "scope": "One offline audit of the completed load-only rehearsal. No new run or policy observation.",
+  "provenance": "Operator transcript. The three reconstructed file digests reproduce the reported audit manifest. Raw files remain private.",
+  "commit": "7338ede168eace20162fa2dfa4aa2214c9bab3a7",
+  "utc": "2026-12-21T23:27:26Z",
+  "python": "3.12.3",
+  "public_manifest_sha256": "70ee18a2ff67b679429f0d7376ead994adc0f215bf6795e603d96ccf5badf8b3",
+  "reported_manifest_sha256": "71f0ee16cf123b63cead0edca71f05c22a009fbe8905a6bf54c8600131d99fd4",
+  "reconstructed_entries": {
+    "environment.txt": "c7692d91b58ac62511b9a6f0330bfce6dc5d91c53f5163493f3c4ea78c844543",
+    "tests.txt": "10943acdac014c5933a43eba801b2af7d6bee41e66c951d48acae1d45d6fd703",
+    "summary.txt": "458e5aa2d5fa5d6df22ec6f5e97e1d9b5c2d1497f639054f22dd578552b7c7b2"
+  },
+  "tests_passed": 10,
+  "ocudu_sources_matched": 12,
+  "packet_count_order": [
+    "source",
+    "UE"
+  ],
+  "packet_count_scope": "Selected UDP datagrams at separate capture points. No packet loss estimate.",
+  "summary": {
+    "early": [
+      365,
+      365
+    ],
+    "final": [
+      364,
+      365
+    ],
+    "minimum_reserve_mbps": 34.656,
+    "packet_counts": [
+      164114,
+      124192
+    ],
+    "rehearsal_manifest_sha256": "23684f304fc0605f6f0fc92f2abb9ffa2edc83a8cfc6c5bbac31633811a26574",
+    "reserve_100ms": [
+      365,
+      364,
+      365,
+      364,
+      365,
+      365,
+      364,
+      362,
+      364,
+      368,
+      364,
+      361,
+      369,
+      364,
+      365,
+      364,
+      364,
+      365,
+      365,
+      365,
+      364,
+      365,
+      364,
+      362,
+      366,
+      366,
+      365,
+      364,
+      365,
+      365,
+      364,
+      364,
+      365,
+      365,
+      364,
+      364,
+      366,
+      364,
+      365,
+      361,
+      368,
+      361,
+      367,
+      366,
+      361,
+      368,
+      364,
+      361,
+      365,
+      365
+    ],
+    "source_50ms_from_minus250": [
+      183,
+      182,
+      182,
+      183,
+      182
+    ]
+  },
+  "original_d3": "INCONCLUSIVE",
+  "scope_continuity": "UNESTABLISHED"
+}

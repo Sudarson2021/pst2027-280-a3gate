@@ -237,6 +237,12 @@ To verify the [source trace](docs/experiment-runbook.md#d3-rehearsal-audit-and-u
 
 On the original laptop only, `bash experiments/audit_r1_d3_rehearsal.sh` checks the private manifest and the four JSON files reconstructed from the transcript. The raw capture reader checks the TShark exports and the original scorer reuses the recorded observer. The audit reports the five disjoint 50 ms counts and all 50 reserve counts. Run this in a free terminal without sudo. No active session is needed.
 
+Run `python3 -IB experiments/r1_d3_archive_record.py` for the [laptop audit](evidence/r1_d3_archive_20261221.json). The five disjoint 50 ms counts are 183, 182, 182, 183 and 182. Adding adjacent pairs starting at the first and third bins gives the early counts of 365 and 365. Starting at the second and fourth gives the final counts of 364 and 365. The 50 following 100 ms bins sum to 18,226 datagrams. At 1,200 bytes each this is 34.99392 Mbit/s over five seconds. The script checks the reported audit manifest against reconstructed file hashes. The packet totals at the two interfaces are separate counts and do not estimate loss.
+
+## Archived control frame comparison
+
+Run `python3 -IB experiments/r1_control_frames.py` to check the fixed D4 reference grid and `python3 -IB experiments/test_r1_control_frames.py -v` for synthetic frame and manifest tests. These commands require no private data. The [laptop procedure](docs/experiment-runbook.md#archived-control-frame-comparison) uses the earlier captures with TShark and does not require a running UE. Keep the already reviewed ACK and scheduler outcomes separate from the byte comparison.
+
 ## Bounded model and paper
 
 Run `bash experiments/wp7/reproduce.sh "$(mktemp -d)"` separately with Java, curl and Python 3. It downloads a checksum-pinned TLC jar unless TLA_JAR points to an existing copy. Compare search counts, depth and witnesses as described in the [model notes](docs/wp7-bounded-pilot.md). The full bounded search visited 2,112 distinct states. Its guarantees apply within the model bounds.

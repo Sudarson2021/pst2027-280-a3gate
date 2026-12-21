@@ -152,4 +152,6 @@ if __name__ == "__main__":
     python("experiments/r1_d3_recover.py")
     python("experiments/r1_d3_attachment.py")
     python("experiments/audit_r1_d3_rehearsal.py")
+    python("experiments/r1_d3_archive_record.py")
+    python("experiments/r1_control_frames.py")
     print("PASS. Public offline checks complete. No private capture replay or live control.")

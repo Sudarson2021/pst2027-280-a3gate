@@ -433,6 +433,18 @@ The [12 source hashes](../experiments/r1_d3_lifetime.json) identify the followin
 
 The reviewed path supplies no evidence of automatic transfer of a previous per-UE cap. Other components could reapply policy. Static inspection cannot prove that any particular path ran or settle a policy contract. Record a new attachment as a separate observation unless there is an explicit cross-attachment obligation, a verified identity mapping and evidence of the controls in between. Reused identifiers and a 48-PRB peak alone cannot establish divergence. The original pre-stop bins still lack source demand.
 
+The [laptop audit](../evidence/r1_d3_archive_20261221.json) reproduced both captures against their exports and all 12 source digests. The five counts were 183, 182, 182, 183 and 182. The last 50 ms contained 182 packets. These measurements resolve the final interval in the rehearsal only. Defer another persistence trial until an applicable policy contract and a verifiable cross-attachment identity mapping are available. A repeat without those inputs could measure grant behaviour across a restart but would leave the central attribution question open.
+
+### Archived control frame comparison
+
+Run `bash experiments/review_r1_control_frames.sh` from the original laptop checkout. This checks the D3 audit manifest and its three entries. It then reads the two sealed WP2 captures and the original D3 pilot, using the published setup and control joins. It needs TShark and the local archives. It requires no sudo, running network services or new traffic. Keep the output under the separate private directory with `frames.sha256`.
+
+The comparison is retrospective. Include every WP2 request (50 per run, including the UNKNOWN) and both D3 requests in their original groups. The D3 requestor ID repeats across the two associations. Reuse the setup-specific joins, with the cap before the interruption and restoration after it. Preserve the original verdicts. Match frame numbers and host timestamps against the classic pcap records. Stop for missing or reused frames, truncation or inconsistent joins.
+
+For each request frame compare the SHA-256 of each contiguous eight-octet window with the archived synthetic header digest. Compare every contiguous 79-octet window with all 101 fixed message digests. Repeat on its ACK as a negative control. Report BOTH_MATCH only for one header followed by one non-overlapping message matching the scheduled effective maximum and no ACK hit. Report a reference in the ACK, ambiguous hits, absent message, unresolved header or order, and other reference separately. Retain all rows. A matching span is evidence of byte occurrence in one frame. It does not locate an ASN.1 field by decoding, attribute authority or establish application. The check does not reassemble fragments across frames. A missing match is inconclusive.
+
+The scheduled inputs are in range. The helper maps both 100 and 101 to 100 in the separate synthetic test. A byte match for 100 cannot identify the original proposal by itself. This comparison introduces no out-of-range lab trial. Live D4 stays open.
+
 ### D3 delivery and context
 
 The [timing audit](../evidence/r1_d3_timing_20261219.json) reproduced both final bins with zero source packets. As a follow-up, use the free terminal on the original laptop. The comparison uses the pilot and timing archives only. It requires no live session and sends no traffic.
