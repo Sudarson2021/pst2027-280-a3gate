@@ -354,6 +354,16 @@ The [pilot summary](../evidence/r1_d3_pilot_20261219.json) comes from the operat
 
 The wrapper checks the private manifest before and after replay. It writes a separate timing report, checks control joins and compares all six decoded UDP streams and five fixed windows with the archives. Keep the original two 100 ms bins ending at the stop request even if earlier bins would qualify. Neither this replay nor a longer traffic flow resolves the original policy's scope after reattachment. Before a future trial, establish that scope, rebind the new session, budget for decoding delays and verify current source demand before interrupting service. Preserve inconclusive trials.
 
+### D3 source coverage before restart
+
+Use `bash experiments/review_r1_d3_guard.sh "$pilot" "$message"` from a clean checkout. Pass the original D3 pilot folder first and the replicated D4 message folder second. The D4 manifest check is for evidence continuity only. The two experiments have separate inputs. The wrapper verifies the D3 manifest before and after the replay. It reads saved TSV files and the DU log with the public readers after checking that they match the archived versions. It writes a new sibling directory and requires no privileges, running UE or network traffic.
+
+Keep the original three pre-restart windows fixed. For a diagnostic ending at time T, evaluate source counts in [T−250,T−150) and [T−150,T−50) ms. Each 1,200-byte datagram contributes 0.096 Mbit/s in a 100 ms bin, so the existing threshold of 30 Mbit/s requires at least 313 datagrams per bin. The timing check uses no packets at or after the cutoff. The final observation still uses [T−200,T−100) and [T−100,T). Retain the original demand, source-span, delivery, slot and peak checks. A provisional pass cannot substitute for the final observation.
+
+For the exploratory sweep, step back from the true stop in 100 ms increments and include each pair whose final observation starts at least 50 ms after the cap ACK. These overlapping pairs share packets. The diagnostic and final windows overlap for 150 ms, so their agreement is descriptive. The report counts cases where both final source bins were empty yet the DU slots, low peaks and UE delivery alone would look adequate. It also counts preliminary passes followed by UNKNOWN. Never move the actual stop marker to an earlier qualifying interval.
+
+**Proposed rehearsal only.** Before considering any disruptive repeat, use an approved load-only rehearsal with a virtual stop, no control writer and no process shutdown. Plan 45 s of traffic, a virtual marker at 35 s from first source observation and at least 5 s of nominal reserve. At the old elapsed time the arithmetic margin would be 11.456 s. This does not predict actual traffic duration. Record packet availability, processing delay and both final bins. Treat stale or incomplete measurements as UNKNOWN. A new session requires an explicit decision on whether the old policy still applies. Numeric ID reuse cannot establish that. Keep the earlier pilot unchanged.
+
 ### D3 delivery and context
 
 The [timing audit](../evidence/r1_d3_timing_20261219.json) reproduced both final bins with zero source packets. As a follow-up, use the free terminal on the original laptop. The comparison uses the pilot and timing archives only. It requires no live session and sends no traffic.

@@ -1,0 +1,24 @@
+{
+  "scope": "Laptop replay of the retrospective synthetic Format 1 message comparison. Same message grid and archived outputs.",
+  "provenance": "Terminal transcript. The wrapper checked the earlier integer manifest and its four files, and compared message.json byte for byte with the public reference. The four reconstructed manifest entries reproduce the reported digest. Original private files remain on the laptop.",
+  "commit": "6e3a0f79022ab9cd45eba0fecb7911fcaa1f9b6b",
+  "utc": "2026-12-21T18:01:44Z",
+  "python": "3.12.3",
+  "public_manifest_sha256": "fe672f4d0eb8ac135b223fafa250db08115c2bdb64a1db6ff8fe8a389bee9148",
+  "prior_integer_manifest_sha256": "30be2e3e543c7c3d97b4adb0761e40097a9a75ec668c538f3ae334cc095f3c47",
+  "tests_passed": 9,
+  "reference": "evidence/r1_d4_message_20261221.json",
+  "counts": {
+    "proposals": {"messages": 103, "asn1tools_matches": 103, "ocudu_matches": 0},
+    "distinct": {"messages": 101, "asn1tools_matches": 101, "ocudu_matches": 0}
+  },
+  "reported_manifest_sha256": "8114c5fe24060f127a8a683b16c9f0f3364314ebb437d7fa323458dba1e75db1",
+  "reconstructed_entries": {
+    "environment.txt": "e39e4f2be91ab902dbf7564361551a2b1fe8b2d0ef23259001d020b607fb3c20",
+    "tests.txt": "0ad7fed3650dc7b0c00d26ecc18f0780eea3ff01b9d29d953119978943ab88d8",
+    "message.json": "117842d62b5ff106b4ad96d29aa99464e4e4bfdc3462a298d57dbf7bd15314ec",
+    "summary.txt": "3159872ae181a48b9c941a36cbce2971cf3f615528956270f815954c5de2ac76"
+  },
+  "conformance_certified": false,
+  "live_D4": "OPEN"
+}

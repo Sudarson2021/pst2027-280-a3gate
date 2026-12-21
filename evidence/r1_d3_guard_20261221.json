@@ -1,0 +1,24 @@
+{
+  "scope": "Timing arithmetic for one archived pilot. No new traffic or restart.",
+  "pilot_manifest_sha256": "82371f753aebae7edb967f5e3fcfafd0addc8e1ed4a57a0de3c40363a595cc6e",
+  "first_source_to_stop_ms": 33543.96664,
+  "cap_ack_to_stop_ms": 17166.04464,
+  "last_source_to_stop_ms": 3520.93364,
+  "empty_tail_bins": 35,
+  "bin_ms": 100,
+  "lead_ms": 50,
+  "diagnostic_source_counts": [
+    0,
+    0
+  ],
+  "planning_only": {
+    "original_nominal_seconds": 30,
+    "proposed_rehearsal_seconds": 45,
+    "proposed_reserve_seconds": 5,
+    "original_margin_ms": -3543.96664,
+    "hypothetical_margin_ms": 11456.03336
+  },
+  "original_band": "UNKNOWN",
+  "original_decision": "INCONCLUSIVE",
+  "scope_continuity": "UNESTABLISHED"
+}

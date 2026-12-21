@@ -203,6 +203,16 @@ To retain the output, run `bash experiments/review_r1_d4_message.sh "$(mktemp -d
 
 Each match requires the same length and digest. Every reference message is 79 octets. Each OCUDU message is already shorter at 76 or 77 octets. The earlier [field trace](#quota-integer-lengths) accounts for the length differences. The digests provide no new evidence of a semantic error. Both hosts recovered all original ratio triplets with OCUDU. The test does not cover the control header, E2AP, delivery, scheduler effect or other message trees.
 
+The [laptop replay](evidence/r1_d4_message_laptop_20261221.json) at `6e3a0f7` matched the public report byte for byte. Nine tests passed. The same archived grid was used on both hosts. The next check reconstructs the laptop manifest from the recorded entries.
+
+## Restart source coverage
+
+Run `python3 -IB experiments/r1_d3_guard.py` and `python3 -IB experiments/test_r1_d3_guard.py -v` from the repository root. The first command verifies the D4 message record independently of the D3 calculations. It then links the [pilot](evidence/r1_d3_pilot_20261219.json) and [timing report](evidence/r1_d3_timing_20261219.json) by the original pilot manifest hash. The second command includes synthetic boundary controls. Both use Python 3.12 and the standard library.
+
+The [timing calculation](evidence/r1_d3_guard_20261221.json) places the first matching source packet 694.172123 ms after the baseline marker and the stop request 34,238.138763 ms after that marker. Their difference is 33,543.966640 ms. The last observed source packet was 3,520.933640 ms before the stop. Therefore all 35 complete 100 ms bins immediately preceding the stop were empty at this capture point. The rule includes the left edge and excludes the right edge. A packet exactly 3,500 ms before the stop would leave only 34 empty bins.
+
+A diagnostic check ending 50 ms before the stop would also see zero source packets in both bins. That is a retrospective observation based on packet timestamps. It does not measure whether an online observer could process those packets in time. The proposed 45 s rehearsal and 5 s reserve are planning assumptions. No additional load, restart or quota change was performed. The [private replay](docs/experiment-runbook.md#d3-source-coverage-before-restart) checks the exact archived streams. Its overlapping windows are diagnostic and leave the original trial inconclusive.
+
 ## Bounded model and paper
 
 Run `bash experiments/wp7/reproduce.sh "$(mktemp -d)"` separately with Java, curl and Python 3. It downloads a checksum-pinned TLC jar unless TLA_JAR points to an existing copy. Compare search counts, depth and witnesses as described in the [model notes](docs/wp7-bounded-pilot.md). The full bounded search visited 2,112 distinct states. Its guarantees apply within the model bounds.
