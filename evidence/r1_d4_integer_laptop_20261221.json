@@ -1,0 +1,28 @@
+{
+  "scope": "Laptop replication of the standalone INTEGER test and comparison of archived field widths",
+  "provenance": "The laptop transcript reports verification of all four original field audit files. The new four-entry manifest was reconstructed from the reported output, wrapper format and reference digest. Private files were not uploaded.",
+  "commit": "d39a59416747966b05fd846e08553f7b7c22d787",
+  "utc": "2026-12-21T17:54:50Z",
+  "public_manifest_sha256": "90a4e554427ce132a3d7370deb81d04d161dad2efa716fc403b275ed88820a86",
+  "prior_lengths_manifest_sha256": "33863f3a5ee513806f281dbf85e93507676d794867690006c63c227dc25cbe53",
+  "prior_files_checked_locally": 4,
+  "python": "3.12.3",
+  "packages": {"asn1tools":"0.167.0","bitstruct":"8.24.0","pyparsing":"3.3.4","pycrate":"0.8.1"},
+  "tests_passed": 9,
+  "reference": "evidence/r1_d4_integer_20261221.json",
+  "reference_sha256": "153786311292c5f7b7cad384da09d6a2a7df206e163d14f0a047d0dc479887a5",
+  "effective_values": 101,
+  "additional_signed_controls": 7,
+  "matches_per_encoder": 108,
+  "columns": ["messages", "fields", "asn1tools_width_matches", "ocudu_width_matches", "ocudu_empty_zero_fields"],
+  "proposals": [103, 309, 309, 101, 208],
+  "distinct": [101, 303, 303, 100, 203],
+  "reported_manifest_sha256": "30be2e3e543c7c3d97b4adb0761e40097a9a75ec668c538f3ae334cc095f3c47",
+  "reconstructed_entries": {
+    "environment.txt": "705e661b5868d702d29917b81d11b519608e1f38345dae8de540d2b24a7be517",
+    "tests.txt": "308e2b58928d3caee94d1fd3c58a345f3e1ba9d58bf994865b3eba91973f0ac3",
+    "summary.txt": "3d2f06b5392605006dff646b15b6fe668a49ede7217fecc2086095f7f1759018",
+    "reference.sha256": "680231bcb843e22dd08d4f0f2eea4929321354d6298a5f0d1e99151a153b0680"
+  },
+  "live_D4": "OPEN"
+}

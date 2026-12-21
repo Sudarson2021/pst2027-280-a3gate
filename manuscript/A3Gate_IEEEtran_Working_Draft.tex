@@ -31,6 +31,8 @@ The problem is particularly important when a recommendation can change radio res
 
 A substituted command can be individually safe; the violation is in the binding, not the value. This is an instance of the confused-deputy problem \cite{hardy}. Every pre-dispatch safety check is conditioned on the believed state, and a controller that treats an ACK as application silently voids that condition. Agreement across agents does not establish evidence support. Prior work describes an external policy ladder for untrusted proposals \cite{prior}. A3Gate binds authorisation to the evidence and exact action, then reconciles the expected and observed outcome (Fig.~\ref{fig:architecture}).
 
+In our benign trial all three changes received ACKs. The scheduler log showed how the peak grant fell from 48 to 10 physical resource blocks at 20\%, rose to 26 at 50\% and returned to 48 on restoration (Fig.~\ref{fig:r1-benign-quota}).
+
 \section{Background and Threat Model}
 O-RAN separates supervisory policy through the SMO and Non-RT RIC from actuation through the Near-RT RIC. An xApp runs at the Near-RT RIC. E2 connects the RIC and the radio node. A RIC Control Request carries the action and a RIC Control Acknowledge (ACK) reports the response. E2SM-RC defines radio-control services and E2SM-KPM reports key performance measurements. The study considers one cell, one physical resource block (PRB) quota control and a supervisory workflow operating on a seconds-to-minutes time scale outside the per-slot scheduler.
 
@@ -258,19 +260,15 @@ We terminated a worker after the insert, after the state update or immediately a
 
 The integrated monitor checked signed observations, proposals, critiques and approvals before local reservation. Of 38 cases, 15 stopped at issuance, 17 at reservation and six reserved successfully. All decisions and database states matched expectations across ten runs of the same suite with a logical clock, one policy and no E2 dispatch.
 
-Two hosts reproduced identical decisions and reopened states for the same 113 signed quota inputs under one policy. Of the 101 integer percentages from 0 to 100, only 20, 35, 50, 75 and 100 reached reservation. Including boundary and type checks, the schema rejected 10 inputs and the policy rejected 98. For example, $-1$ failed the unsigned integer check and 101 failed the policy. All 108 rejections left the ledger and target states unchanged on reopening.
+Two hosts agreed on all 113 signed quota inputs and reopened states. Of the integers 0--100, only 20, 35, 50, 75 and 100 reached reservation. Across the full suite, 10 schema and 98 policy rejections left the ledger and target unchanged.
 
-Both hosts tested the Style~2, Action~6 helper on the same 103 integer maxima with minimum and dedicated ratios fixed at zero. The helper preserved 0 through 100, mapped $-1$ to 0 and mapped 101 to 100 before packing. In two separate controls with a minimum of 20, it rejected 19 and retained 20.
+The separate Style~2, Action~6 helper preserved 0--100 and mapped $-1$ to 0 and 101 to 100. With minimum and dedicated ratios fixed at zero, the 103 proposals therefore gave 101 distinct 79-byte messages in \texttt{asn1tools} 0.167.0. Auditors need the original proposal as well as the effective value. With a minimum of 20, the helper rejected 19 and retained 20.
 
-Both hosts reproduced the same aligned PER round trip with \texttt{asn1tools} 0.167.0. The 103 proposals produced 101 distinct 79-byte E2SM-RC messages. Each pair $(-1,0)$ and $(100,101)$ produced identical bytes because the helper had already mapped the inputs to the same value. An audit must retain the original proposal alongside the effective quota.
+On both hosts, \texttt{pycrate} 0.8.1 independently compiled the v5.00 schemas and consumed every bit of the shared header and 103 messages, recovering the same structures. Encoding the 20\% message raised \texttt{IndexError}, including in a fresh development process. OCUDU recovered every quota triplet and reproduced the header bytes. Its messages occupied 76 bytes for the two zero maxima and 77 otherwise. Pycrate decoded all 103 correctly, whereas \texttt{asn1tools} raised \texttt{ValueError} throughout.
 
-On both hosts, \texttt{pycrate} 0.8.1 compiled the same v5.00 schemas independently. It consumed every bit and matched the decoded structures for all 103 messages and the shared header. Its separate attempt to re-encode the 20\% message raised \texttt{IndexError} on both hosts. A fresh encoder given the helper dictionary on the development host also raised this error.
+Both hosts traced the difference to zero-valued integers. For each of 208 zeros, \texttt{asn1tools} emitted one content octet and OCUDU emitted none. Both emitted one per positive value. All other segments matched. Deduplication leaves 203 zero and 100 positive fields. The shortest signed representation of the unconstrained \texttt{valueInt} uses one content octet for 0--100~\cite{x691}. Both Python encoders matched our standalone reference on both hosts for these values and seven sign controls.
 
-On both hosts, a standalone OCUDU codec recovered all three ratios in every case and reproduced the header bytes. It encoded the messages in 76 bytes for the two zero maxima and 77 bytes otherwise. Pycrate recovered all 103 original structures from these messages. In the same direction, \texttt{asn1tools} raised \texttt{ValueError} in every case.
-
-Both hosts traced the length difference to the three quota integers. Across 103 proposals, \texttt{asn1tools} emitted one content octet for each of 208 zero values and OCUDU emitted none. Both emitted one octet for each of 101 positive values. All bytes outside these fields matched. Counting each distinct message once leaves 203 zero and 100 positive fields.
-
-The schema declares \texttt{valueInt} as an unconstrained integer. We used the shortest signed representation with a leading bit, counting the length determinant separately~\cite{x691}. This gives one content octet throughout $[0,100]$. The OCUDU output differed from this reference only at zero. In a separate development check, both Python encoders matched the reference for all 101 values and seven signed boundary controls as standalone integers. This comparison neither certifies the full message nor establishes the cause of the exceptions or a radio effect.
+After inspecting the archives, we reconstructed the complete Format~1 message for this tree using separate aligned PER code~\cite{x691}. Length and SHA-256 matched 101/101 distinct \texttt{asn1tools} outputs and 0/101 OCUDU outputs. This retrospective check excludes the header, E2AP and radio execution. It cannot certify a codec or explain either exception.
 
 \subsection{Paired admission pilot}
 We specified 24 cases to block and eight controls to allow before applying eight rules to the same inputs. We scored each decision against that specification, regardless of whether the rule used a capability. Table~\ref{tab:wp3-pairs} reports local decisions. The cases were deliberately selected and do not estimate population error rates.
@@ -501,7 +499,7 @@ arXiv:2605.02697v2, 2026.
 \bibitem{x691}
 ITU-T, \emph{Information technology---ASN.1 encoding rules:
 Specification of Packed Encoding Rules (PER)}, Recommendation X.691,
-Feb. 2021, clauses 11.4, 11.8, 11.9 and 13.2.
+Feb. 2021, clauses 11, 13, 17, 19, 20 and 23.
 
 \end{thebibliography}
 

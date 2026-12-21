@@ -145,4 +145,5 @@ if __name__ == "__main__":
     python("experiments/wp2_frozen/replay_synthetic.py")
     reports(args.helper)
     python("experiments/r1_d4_integer.py")
+    python("experiments/r1_d4_message.py")
     print("PASS. Public offline checks complete. No private capture replay or live control.")

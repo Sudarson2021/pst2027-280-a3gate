@@ -471,6 +471,10 @@ The [laptop comparison](../evidence/r1_d4_native_laptop_20261221.json) reproduce
 
 Use the [offline replay](../REPRODUCE.md#standalone-integer-reference) to compare the archived widths and test signed boundaries independently of the message schema. On the laptop, give the wrapper an existing output parent and the original field audit directory as its second argument. Check the four archived files against the reconstructed manifest. Preserve any mismatch for review. The optional encoder test covers isolated integers only. The full-message comparison and live D4 remain separate.
 
+### D4 complete synthetic message
+
+Follow the [fixed message check](../REPRODUCE.md#fixed-message-reference). The optional second argument to the wrapper verifies the four original integer files without executing archived code. The published result uses the same effective values and one configuration. A successful replay reproduces the recorded difference between implementations. Do not count it as an independent trial or an ACK.
+
 For D4, distinguish the proposed value, the value approved by the gate, the value handed to the encoder, the decoded request and the independently observed effect. An observed maximum of 100 alone cannot identify the original input. A local rejection, pre-packing adjustment or missing transaction does not count as an acknowledged divergence. Keep live D4 open until those stages are independently evidenced.
 
 ### Single-UE D3 pilot

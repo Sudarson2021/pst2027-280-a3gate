@@ -10,7 +10,7 @@ Status refers to the delivered working copy and preparatory work. **Applied** me
 | E-G4 | Applied | Removed source's project/process notes. |
 | E-G5 | Open | Use results tense only after the applicable experiment passes evidence review. |
 | E-G6 | Drafted | Reference monitor, restricted adapter and four states are in use. Audit class/role terms against implementation. |
-| E-G7 | Open | Link each result to its exhibit, counts and uncertainty. |
+| E-G7 | Partial | The [replay guide](../REPRODUCE.md#what-this-checks) links checks, denominators and limitations. The D4 audit distinguishes proposals from distinct messages. Complete exhibit and uncertainty mapping across the remaining results. |
 | E-T1 | Applied provisionally | Supervisor option (a), review after R1–R5. |
 | E-AB1 | Open | Final ≤200-word abstract after results, one number per claim and anonymous artifact. |
 | E-AB2 | Applied | Deleted the design-plan caveat at the end of the old abstract. |
@@ -18,7 +18,7 @@ Status refers to the delivered working copy and preparatory work. **Applied** me
 | E-S1.2 | Applied | Third-person anonymous predecessor reference, followed by the extension. |
 | E-S1.3 | Applied | Deleted old prototype-name paragraph. |
 | E-S1.4 | Applied | Three gaps and both supervisor anchor sentences. |
-| E-S1.5 | Open | R1 motivating measurement with figure pointer. |
+| E-S1.5 | Partial | The introduction links the three benign ACKs and 48 → 10 → 26 → 48 PRB peaks to Fig. 2 and the [aligned run](../evidence/wp1/r1_benign_20261217.json). An independently observed acknowledged divergence remains open. |
 | E-S1.6 | Open | Four contributions once baseline count, R2/R3, R1/R4/R5 and R6 results exist. |
 | E-S2.1 | Applied | Scope moved to Background and Threat Model, prior work moved near end. |
 | E-S2.2 | Applied | Old predecessor/process notes removed. |

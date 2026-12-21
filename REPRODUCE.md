@@ -32,6 +32,7 @@ With dependencies already installed, run `python3 -IB experiments/reproduce_publ
 | [WP3](docs/wp3-release-audit.md) and [WP7](docs/wp7-mutation-plan.md) | Match the process handoff, recovery and implementation boundary reports byte for byte. Run the regression tests, including the paired cases and WP8 timing calculations. | Local synthetic decisions and archived timings. Fresh timing samples will vary. |
 | [D4 local](evidence/r1_d4_local_20261220.json) | Recreate 113 cases, reopen their databases and compare the report byte for byte. Five were reserved, 98 failed policy and ten failed schema checks. | No request left the local test. |
 | [D4 integer reference](#standalone-integer-reference) | Reconstruct the field audit manifest and compare quota widths by proposal and by distinct message. | Standard library for the archived comparison. Running the two primitive encoders is optional. |
+| [D4 fixed message](#fixed-message-reference) | Reconstruct the complete message for one synthetic tree and compare both archives by length and digest. | Retrospective, standard library only. No header, E2AP or radio execution. |
 
 ## Optional D4 helper replay
 
@@ -172,6 +173,35 @@ The two discarded duplicates contain three and two zero fields respectively. Eac
 ~~~
 
 Only the environment setup needs network access. If you have the original laptop length audit, pass that directory as a second argument to the wrapper to check all four private files. A new run has different timing and environment records.
+
+## Fixed message reference
+
+From the repository root, run the following with Python 3.12. No downloads, C++ compiler, ASN.1 libraries, radio services or lab files are needed.
+
+~~~bash
+python3 -IB experiments/r1_d4_message.py
+python3 -IB experiments/test_r1_d4_message.py -v
+~~~
+
+To retain the output, run `bash experiments/review_r1_d4_message.sh "$(mktemp -d)"`. The lab can append the original 21 December integer evidence directory to check the private manifest and all four files against the [replication record](evidence/r1_d4_integer_laptop_20261221.json). The public check reproduces the manifest digest from its recorded entries. It cannot authenticate private observations.
+
+**What the reference computes.** The [implementation](experiments/r1_d4_message.py) fixes the nested Format 1 tree from the [pinned helper](https://github.com/srsran/oran-sc-ric/blob/621ade26251f69a4ad079ba98bb708d8e5aeeb98/xApps/python/lib/e2sm_rc_module.py#L148-L172) and follows the [v5.00 schema](https://github.com/srsran/oran-sc-ric/blob/621ade26251f69a4ad079ba98bb708d8e5aeeb98/xApps/python/lib/asn1/e2sm-rc-v5.00.asn) at lines 52–73, 202, 241–298 and 861–884. Only parameter 12 varies. The minimum and dedicated ratios stay zero. The calculation takes the effective maximum alone and returns the length and SHA-256 digest of the complete E2SM-RC ControlMessage. It has no message template copied from either byte stream and calls none of the three codecs.
+
+| Part of this fixture | Reference rule from [X.691 (02/2021)](https://www.itu.int/rec/T-REC-X.691-202102-I/en) |
+|---|---|
+| Sequence and choice | Clauses 19 and 23. Root alternatives only, with presence bits for the optional fields used here. |
+| Collection counts | Clauses 11 and 20. Encode aligned 16-bit offsets from zero for the top list and from one for the nested lists. |
+| Parameter IDs | Clauses 11 and 13. The 1-based ID offsets fit in one octet. The constrained length uses two bits. |
+| Leaf contents | Clauses 11, 13 and 17. Use a short length and the fixed octets or the single signed octet for each quota. |
+
+**Development disclosure.** We had seen the archived results before writing the reference. In the first implementation the OCTET STRING choice index was 3. A comparison at 20% exposed the mistake. The pinned schema puts BIT STRING at index 3 and OCTET STRING at index 4, counting from zero. We corrected the index and retained a regression test for that case. The grid is a retrospective check with a separate implementation. It is neither a blind holdout nor an external conformance assessment.
+
+| Comparison against the [reference](evidence/r1_d4_message_20261221.json) | Asn1tools | OCUDU |
+|---|---:|---:|
+| All proposals | 103/103 | 0/103 |
+| Distinct messages | 101/101 | 0/101 |
+
+Each match requires the same length and digest. Every reference message is 79 octets. Each OCUDU message is already shorter at 76 or 77 octets. The earlier [field trace](#quota-integer-lengths) accounts for the length differences. The digests provide no new evidence of a semantic error. Both hosts recovered all original ratio triplets with OCUDU. The test does not cover the control header, E2AP, delivery, scheduler effect or other message trees.
 
 ## Bounded model and paper
 
