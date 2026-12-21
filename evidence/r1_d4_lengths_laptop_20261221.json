@@ -1,0 +1,26 @@
+{
+  "scope": "Laptop replication of the synthetic D4 field trace on the same proposals",
+  "provenance": "The terminal transcript reports a successful byte comparison. The four manifest entries were reconstructed from the transcript, wrapper output format and public report. Their manifest digest matches the reported digest. Private files were not uploaded.",
+  "commit": "161d6a9ac57617d838b49c8ec22542fd9e2cd1d4",
+  "utc": "2026-12-21T17:46:50Z",
+  "public_manifest_sha256": "3bdb6dffd608705af9f84c241fbe8563e8b9bf94452f4bf144bbcb553f23ef6d",
+  "native_manifest_sha256": "a6040d38b1d319d543033e8f9a0c689ce1a77ad24cd413fa9e107e86c85a91cb",
+  "native_files_checked_locally": 6,
+  "python": "3.12.3",
+  "packages": {"asn1tools":"0.167.0","bitstruct":"8.24.0","pyparsing":"3.3.4","pycrate":"0.8.1"},
+  "tests_passed": 7,
+  "reference": "evidence/r1_d4_lengths_20261221.json",
+  "pairs": 103,
+  "zero_fields": 208,
+  "positive_fields": 101,
+  "total_length_difference": 208,
+  "outside_segments_matched": 103,
+  "reported_manifest_sha256": "33863f3a5ee513806f281dbf85e93507676d794867690006c63c227dc25cbe53",
+  "reconstructed_entries": {
+    "environment.txt": "e6bcaed069b77bff5103599f9323143093c80878939c9d84363d5e000ab7e677",
+    "tests.txt": "1a6fab7c99dd42d31b01adb9a4feffa7be4ee24129250c8a3330ebdb65ed8e73",
+    "lengths.json": "1e1dcdd50efd4fc3532007fd84769bd07d3487e8b9e7ca50ed25cb3d78bdf6b2",
+    "summary.txt": "b5257f618af1091391783c38dc5aa28e15259bcf57820e38da69d6f6628e8d3b"
+  },
+  "live_D4": "OPEN"
+}

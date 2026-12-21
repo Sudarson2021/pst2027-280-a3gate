@@ -268,7 +268,9 @@ On both hosts, \texttt{pycrate} 0.8.1 compiled the same v5.00 schemas independen
 
 On both hosts, a standalone OCUDU codec recovered all three ratios in every case and reproduced the header bytes. It encoded the messages in 76 bytes for the two zero maxima and 77 bytes otherwise. Pycrate recovered all 103 original structures from these messages. In the same direction, \texttt{asn1tools} raised \texttt{ValueError} in every case.
 
-To locate the length difference, we traced the three quota integers in each message on the development host. We counted content octets separately from the length determinants~\cite{x691}. For each of 208 zero values, \texttt{asn1tools} emitted one content octet and OCUDU emitted none. Both emitted one for each of 101 positive values. All bytes outside these fields matched. This accounts for the two or three bytes per message on the same synthetic grid. The trace does not establish the cause of either exception, standards conformance or a live radio effect.
+Both hosts traced the length difference to the three quota integers. Across 103 proposals, \texttt{asn1tools} emitted one content octet for each of 208 zero values and OCUDU emitted none. Both emitted one octet for each of 101 positive values. All bytes outside these fields matched. Counting each distinct message once leaves 203 zero and 100 positive fields.
+
+The schema declares \texttt{valueInt} as an unconstrained integer. We used the shortest signed representation with a leading bit, counting the length determinant separately~\cite{x691}. This gives one content octet throughout $[0,100]$. The OCUDU output differed from this reference only at zero. In a separate development check, both Python encoders matched the reference for all 101 values and seven signed boundary controls as standalone integers. This comparison neither certifies the full message nor establishes the cause of the exceptions or a radio effect.
 
 \subsection{Paired admission pilot}
 We specified 24 cases to block and eight controls to allow before applying eight rules to the same inputs. We scored each decision against that specification, regardless of whether the rule used a capability. Table~\ref{tab:wp3-pairs} reports local decisions. The cases were deliberately selected and do not estimate population error rates.
@@ -499,7 +501,7 @@ arXiv:2605.02697v2, 2026.
 \bibitem{x691}
 ITU-T, \emph{Information technology---ASN.1 encoding rules:
 Specification of Packed Encoding Rules (PER)}, Recommendation X.691,
-Feb. 2021, clauses 11.4, 11.8 and 13.2.
+Feb. 2021, clauses 11.4, 11.8, 11.9 and 13.2.
 
 \end{thebibliography}
 

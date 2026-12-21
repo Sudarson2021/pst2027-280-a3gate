@@ -31,6 +31,7 @@ With dependencies already installed, run `python3 -IB experiments/reproduce_publ
 | [D2 paired analysis](evidence/r1_d2_attribution_laptop_20261220.json) | Rebuild the overlap using the published excluded and blocked pairs. Of 98 pairs, 95 qualified and were reserved, one qualified and was blocked, one was unknown and reserved, and one was unknown and blocked. | Reuses the two WP2 runs. This cannot establish a second writer. |
 | [WP3](docs/wp3-release-audit.md) and [WP7](docs/wp7-mutation-plan.md) | Match the process handoff, recovery and implementation boundary reports byte for byte. Run the regression tests, including the paired cases and WP8 timing calculations. | Local synthetic decisions and archived timings. Fresh timing samples will vary. |
 | [D4 local](evidence/r1_d4_local_20261220.json) | Recreate 113 cases, reopen their databases and compare the report byte for byte. Five were reserved, 98 failed policy and ten failed schema checks. | No request left the local test. |
+| [D4 integer reference](#standalone-integer-reference) | Reconstruct the field audit manifest and compare quota widths by proposal and by distinct message. | Standard library for the archived comparison. Running the two primitive encoders is optional. |
 
 ## Optional D4 helper replay
 
@@ -136,6 +137,41 @@ The script regenerates the fixed grid and checks both messages in each pair agai
 Across 103 pairs, 208 of the 309 ratio fields were zero. In these fields each encoder wrote a one-octet length determinant. Asn1tools followed it with one content octet and OCUDU with none. Each of the 101 positive values occupied one content octet on both paths. All four outside segments matched in every pair. The 208-octet difference counts proposals, including the two repeated message pairs. The grid contains 101 distinct inputs after mapping.
 
 [ITU-T X.691 (02/2021)](https://www.itu.int/rec/T-REC-X.691-202102-I/en), clauses 11.4, 11.8 and 13.2, describes the integer encoding and the length rules. This audit locates the observed differences. It does not certify conformance, establish the cause of either library exception or measure a radio effect.
+
+## Standalone integer reference
+
+Run the following from the repository root with Python 3.12. The first command needs only the standard library. It also runs within the public suite. Neither command requires a lab, OCUDU build, upstream checkout or private archive.
+
+~~~bash
+python3 -IB experiments/r1_d4_integer.py
+python3 -IB experiments/test_r1_d4_integer.py -v
+~~~
+
+The [laptop record](evidence/r1_d4_lengths_laptop_20261221.json) records the original commit and reported manifest hash. The four reconstructed entries reproduce that hash. The public replay checks the hashes of the archived reports and joins proposals in order. It groups by SHA-256 of the complete synthetic message separately for each encoder and verifies that both groupings agree. To regenerate the underlying traces, use the [field procedure](#quota-integer-lengths).
+
+| Counting unit | Messages | Ratio fields | Zero | Positive | Asn1tools widths matching reference | OCUDU widths matching reference |
+|---|---:|---:|---:|---:|---:|---:|
+| Original proposal | 103 | 309 | 208 | 101 | 309 | 101 |
+| Distinct message | 101 | 303 | 203 | 100 | 303 | 100 |
+
+The two discarded duplicates contain three and two zero fields respectively. Each row summarises the same grid. The ratios within a message share the same controls. These counts cannot estimate a population failure rate.
+
+**Reference calculation.** The pinned [v5.00 schema](https://github.com/srsran/oran-sc-ric/blob/621ade26251f69a4ad079ba98bb708d8e5aeeb98/xApps/python/lib/asn1/e2sm-rc-v5.00.asn#L241-L249) declares `valueInt INTEGER` without bounds. We apply [ITU-T X.691 (02/2021)](https://www.itu.int/rec/T-REC-X.691-202102-I/en), clauses 13.2.4 and 13.2.6(b), 11.8.3, 11.4 and 11.9.3.6. We interpret the leading bit in clause 11.4 as requiring a nonempty signed field. Our reference selects the smallest positive octet count n satisfying −2^(8n−1) ≤ value < 2^(8n−1). It writes that length in short form, followed by the signed contents. Zero therefore has a one-octet length determinant and one content octet. The archived width comparison uses the content count alone. The reference covers short lengths only.
+
+**Optional fresh encoding.** This separate check compares the complete standalone INTEGER encodings from asn1tools and pycrate to the arithmetic reference. It uses no E2SM-RC message. The [development report](evidence/r1_d4_integer_20261221.json) records all 101 effective values and seven additional controls (−129, −128, −1, 127, 128, 255 and 256). The extra values test sign boundaries and are never supplied as quotas. Success here leaves the pycrate full-message encoding error and asn1tools reverse decoding error unchanged.
+
+~~~bash
+(
+  set -euo pipefail
+  work=$(mktemp -d)
+  python3.12 -m venv "$work/venv"
+  export D4_PYTHON="$work/venv/bin/python"
+  "$D4_PYTHON" -m pip install -r experiments/d4-decode-requirements.txt
+  bash experiments/review_r1_d4_integer.sh "$work"
+)
+~~~
+
+Only the environment setup needs network access. If you have the original laptop length audit, pass that directory as a second argument to the wrapper to check all four private files. A new run has different timing and environment records.
 
 ## Bounded model and paper
 
