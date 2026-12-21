@@ -445,6 +445,16 @@ For each request frame compare the SHA-256 of each contiguous eight-octet window
 
 The scheduled inputs are in range. The helper maps both 100 and 101 to 100 in the separate synthetic test. A byte match for 100 cannot identify the original proposal by itself. This comparison introduces no out-of-range lab trial. Live D4 stays open.
 
+The [laptop comparison](../evidence/r1_control_frames_20261221.json) found both spans in 50/50, 50/50 and 2/2 requests respectively. None of the 102 paired ACK frames contained either reference. Run 1 attempt 34 remains UNKNOWN for the effect review.
+
+### Archived control fields
+
+Use the original laptop and a Python environment with `experiments/d4-decode-requirements.txt` installed. Set `D4_PYTHON` to its Python executable and run `bash experiments/review_r1_control_fields.sh`. The wrapper runs the [public decoder examples](../REPRODUCE.md#archived-control-fields) and reads the earlier five files, captures, schedules and local pinned xApp sources. It writes a new private directory. No running UE, elevated access, radio operation or packet transmission is required.
+
+First verify the earlier frame manifest, all five entries and the reconstructed report. Reuse the same TShark joins and all 102 pairs. Extract one complete SCTP DATA payload per selected frame using the link, IP and chunk lengths, independently of the earlier byte search. Stop on fragmentation, multiple DATA chunks or unsupported layouts. Decode the E2AP request and ACK with pycrate 0.8.1, require no trailing bits and check procedure 4, function 3, requestor and instance IDs. Check the pilot requestor within each original association. Require unique IE IDs and extract the request header and message from IEs 22 and 23. Neither field may be present in the ACK.
+
+Check both field digests, decode the v5.00 service model with asn1tools 0.167.0 and require identical re-encodings of the two service model values. Check the Format 1 header, Style 2, Action 6, F1AP ID 0 and parameters 11, 12 and 13 against zero, the scheduled maximum and zero. Retain the three groups. Require equality with the previous screen and all 102 pairs for a complete report. Stop and inspect any unresolved case privately. A decoder or layout mismatch alone cannot establish a failed control. A match cannot establish authority, initial proposal, policy continuity or radio effect.
+
 ### D3 delivery and context
 
 The [timing audit](../evidence/r1_d3_timing_20261219.json) reproduced both final bins with zero source packets. As a follow-up, use the free terminal on the original laptop. The comparison uses the pilot and timing archives only. It requires no live session and sends no traffic.

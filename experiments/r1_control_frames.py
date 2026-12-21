@@ -78,7 +78,7 @@ def classify(request, ack, target, refs):
     return "BOTH_MATCH" if msg[0][1]==target else "OTHER_REFERENCE"
 
 
-def compare(path, pairs, refs):
+def compare(path, pairs, refs, visit=None, group=None):
     wanted={}
     for frames, times, quota in pairs:
         check(len(frames)==len(times)==2 and frames[0]<frames[1] and times[0]<=times[1] and
@@ -90,6 +90,8 @@ def compare(path, pairs, refs):
     rows=[]
     for i,((req,ack),_,target) in enumerate(pairs,1):
         rows.append([i,target,classify(data[req],data[ack],target,refs)])
+    if visit is not None:
+        visit(group,path,pairs,data)
     return rows
 
 
@@ -111,7 +113,7 @@ def wp_pairs(frames, results):
     return pairs
 
 
-def audit(base):
+def audit(base, visit=None):
     refs=references()
     second=json.loads((wp.EVIDENCE/RUNS[1][1]).read_bytes())
     groups={}
@@ -129,7 +131,7 @@ def audit(base):
             check(pilot.digest(path)==entry((run/"capture/capture.sha256").read_bytes(),"e2.pcap"),
                   "Unbound WP2 capture")
             fields=m.controls(m.decode(path,tmp/(key+".tsv")))
-            groups[key]=compare(path,wp_pairs(fields,results),refs)
+            groups[key]=compare(path,wp_pairs(fields,results),refs,visit,key)
         root=base/"r1-d3-live-uC9ZvD"
         ref=read("d3_pilot_20261219")
         manifest(root,"pilot.sha256",ref["pilot_manifest_sha256"])
@@ -143,7 +145,7 @@ def audit(base):
         for label,target in (("cap",20),("restore",100)):
             e=events[label]
             pairs.append((e["frames"],[e["request_ns"],e["ack_ns"]],target))
-        groups["pilot"]=compare(root/"e2.pcap",pairs,refs)
+        groups["pilot"]=compare(root/"e2.pcap",pairs,refs,visit,"pilot")
     return groups
 
 

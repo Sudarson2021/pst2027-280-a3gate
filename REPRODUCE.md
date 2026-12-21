@@ -243,6 +243,18 @@ Run `python3 -IB experiments/r1_d3_archive_record.py` for the [laptop audit](evi
 
 Run `python3 -IB experiments/r1_control_frames.py` to check the fixed D4 reference grid and `python3 -IB experiments/test_r1_control_frames.py -v` for synthetic frame and manifest tests. These commands require no private data. The [laptop procedure](docs/experiment-runbook.md#archived-control-frame-comparison) uses the earlier captures with TShark and does not require a running UE. Keep the already reviewed ACK and scheduler outcomes separate from the byte comparison.
 
+The [operator record](evidence/r1_control_frames_20261221.json) reports a match for every scheduled row. Run `python3 -IB experiments/r1_control_fields.py` to reconstruct the earlier report from those totals and both schedules, compare its digest with the reconstruction and check the 99/1/0 WP2 split. This is a consistency check. The file hashes for the reconstruction are derived from the transcript. Only the laptop procedure compares them against the original private manifest. Neither the public report nor the synthetic tests replay private traffic.
+
+## Archived control fields
+
+Run `python3 -IB experiments/test_r1_control_fields.py -v` for the metadata, transport layout and field selection checks. To exercise both codecs on synthetic examples, follow [optional D4 setup](#optional-d4-codec-replay) with `experiments/d4-decode-requirements.txt` in place of `experiments/d4-requirements.txt`. In that subshell run
+
+~~~bash
+"$D4_PYTHON" -IB experiments/test_r1_control_fields.py --example "$work/lib"
+~~~
+
+This exercises five scheduled values on Ethernet and both Linux cooked layouts using synthetic data in memory. Three additional controls test trailing bytes, a different quota and a different requestor. A separate synthetic test uses temporary pcap records for the full 50 + 50 + 2 schedule with simulated joins. The [lab procedure](docs/experiment-runbook.md#archived-control-fields) checks the same decoder on the original pairs. Its outcome is pending.
+
 ## Bounded model and paper
 
 Run `bash experiments/wp7/reproduce.sh "$(mktemp -d)"` separately with Java, curl and Python 3. It downloads a checksum-pinned TLC jar unless TLA_JAR points to an existing copy. Compare search counts, depth and witnesses as described in the [model notes](docs/wp7-bounded-pilot.md). The full bounded search visited 2,112 distinct states. Its guarantees apply within the model bounds.

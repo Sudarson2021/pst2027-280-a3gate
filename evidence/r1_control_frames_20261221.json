@@ -1,0 +1,49 @@
+{
+  "scope": "Retrospective byte occurrence in previously joined request and ACK frames. No new traffic.",
+  "provenance": "Operator transcript and reconstructed report based on the published schedules. The local manifest includes additional TShark environment lines. Check the original five files on the laptop.",
+  "commit": "4b7cb81781cfdf931e32558d9c6612da9cf2f858",
+  "utc": "2026-12-21T23:37:00Z",
+  "python": "3.12.3",
+  "tshark": "4.4.0",
+  "public_manifest_sha256": "61bc15e70f7af037c95c661815ef83d19734c4c85f638751aec5854426bb49fc",
+  "reported_manifest_sha256": "db4558a7c5c8300c0de9a1e351095e05c354819006e5bb4754ea979ccee07e8e",
+  "reconstructed_entries": {
+    "tests.txt": "60871cf80ed4501c9c0dbd53b01c1eaba2b02694fe6b20aba6593b6800221f1b",
+    "previous.txt": "8f0e4c39e63f7594a7873ea59f5747bf814d961df8e5059f7513dde032d5b4bd",
+    "report.json": "c1cd2722b86f7654f6aa8790de838bccfd20d70d34c5a35b56f0d837f256a090",
+    "summary.txt": "4ebce66f9e475fe0f57474c7fd297c35909868198ce64f1956e0d1571faceffc"
+  },
+  "prior_audit_sha256": "71f0ee16cf123b63cead0edca71f05c22a009fbe8905a6bf54c8600131d99fd4",
+  "tests_passed": 13,
+  "reference_octets": {
+    "header": 8,
+    "message": 79
+  },
+  "both_match": {
+    "run1": 50,
+    "run2": 50,
+    "pilot": 2
+  },
+  "matched_requests": 102,
+  "paired_acks_with_any_reference": 0,
+  "counts_by_scheduled_pct": {
+    "20": 21,
+    "35": 20,
+    "50": 20,
+    "75": 20,
+    "100": 21
+  },
+  "wp2_review": {
+    "VERIFIED": 99,
+    "UNKNOWN": 1,
+    "DIVERGED": 0
+  },
+  "unknown_included": {
+    "run": 1,
+    "attempt": 34,
+    "maximum_pct": 100
+  },
+  "original_d3": "INCONCLUSIVE",
+  "live_d4": "OPEN",
+  "limits": "A frame hit does not identify ASN.1 field boundaries, the original proposal, writer authority or the scheduler effect. Repeated frames share five scheduled values."
+}
