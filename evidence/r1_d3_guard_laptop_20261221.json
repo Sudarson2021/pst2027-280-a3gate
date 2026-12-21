@@ -1,0 +1,49 @@
+{
+  "scope": "One retrospective replay of the December 19 restart archive. Overlapping windows share observations. No additional trial.",
+  "provenance": "Operator transcript. Reconstructed file hashes reproduce the reported manifest digest. Raw evidence remains private.",
+  "commit": "74f124c0b8f80e3b99fba4ea7cc46642b74c34d5",
+  "utc": "2026-12-21T18:08:32Z",
+  "python": "3.12.3",
+  "tests_passed": 9,
+  "public_manifest_sha256": "69607395b6b79218337313922d59c8872b8031967ba879bcc76420dfefebbeec",
+  "pilot_manifest_sha256": "82371f753aebae7edb967f5e3fcfafd0addc8e1ed4a57a0de3c40363a595cc6e",
+  "d4_message_manifest_sha256": "8114c5fe24060f127a8a683b16c9f0f3364314ebb437d7fa323458dba1e75db1",
+  "d4_files_matched": 4,
+  "reported_manifest_sha256": "dc4b9bd0a1af0a8ca95271b21e8aa29c08434a0e374d4ad421613a123aee9226",
+  "result": {
+    "fixed_windows_reproduced": 3,
+    "empty_tail_bins": 35,
+    "diagnostic_source_counts": [
+      0,
+      0
+    ],
+    "diagnostic": "BLOCK",
+    "final_source_counts": [
+      0,
+      0
+    ],
+    "final_ue_counts": [
+      61,
+      62
+    ],
+    "final_band": "UNKNOWN",
+    "overlapping_windows": {
+      "windows": 170,
+      "guard_pass": 135,
+      "guard_pass_then_low": 134,
+      "guard_pass_then_other": 0,
+      "guard_pass_then_unknown": 1,
+      "guard_block_then_low": 0,
+      "empty_source_both": 34,
+      "empty_but_ue_and_low_peaks": 34
+    }
+  },
+  "decision": "INCONCLUSIVE",
+  "scope_continuity": "UNESTABLISHED",
+  "reconstructed_entries": {
+    "environment.txt": "a0a53789e5562e8fd915464baa7cc29f312bdb68c6d31830ef4612df1a68d54b",
+    "tests.txt": "9074a322511f3030944b2e2ce72b1b61cc33b6ddf46cfdbf3ca92c60814dbc28",
+    "guard.json": "f225f45af21a4de633ed0924d605f2ddaa54fc2cd93608305d6c903c9c968bf5",
+    "summary.txt": "819c07d01d92afd0d5e909f0bf86a2ec9ea05ce189dce7ac78d8a0b60c041d49"
+  }
+}

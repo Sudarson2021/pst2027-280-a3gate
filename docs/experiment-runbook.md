@@ -362,7 +362,23 @@ Keep the original three pre-restart windows fixed. For a diagnostic ending at ti
 
 For the exploratory sweep, step back from the true stop in 100 ms increments and include each pair whose final observation starts at least 50 ms after the cap ACK. These overlapping pairs share packets. The diagnostic and final windows overlap for 150 ms, so their agreement is descriptive. The report counts cases where both final source bins were empty yet the DU slots, low peaks and UE delivery alone would look adequate. It also counts preliminary passes followed by UNKNOWN. Never move the actual stop marker to an earlier qualifying interval.
 
-**Proposed rehearsal only.** Before considering any disruptive repeat, use an approved load-only rehearsal with a virtual stop, no control writer and no process shutdown. Plan 45 s of traffic, a virtual marker at 35 s from first source observation and at least 5 s of nominal reserve. At the old elapsed time the arithmetic margin would be 11.456 s. This does not predict actual traffic duration. Record packet availability, processing delay and both final bins. Treat stale or incomplete measurements as UNKNOWN. A new session requires an explicit decision on whether the old policy still applies. Numeric ID reuse cannot establish that. Keep the earlier pilot unchanged.
+The [archived replay](../evidence/r1_d3_guard_laptop_20261221.json) returned BLOCK for the actual stop. Among 170 overlapping windows, 135 passed provisionally and one of those ended UNKNOWN. All 34 windows with zero source packets in both final bins still showed low peaks, sufficient slots and UE delivery. Keep the original UNKNOWN and the unresolved policy scope across UE contexts.
+
+### D3 virtual marker rehearsal
+
+This optional step runs on the dedicated single-UE ZeroMQ bench only. Keep the replacement UE terminal open. Leave other traffic and control writers idle. From the free terminal, supply the original private guard replay directory as `$guard` and run the following command as the lab user.
+
+~~~bash
+bash experiments/run_r1_d3_rehearsal.sh --load-only "$guard"
+~~~
+
+The wrapper checks the original pilot and guard archives. It requires the pilot boot, replacement processes and gNB log, pinned executables and configs, live associations and five fresh tunnel replies with matching grants. It uses sudo for local identity checks, namespace access, tunnel pings and bounded traffic/captures. A changed or released session stops the rehearsal before load. Preserve the preflight output and review the session separately. Do not relax the checks or start a second UE. The script issues no quota or restart. It does not monitor E2 for other writers.
+
+Use one reverse UDP flow at 35 Mbit/s with 1,200-byte payloads for 45 s on port 5210. Captures run for 60 s. T is exactly 35 s after the first matching source packet timestamp. The source reader polls the flushed capture file, consumes complete records only and waits for the first observed packet timestamp at or beyond T−50 ms. This later packet indicates availability and is excluded from the counts. The previous two 100 ms bins must each contain at least 313 datagrams. The observer must compute those counts before T. The report separates the offset from cutoff to observation, the time to compute the counts and the remaining margin to T. This measures one local file reader. It excludes logging the decision, dispatch and radio response.
+
+Require clean capture and traffic exits, no kernel capture drops and agreement of early counts with the closed capture. The baseline at [4,000,4,200) ms after the first source packet and final [T−200,T) each require two bins with at least 50 populated slots, 47–49 peak PRBs, positive UE delivery and at least 30 Mbit/s at the source. Require UE capture coverage across both windows. To test the planned five-second reserve, require the source span to reach T+5 s and at least 313 datagrams in each of those 50 consecutive 100 ms bins. This extra check applies only to the rehearsal. No earlier or later window may replace a failed one.
+
+Record REHEARSAL_MATCH only when all checks pass. Otherwise retain INCONCLUSIVE or the preflight/collection error with the private manifest. Keep raw captures, logs and timestamps local. Even a match gives no evidence about cap persistence or the applicability of a policy after a restart.
 
 ### D3 delivery and context
 
