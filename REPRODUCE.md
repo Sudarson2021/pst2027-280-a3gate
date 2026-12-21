@@ -219,6 +219,12 @@ Run `python3 -IB experiments/test_r1_d3_rehearsal.py -v` for synthetic packet, d
 
 The [rehearsal preflight](evidence/r1_d3_preflight_20261221.json) ended before the tunnel probe and produced no latency sample. Run `python3 -IB experiments/r1_d3_session.py` to verify the public record against the pilot and guard summaries. Run `python3 -IB experiments/test_r1_d3_session.py -v` for offline tests of historical releases, changed sessions, partial observations and file integrity. Only the laptop can validate the private stop files with `python3 -IB experiments/r1_d3_session.py --check-stop`. The [optional tunnel check](docs/experiment-runbook.md#d3-session-review) is separate from public reproduction.
 
+## Released session diagnostic
+
+Run `python3 -IB experiments/r1_d3_recover.py` to reconstruct the [session manifest](evidence/r1_d3_session_20261221.json) from the four reported file hashes, check the serialised diagnostic and verify its link to the stopped rehearsal. The hashes were reconstructed from the operator transcript. This checks consistency with the reported digest. Only the original laptop can check the private files themselves.
+
+Run `python3 -IB experiments/test_r1_d3_recover.py -v` for offline tests of changed identity, renewed delivery, stop ordering, timeout handling and replacement session checks. Both commands leave the radio untouched. The [lab recovery](docs/experiment-runbook.md#d3-recovery-of-the-released-lab-pair) requires explicit invocation.
+
 ## Bounded model and paper
 
 Run `bash experiments/wp7/reproduce.sh "$(mktemp -d)"` separately with Java, curl and Python 3. It downloads a checksum-pinned TLC jar unless TLA_JAR points to an existing copy. Compare search counts, depth and witnesses as described in the [model notes](docs/wp7-bounded-pilot.md). The full bounded search visited 2,112 distinct states. Its guarantees apply within the model bounds.

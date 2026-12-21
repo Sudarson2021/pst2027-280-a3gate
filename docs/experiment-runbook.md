@@ -379,6 +379,24 @@ On the original ZeroMQ bench leave the radio terminal open. Use the free termina
 
 No outcome authorises reuse of the original session for a new trial. Keep the original console and all archives intact. A newly established session needs independent checks of its association, mapping, load baseline and policy scope.
 
+### D3 recovery of the released lab pair
+
+The [corrected probe](../evidence/r1_d3_session_20261221.json) at revision `661116e` recorded RELEASE_WITHOUT_DELIVERY. Both routes were present. The evidence does not identify the cause of release.
+
+On the dedicated single-UE ZeroMQ bench only, keep the existing UE terminal open and leave other writers and traffic generators idle. In the free terminal, from the repository root as the lab user, run once.
+
+~~~bash
+bash experiments/recover_r1_d3.sh --recover-released-pair
+~~~
+
+This step uses sudo. It checks the private pilot, stopped rehearsal and diagnostic files against their manifests. It verifies the boot, services, binaries, configurations, process identities and gNB log. It repeats the five tunnel pings. Changed evidence or renewed delivery blocks shutdown. Only a matching release permits SIGINT to the recorded srsUE followed by the gNB. Each has a 30 s timeout. There is no forced kill or automatic retry. The old terminal may return to its prompt.
+
+The wrapper preserves the previous gNB log, waits 65 s for the old association and captures E2 setup for 25 s while starting the gNB. It checks the peer, setup order and RC function 3 acceptance before starting the replacement UE. Confirmation requires a new process pair, matching UE context, live associations, five replies and fresh grants.
+
+Keep the new terminal open after `D3 RECOVERY CONFIRMED`. Retain the private `r1-d3-recovery-*` directory and `recovery.sha256`. The manifest includes a snapshot of the UE console. The growing console logs and preserved gNB log stay separate. If recovery stops, keep the output and any `partial.sha256` for review. Earlier shutdown or startup steps may already have taken effect. Inspect the remaining state before any further action.
+
+Recovery sends no quota request and starts no throughput load. A new attachment cannot establish the policy scope of the previous one. Preserve the stopped rehearsal and use a fresh session binding for any future load check.
+
 ### D3 virtual marker rehearsal
 
 The procedure below documents the original attempt. Do not repeat it against the released session. This optional step runs on the dedicated single-UE ZeroMQ bench only. Keep the replacement UE terminal open. Leave other traffic and control writers idle. From the free terminal, supply the original private guard replay directory as `$guard` and run the following command as the lab user.

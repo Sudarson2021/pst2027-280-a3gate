@@ -1,0 +1,55 @@
+{
+  "scope": "Single diagnostic of the released replacement session before recovery. No rehearsal load, quota change or restart.",
+  "provenance": "Operator transcript. The four file hashes were reconstructed from the run output and reproduce the reported manifest digest. Original files remain private.",
+  "commit": "661116ee2c591995fb4dbc0e7b3b5db7f145061e",
+  "utc": "2026-12-21T23:01:05Z",
+  "python": "3.12.3",
+  "public_manifest_sha256": "0072bbf003b8f12c9d1b6716973a1c59ad3845fbe302b5630c4841a3364c8ddc",
+  "stopped_rehearsal_manifest_sha256": "cff14799f06739525b03b26ccfb29c97aeecf43940e141b1c53b27f8bef329bc",
+  "reported_manifest_sha256": "0bd9645376cbba91fad2a0dcc2630ada0126dfb534db9f852e42b2b35eab8e38",
+  "tests_passed": 15,
+  "transmitted": 5,
+  "core_route_confirmed": true,
+  "ue_route_confirmed": true,
+  "report": {
+    "before": {
+      "same_boot": true,
+      "gnb": "MATCH",
+      "srsue": "MATCH",
+      "same_log": true,
+      "console": {
+        "releases": 1,
+        "latest": "release"
+      },
+      "gnb_tail": "release"
+    },
+    "outcome": "RELEASE_WITHOUT_DELIVERY",
+    "probe": {
+      "outcome": "RELEASE_WITHOUT_DELIVERY",
+      "replies": 0,
+      "fresh_grant_lines": 0,
+      "fresh_log_bytes": 0,
+      "prior_context": "release",
+      "new_context": "unseen"
+    },
+    "after": {
+      "same_boot": true,
+      "gnb": "MATCH",
+      "srsue": "MATCH",
+      "same_log": true,
+      "console": {
+        "releases": 1,
+        "latest": "release"
+      },
+      "gnb_tail": "release"
+    }
+  },
+  "release_cause": "UNDETERMINED",
+  "original_d3": "INCONCLUSIVE",
+  "reconstructed_entries": {
+    "environment.txt": "dada314b50d9f851615b9737d00f360d7b5a699b4aeabdd0c059ee732fd90ed4",
+    "tests.txt": "69514679be8ff2b2187185d8030300d7cd37bd433a962ac28d8c58e7e12fd83d",
+    "session.json": "804a59ec1196d86681b907766eb47dd49d00e6116a6e741d12861d7cdaf3e770",
+    "summary.txt": "959d19541ef026e5d8927720beb70d074f6d89c4a91538bb2ecd9110c2496322"
+  }
+}
