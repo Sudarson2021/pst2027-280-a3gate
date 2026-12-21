@@ -399,13 +399,15 @@ Recovery sends no quota request and starts no throughput load. A new attachment 
 
 ### D3 virtual marker rehearsal
 
-The procedure below documents the original attempt. Do not repeat it against the released session. This optional step runs on the dedicated single-UE ZeroMQ bench only. Keep the replacement UE terminal open. Leave other traffic and control writers idle. From the free terminal, supply the original private guard replay directory as `$guard` and run the following command as the lab user.
+The [first attempt](../evidence/r1_d3_preflight_20261221.json) stopped before load. The [recovery](../evidence/r1_d3_recovery_20261221.json) at `c845f2e` subsequently established a new attachment. The old command is retired. Leave the replacement UE running in its own terminal. Use the free terminal on the same dedicated single-UE ZeroMQ bench as the lab user. Keep other traffic generators and control writers idle. Run once from the repository root.
 
 ~~~bash
-bash experiments/run_r1_d3_rehearsal.sh --load-only "$guard"
+bash experiments/run_r1_d3_rehearsal.sh --recovered-load-only
 ~~~
 
-The wrapper checks the original pilot and guard archives. It requires the pilot boot, replacement processes and gNB log, pinned executables and configs, live associations and five fresh tunnel replies with matching grants. It uses sudo for local identity checks, namespace access, tunnel pings and bounded traffic/captures. A changed or released session stops the rehearsal before load. Preserve the preflight output and review the session separately. Do not relax the checks or start a second UE. The script issues no quota or restart. It does not monitor E2 for other writers.
+The wrapper checks the original pilot and guard archives. It uses sudo for process identity checks, namespace access, tunnel pings and bounded traffic and captures. Before load it verifies the recovery manifest and all 12 listed files, including the release recheck, setup capture, replacement process record, console snapshot and delivery report. It checks the current boot, services, radio identities, configured files, log inode, UE mapping and associations against the recovered session. A fresh probe must return five replies with matching grants. Changed identity, release or incomplete delivery stops the run before load. Save the output and inspect the session separately if it stops. The script starts no quota writer and restarts no services. It does not monitor E2 for other writers.
+
+A fresh private directory keeps this attempt separate. After binding, `binding.json` records the recovery commit, manifest digest, setup digest and frame numbers. The timing and scoring rules below are unchanged. Preserve the evidence directory and `rehearsal.sha256` even for an inconclusive result.
 
 Use one reverse UDP flow at 35 Mbit/s with 1,200-byte payloads for 45 s on port 5210. Captures run for 60 s. T is exactly 35 s after the first matching source packet timestamp. The source reader polls the flushed capture file, consumes complete records only and waits for the first observed packet timestamp at or beyond T−50 ms. This later packet indicates availability and is excluded from the counts. The previous two 100 ms bins must each contain at least 313 datagrams. The observer must compute those counts before T. The report separates the offset from cutoff to observation, the time to compute the counts and the remaining margin to T. This measures one local file reader. It excludes logging the decision, dispatch and radio response.
 

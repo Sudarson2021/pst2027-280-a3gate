@@ -1,0 +1,28 @@
+{
+  "scope": "One recovery on the dedicated single-UE bench. Separate from the original D3 trial and the stopped rehearsal.",
+  "provenance": "Operator transcript on 21 December 2026. Private files and raw captures remain on the laptop.",
+  "commit": "c845f2e1abad9ce9fb688c7758f729341814d7e6",
+  "public_manifest_sha256": "f0019e4f7de6df1719d53ed3f146c89e812602be3ef72f745b7b05fdf96059b8",
+  "session_manifest_sha256": "0bd9645376cbba91fad2a0dcc2630ada0126dfb534db9f852e42b2b35eab8e38",
+  "reported_manifest_sha256": "6638676d31ae144bf9c269e3fbc275d878e2a1393f605b80f2fef56b559d9724",
+  "setup_sha256": "5964838ba8ee3b24e2dd54b632374364192e51fcf0327f4eb1e5ebd32d105abf",
+  "offline_tests_passed": 12,
+  "before": {"outcome": "RELEASE_WITHOUT_DELIVERY", "transmitted": 5, "replies": 0},
+  "setup_frames": [8, 10],
+  "accepted_rc_function": 3,
+  "after_transmitted": 5,
+  "after": {
+    "fresh_grant_lines": 10,
+    "fresh_log_bytes": 73728,
+    "new_context": "unseen",
+    "outcome": "DELIVERY_OBSERVED",
+    "prior_context": "setup",
+    "replies": 5
+  },
+  "rtt_ms": {"minimum": 23.089, "average": 27.977, "maximum": 34.213, "mdev": 4.799},
+  "quota_requests": 0,
+  "load_started": false,
+  "scope_continuity": "UNESTABLISHED",
+  "release_cause": "UNDETERMINED",
+  "original_d3": "INCONCLUSIVE"
+}

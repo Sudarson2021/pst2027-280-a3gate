@@ -123,7 +123,8 @@ class Rehearsal(unittest.TestCase):
 
     def test_released_ue_stops_at_probe(self):
         pair = [("10","22")]
-        with tempfile.TemporaryDirectory() as d, patch.object(runner,"PILOT",Path(d)), \
+        with tempfile.TemporaryDirectory() as d, patch.object(runner.attachment,"RECOVERED",Path(d)), \
+                patch.object(runner.attachment,"verify_lab",return_value=(runner.attachment.public(),[],"2")), \
                 patch.object(runner.ue,"identities",return_value=pair), \
                 patch.object(runner.lab,"verify_files"), patch.object(runner.lab,"Pilot") as session, \
                 patch.object(runner.lab.m.e2,"inspect_setup"), patch.object(runner.ue,"run",return_value="2"), \
@@ -136,7 +137,8 @@ class Rehearsal(unittest.TestCase):
             launch.assert_not_called()
 
     def test_session_mismatch_stops_before_load(self):
-        with tempfile.TemporaryDirectory() as d, patch.object(runner,"PILOT",Path(d)), \
+        with tempfile.TemporaryDirectory() as d, patch.object(runner.attachment,"RECOVERED",Path(d)), \
+                patch.object(runner.attachment,"verify_lab",return_value=(runner.attachment.public(),[],"2")), \
                 patch.object(runner.ue,"identities",return_value=[("10","22")]), \
                 patch.object(runner.lab,"verify_files") as verify:
             (Path(d)/"events.json").write_text('{"new_pair":[["10","21"]]}')

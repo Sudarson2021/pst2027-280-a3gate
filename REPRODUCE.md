@@ -225,6 +225,10 @@ Run `python3 -IB experiments/r1_d3_recover.py` to reconstruct the [session manif
 
 Run `python3 -IB experiments/test_r1_d3_recover.py -v` for offline tests of changed identity, renewed delivery, stop ordering, timeout handling and replacement session checks. Both commands leave the radio untouched. The [lab recovery](docs/experiment-runbook.md#d3-recovery-of-the-released-lab-pair) requires explicit invocation.
 
+Run `python3 -IB experiments/r1_d3_attachment.py` to check the [recovery summary](evidence/r1_d3_recovery_20261221.json) against the prior session record. The laptop reported zero replies before shutdown and five replies with ten fresh grant lines after reattachment. The recovery manifest digest and setup capture digest are operator-reported. Public checks cannot authenticate the private files or establish current connectivity.
+
+Run `python3 -IB experiments/test_r1_d3_attachment.py -v` for temporary-file and simulated session tests. The [load-only procedure](docs/experiment-runbook.md#d3-virtual-marker-rehearsal) checks all twelve recovery files on the laptop. It is excluded from public reproduction. The original rehearsal code and its stopped preflight remain available at `9bcb3d7`.
+
 ## Bounded model and paper
 
 Run `bash experiments/wp7/reproduce.sh "$(mktemp -d)"` separately with Java, curl and Python 3. It downloads a checksum-pinned TLC jar unless TLA_JAR points to an existing copy. Compare search counts, depth and witnesses as described in the [model notes](docs/wp7-bounded-pilot.md). The full bounded search visited 2,112 distinct states. Its guarantees apply within the model bounds.

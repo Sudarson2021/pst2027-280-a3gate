@@ -1,4 +1,4 @@
-"""Single 45 s load on the original D3 replacement UE. No quota, E2 send or restart."""
+"""Single 45 s load on the verified recovered UE. No quota, E2 send or restart."""
 import json
 import os
 from pathlib import Path
@@ -8,10 +8,10 @@ import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import r1_d3_rehearsal as test
+import r1_d3_attachment as attachment
 import r1_d3_pilot as lab
 from r1_recovery_checks import require, ue
 
-PILOT = lab.BASE/"r1-d3-live-uC9ZvD"
 PORT = 5210
 
 
@@ -23,19 +23,23 @@ def save(path, record):
 
 
 def preflight(out):
+    root = attachment.RECOVERED
+    ref, setup, core = attachment.verify_lab(root)
     pair = [list(x) for x in ue.identities()]
-    require(pair == json.loads((PILOT/"events.json").read_bytes())["new_pair"],
-            "Session changed since the pilot. Review the current lab before loading.")
+    require(pair == json.loads((root/"events.json").read_bytes())["new_pair"],
+            "Session changed since recovery. No load authorised.")
     lab.verify_files()
     session = lab.Pilot(out, test.g.w)
-    session.core = ue.run(["docker","inspect","--format","{{.State.Pid}}","open5gs_5gc"])
-    require(session.core.isdecimal() and int(session.core)>1, "Core unavailable")
-    session.new_setup = lab.m.e2.inspect_setup(PILOT/"setup.pcap")
-    session.bind(PILOT)
+    session.core, session.new_setup = core, setup
+    session.bind(root)
     require([list(x) for x in session.pair] == pair, "Identity changed")
+    save(out/"binding.json", dict(recovery_manifest_sha256=ref["reported_manifest_sha256"],
+                                  setup_sha256=ref["setup_sha256"], setup_frames=ref["setup_frames"],
+                                  recovery_commit=ref["commit"]))
     report = ue.probe()
     save(out/"probe.json", report)
-    require(report["outcome"] == "DELIVERY_OBSERVED", "Delivery not confirmed")
+    require(report["outcome"] == "DELIVERY_OBSERVED" and report["replies"]==5 and
+            report["fresh_grant_lines"]>0 and report["new_context"]=="unseen", "Delivery not confirmed")
     session.guard()
     return session
 
@@ -103,7 +107,7 @@ def measure(out, session, started):
 
 
 if __name__=="__main__":
-    if os.geteuid()==0 or len(sys.argv)!=3 or sys.argv[1]!="--load-only":
+    if os.geteuid()==0 or len(sys.argv)!=3 or sys.argv[1]!="--recovered-load-only":
         sys.exit("Use the load-only wrapper as the lab user.")
     root = Path(sys.argv[2]).resolve()
     require(root.parent==lab.BASE and root.name.startswith("r1-d3-rehearsal-"), "Output folder")

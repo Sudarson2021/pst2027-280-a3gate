@@ -4,11 +4,11 @@ set -euo pipefail
 umask 077
 export LC_ALL=C DOCKER_HOST=unix:///var/run/docker.sock
 unset DOCKER_CONTEXT
-[[ $EUID != 0 && $# == 2 && "$1" == --load-only ]] ||
-  { echo 'Use --load-only and the private guard archive as the normal lab user.'; exit 1; }
-guard=$(realpath "$2")
+[[ $EUID != 0 && $# == 1 && "$1" == --recovered-load-only ]] ||
+  { echo 'Use --recovered-load-only as the normal lab user.'; exit 1; }
 cd "$(dirname "$0")/.."
 base="$HOME/Downloads/ric-graded-assurance/evidence"
+guard="$base/r1-d3-guard-WZombg"
 pilot="$base/r1-d3-live-uC9ZvD"
 sha256sum --quiet -c SHA256SUMS
 python3 -IB experiments/r1_d3_rehearsal.py --guard "$guard"
@@ -35,8 +35,12 @@ echo "Private evidence: $out"
   tshark --version
 } >"$out/environment.txt" 2>&1
 head -3 "$out/environment.txt"
-python3 -IB experiments/test_r1_d3_rehearsal.py -v 2>&1 | tee "$out/tests.txt"
-echo '=== D3 LOAD-ONLY REHEARSAL ==='
+{
+  python3 -IB experiments/test_r1_d3_attachment.py -v &&
+  python3 -IB experiments/test_r1_d3_rehearsal.py -v
+} >"$out/tests.txt" 2>&1 || { cat "$out/tests.txt"; exit 1; }
+cat "$out/tests.txt"
+echo '=== D3 RECOVERED LOAD-ONLY REHEARSAL ==='
 result=0
 run() {
   if [[ "$(sed -n '2p' "$pilot/environment.txt")" != "$(cat /proc/sys/kernel/random/boot_id)" ]]; then
@@ -44,7 +48,7 @@ run() {
     return 1
   fi
   sudo -v || return 1
-  python3 -IBu experiments/collect_r1_d3_rehearsal.py --load-only "$out" || return $?
+  python3 -IBu experiments/collect_r1_d3_rehearsal.py --recovered-load-only "$out" || return $?
 }
 run 2>&1 | tee "$out/summary.txt" || result=$?
 if [[ $result == 0 || $result == 2 ]] && [[ -f "$out/result.json" ]]; then
