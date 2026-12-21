@@ -399,6 +399,8 @@ Recovery sends no quota request and starts no throughput load. A new attachment 
 
 ### D3 virtual marker rehearsal
 
+**Historical procedure.** The [recovered rehearsal](../evidence/r1_d3_rehearsal_20261221.json) is complete. Use the [archive audit](#d3-rehearsal-audit-and-ue-scope) below for review. Do not repeat the load to reproduce a timing sample.
+
 The [first attempt](../evidence/r1_d3_preflight_20261221.json) stopped before load. The [recovery](../evidence/r1_d3_recovery_20261221.json) at `c845f2e` subsequently established a new attachment. The old command is retired. Leave the replacement UE running in its own terminal. Use the free terminal on the same dedicated single-UE ZeroMQ bench as the lab user. Keep other traffic generators and control writers idle. Run once from the repository root.
 
 ~~~bash
@@ -414,6 +416,22 @@ Use one reverse UDP flow at 35 Mbit/s with 1,200-byte payloads for 45 s on port 
 Require clean capture and traffic exits, no kernel capture drops and agreement of early counts with the closed capture. The baseline at [4,000,4,200) ms after the first source packet and final [T−200,T) each require two bins with at least 50 populated slots, 47–49 peak PRBs, positive UE delivery and at least 30 Mbit/s at the source. Require UE capture coverage across both windows. To test the planned five-second reserve, require the source span to reach T+5 s and at least 313 datagrams in each of those 50 consecutive 100 ms bins. This extra check applies only to the rehearsal. No earlier or later window may replace a failed one.
 
 Record REHEARSAL_MATCH only when all checks pass. Otherwise retain INCONCLUSIVE or the preflight/collection error with the private manifest. Keep raw captures, logs and timestamps local. Even a match gives no evidence about cap persistence or the applicability of a policy after a restart.
+
+### D3 rehearsal audit and UE scope
+
+On the original laptop run `bash experiments/audit_r1_d3_rehearsal.sh`. This reads archived files only. It writes a new private report and `audit.sha256`. The two early bins span [−250,−50) ms relative to the marker. The two final bins span [−200,0) ms. Their intersection is 150 ms. Count [−250,0) in five separate 50 ms bins. The last bin was outside the provisional decision. Retain it regardless of demand. The reported minimum in the next 50 consecutive 100 ms bins is 361 packets, or 34.656 Mbit/s of payload. A 313-packet threshold corresponds to the first whole packet count reaching 30 Mbit/s.
+
+The [12 source hashes](../experiments/r1_d3_lifetime.json) identify the following static trace at [OCUDU revision 050a2bb](https://gitlab.com/ocudu/ocudu/-/tree/050a2bb72e1d794cd60570d809987c1fcda3e54b). File names refer to the unique paths in the hash record. Line numbers are inclusive.
+
+| Question | File and lines | Observation |
+|---|---|---|
+| Which object receives the request? | `e2sm_rc_control_action_du_executor.cpp` 225–231 and `du_ue_ric_configuration_procedure.cpp` 37–53, 77–102 | The executor translates the CU identifier. The DU resolves a UE and sets grant limits in its scheduler request. |
+| Where does the limit apply? | `ue_configuration.cpp` 692–695, 868–872, `ue_configuration.h` 122, 234 and `grant_params_selector.cpp` 216–220 | The scheduler updates the UE cell's allocation configuration when supplied. The grant selector intersects the PDSCH interval with other limits. |
+| What does creation request? | `ue_creation_procedure.cpp` 225–229, `scheduler_configuration_helpers.cpp` 65–106, `ocudu_scheduler_adapter.cpp` 14–22 | The helper constructs a scheduler request without setting the optional resource allocation field. The adapter passes the request configuration onward. |
+| Is a prior cap copied in this path? | `sched_config_manager.cpp` 183–190, `du_cell_group_config_pool.cpp` 132–147, `ue_configuration.cpp` 799–806, 849–853, 868–872 and `scheduler_configurator.h` 56–61, 80–86 | Creation constructs a new configuration from the creation request. The default PDSCH interval runs from zero to MAX_NOF_PRBS. That bound does not predict a particular observed peak. |
+| What happens on normal deletion? | `ue_deletion_procedure.cpp` 42–54 and `sched_config_manager.cpp` 291–299 | The deletion path removes the UE and clears the scheduler entry. A process restart need not execute this path. |
+
+The reviewed path supplies no evidence of automatic transfer of a previous per-UE cap. Other components could reapply policy. Static inspection cannot prove that any particular path ran or settle a policy contract. Record a new attachment as a separate observation unless there is an explicit cross-attachment obligation, a verified identity mapping and evidence of the controls in between. Reused identifiers and a 48-PRB peak alone cannot establish divergence. The original pre-stop bins still lack source demand.
 
 ### D3 delivery and context
 

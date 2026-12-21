@@ -1,0 +1,114 @@
+{
+  "scope": "One load-only rehearsal on the recovered UE. No quota request or radio restart by the collector.",
+  "provenance": "Operator transcript. Observer timestamps relative to the virtual marker. Four JSON digests reconstructed from printed values in collector order. Raw files remain private.",
+  "commit": "4f994d65a12bef565fc9ed428dc9b19a5cc2cf2e",
+  "utc": "2026-12-21T23:18:33Z",
+  "python": "3.12.3",
+  "public_manifest_sha256": "87ba3ada6df7f77edf217c76148398dcf180a7e0ca64d2edd96608d9447b7892",
+  "reported_manifest_sha256": "23684f304fc0605f6f0fc92f2abb9ffa2edc83a8cfc6c5bbac31633811a26574",
+  "reconstructed_file_sha256": {
+    "binding.json": "3ed3939e4ff3ba1eac8722185259671ea9349eb9f0de38c1199c302db629a32b",
+    "probe.json": "65bccd2c2030d1b70ee14f2ec8ac2c8f612ff476f4655c5b90aa3d4d24f7a0e0",
+    "observer.json": "467d377fb4a336acfcb771effaa9b4908a1b5204bd5affb003e752d2e109cf58",
+    "result.json": "4b93848f83123c00c72e023a3fd4e7e97d0558f74aabb4d094d8cc647263227d"
+  },
+  "binding": {
+    "recovery_manifest_sha256": "6638676d31ae144bf9c269e3fbc275d878e2a1393f605b80f2fef56b559d9724",
+    "setup_sha256": "5964838ba8ee3b24e2dd54b632374364192e51fcf0327f4eb1e5ebd32d105abf",
+    "setup_frames": [
+      8,
+      10
+    ],
+    "recovery_commit": "c845f2e1abad9ce9fb688c7758f729341814d7e6"
+  },
+  "offline_tests_passed": [
+    11,
+    16
+  ],
+  "probe": {
+    "outcome": "DELIVERY_OBSERVED",
+    "replies": 5,
+    "fresh_grant_lines": 10,
+    "fresh_log_bytes": 73728,
+    "prior_context": "unseen",
+    "new_context": "unseen"
+  },
+  "nominal_load_mbps": 35,
+  "nominal_duration_s": 45,
+  "marker_after_first_source_s": 35,
+  "iperf_exit": [
+    0,
+    0
+  ],
+  "result": {
+    "observer": {
+      "marker_ns": 0,
+      "cutoff_ns": -50000000,
+      "observed_through_ns": -49048000,
+      "cutoff_covered": true,
+      "source_counts": [
+        365,
+        365
+      ],
+      "observation_offset_ms": 1.202878,
+      "work_ms": 0.041592,
+      "margin_ms": 48.75553,
+      "finished_ns": -48755530,
+      "provisional": "PASS"
+    },
+    "archived_early_counts": [
+      365,
+      365
+    ],
+    "baseline": {
+      "band": "REFERENCE_BAND",
+      "bins": [
+        [
+          93,
+          48,
+          35.04,
+          25.344
+        ],
+        [
+          90,
+          48,
+          34.944,
+          25.344
+        ]
+      ]
+    },
+    "final": {
+      "band": "REFERENCE_BAND",
+      "bins": [
+        [
+          95,
+          48,
+          34.944,
+          27.168
+        ],
+        [
+          94,
+          48,
+          35.04,
+          26.4
+        ]
+      ]
+    },
+    "source_after_marker_ms": 10013.954,
+    "reserve_100ms_bins": 50,
+    "minimum_reserve_count": 361,
+    "checks": {
+      "timely": true,
+      "early_demand": true,
+      "counts_agree": true,
+      "baseline": true,
+      "final": true,
+      "delivery_span": true,
+      "reserve_span": true,
+      "reserve_demand": true
+    },
+    "outcome": "REHEARSAL_MATCH"
+  },
+  "original_d3": "INCONCLUSIVE",
+  "scope_continuity": "UNESTABLISHED"
+}
