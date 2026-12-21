@@ -84,6 +84,34 @@ No private data is needed. If you hold the original 20 December laptop archive, 
 
 The [script](experiments/r1_d4_decode.py) checks each header and message against the earlier report by length and SHA-256. Pycrate independently compiles the two pinned schemas. The script compares complete structures and all three ratios, then checks that the decoder consumed every bit. Expect 103 matches, one distinct header and 101 distinct messages. In a separate exploratory check at 20%, pycrate 0.8.1 raised `IndexError` when asked to re-encode the message. A matching report reproduces that limitation. If a result differs, preserve the output for review. The default public suite tests the report and comparison logic without running the optional codecs.
 
+## Standalone OCUDU codec
+
+This optional comparison requires a Linux C++17 compiler, the pinned OCUDU source including its bundled external headers, the five upstream files used above and a Python environment with both codecs. The development host used GCC 14.2.0 and Python 3.12.16. Use a trusted checkout of OCUDU revision `050a2bb72e1d794cd60570d809987c1fcda3e54b`. The script checks the digests of 11 translation units and five ASN.1 headers. Those checks do not cover every transitive dependency.
+
+To reproduce, use the [codec setup](#optional-d4-codec-replay) with `experiments/d4-decode-requirements.txt` in place of `experiments/d4-requirements.txt`. Insert these commands inside the same subshell after the downloads and before the closing parenthesis. If the exact OCUDU checkout is available, pass its path in place of `"$work/ocudu"` and skip the Git commands.
+
+~~~bash
+git clone --no-checkout https://gitlab.com/ocudu/ocudu.git "$work/ocudu"
+git -C "$work/ocudu" checkout --detach 050a2bb72e1d794cd60570d809987c1fcda3e54b
+bash experiments/review_r1_d4_native.sh "$work/lib" "$work/ocudu" "$work"
+~~~
+
+The lab can append its original second-decoder evidence directory as the fourth argument. This checks the original files against the [laptop manifest reconstruction](evidence/r1_d4_decode_laptop_20261220.json). The default path needs no private evidence. The wrapper builds a standalone binary in a fresh evidence directory. It never starts the gNB, the UE or a controller.
+
+The harness regenerates the 103 fixed input cases, checks each header and message against the first codec reference and passes only those synthetic bytes to OCUDU. It checks consumption, the native header fields and three decoded quota parameters, then compares the re-encoded bytes. For the reverse direction, it checks full pycrate structures and consumption and records the asn1tools result separately. An isolated interpreter also attempts pycrate encoding of the original 20% dictionary with no previous decode.
+
+| Check on the development host | Recorded result |
+|---|---|
+| OCUDU inputs | One constant header, 101 distinct messages, 103 proposals |
+| OCUDU decoded ratios | All 103 triplets agreed |
+| OCUDU re-encoding | 103 matching headers, zero matching message byte strings |
+| OCUDU message lengths | 76 bytes for proposals −1 and 0, 77 for the other 101 |
+| Pycrate reading OCUDU output | 103 full structure matches |
+| Asn1tools reading OCUDU output | 103 ValueError outcomes |
+| Fresh pycrate encoder, 20% only | IndexError |
+
+A [matching report](evidence/r1_d4_native_20261220.json) reproduces the recorded discrepancies. This test cannot decide which encoding conforms to the standard or how the deployed radio handles a request. Preserve any unexpected result and the recorded environment. The default public test suite checks the archived counts and comparison logic without compiling OCUDU.
+
 ## Bounded model and paper
 
 Run `bash experiments/wp7/reproduce.sh "$(mktemp -d)"` separately with Java, curl and Python 3. It downloads a checksum-pinned TLC jar unless TLA_JAR points to an existing copy. Compare search counts, depth and witnesses as described in the [model notes](docs/wp7-bounded-pilot.md). The full bounded search visited 2,112 distinct states. Its guarantees apply within the model bounds.

@@ -1,0 +1,45 @@
+{
+  "provenance": "Researcher-supplied laptop transcript. Manifest reconstructed using the displayed environment, test list and duration, public reference and reported summary. Raw laptop files stay private.",
+  "commit": "b9efacbe4af85724de660872ba012992094b34f0",
+  "utc": "2026-12-20T14:08:59Z",
+  "python": "3.12.3",
+  "packages": {
+    "asn1tools": "0.167.0",
+    "bitstruct": "8.24.0",
+    "pyparsing": "3.3.4",
+    "pycrate": "0.8.1"
+  },
+  "public_manifest_sha256": "264c84559d619fb6f1162c81a133038c20fca7742e8fe9c5a6616065977886d8",
+  "previous_codec_files_verified_on_laptop": 4,
+  "tests_passed": 8,
+  "test_duration_seconds": 0.006,
+  "report": "r1_d4_decode_20261220.json",
+  "report_byte_match": true,
+  "reconstructed_entries": {
+    "environment.txt": "561a6d4108f562f325cabfec1bb305b8166336bb789d0b1e1d882a3904d33c80",
+    "tests.txt": "b94cbe42984ac70dbb5088607e0754bb3ef1c8e82d502bfbc0efe46623b5f6be",
+    "decode.json": "787dd281207c6350f3e2bc5035e8cde3aadfa34763a1410b532481534c870311",
+    "summary.txt": "49442a5acbf32ce61a395683855df3296c2f207ddd14ad071b054f75091aec6e"
+  },
+  "reported_manifest_sha256": "1969068647abc666017f312e2595e5e0291bd122f21e5d2c3802629fd1c3925a",
+  "header_matches": 103,
+  "distinct_headers": 1,
+  "message_matches": 103,
+  "distinct_messages": 101,
+  "equal_message_groups": [
+    [
+      -1,
+      0
+    ],
+    [
+      100,
+      101
+    ]
+  ],
+  "trailing_bits": 0,
+  "separate_reencode_probe": {
+    "proposed_max": 20,
+    "result": "INDEX_ERROR"
+  },
+  "scope": "Same synthetic inputs on a second host. One-way decoding agreement. No radio trial."
+}

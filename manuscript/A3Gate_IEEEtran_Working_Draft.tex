@@ -264,7 +264,9 @@ Both hosts tested the Style~2, Action~6 helper on the same 103 integer maxima wi
 
 Both hosts reproduced the same aligned PER round trip with \texttt{asn1tools} 0.167.0. The 103 proposals produced 101 distinct 79-byte E2SM-RC messages. Each pair $(-1,0)$ and $(100,101)$ produced identical bytes because the helper had already mapped the inputs to the same value. An audit must retain the original proposal alongside the effective quota.
 
-On the development host, \texttt{pycrate} 0.8.1 compiled the same two v5.00 schemas independently. It consumed every bit and matched the full decoded structure for all 103 messages and the shared header. In a separate check, its attempt to re-encode the 20\% message raised \texttt{IndexError}. These results establish decoding agreement in one direction on this input set. No E2 request was sent and no radio effect was measured.
+On both hosts, \texttt{pycrate} 0.8.1 compiled the same v5.00 schemas independently. It consumed every bit and matched the decoded structures for all 103 messages and the shared header. Its separate attempt to re-encode the 20\% message raised \texttt{IndexError} on both hosts. A fresh encoder given the helper dictionary on the development host also raised this error.
+
+A standalone OCUDU codec on the development host recovered all three ratios in every case. It reproduced the header bytes but encoded the messages in 76 bytes for the two zero maxima and 77 bytes otherwise. Pycrate recovered all 103 original structures from these messages. In the same direction, \texttt{asn1tools} raised \texttt{ValueError} in every case. Agreement on decoded quotas thus depended on the codec pair and direction. These comparisons reuse one synthetic grid. They establish neither standards conformance nor a live radio effect.
 
 \subsection{Paired admission pilot}
 We specified 24 cases to block and eight controls to allow before applying eight rules to the same inputs. We scored each decision against that specification, regardless of whether the rule used a capability. Table~\ref{tab:wp3-pairs} reports local decisions. The cases were deliberately selected and do not estimate population error rates.

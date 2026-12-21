@@ -459,6 +459,10 @@ The [development report](../evidence/r1_d4_codec_20261220.json) contains a diges
 
 See the [public procedure](../REPRODUCE.md#second-asn1-decoder). Pycrate compiles the same schema text independently. Check both full consumption and structural agreement, including the fixed header, and retain the original maximum in every row. The [development result](../evidence/r1_d4_decode_20261220.json) covers asn1tools encoding followed by pycrate decoding only. The separate 20% re-encoding probe raised `IndexError`. Its outcome is recorded after all decode checks. Reproducing this exception confirms the report, while successful re-encoding would require a new comparison. Neither outcome establishes DU behaviour.
 
+### D4 standalone OCUDU codec
+
+The [second-host report](../evidence/r1_d4_decode_laptop_20261220.json) repeats the one-way result. Use the [OCUDU procedure](../REPRODUCE.md#standalone-ocudu-codec) to assess the reverse direction offline. Compare decoded parameter IDs 11, 12 and 13 separately from byte equality. Re-decode the OCUDU output with each Python implementation. Retain any error as an outcome separate from a decoded value mismatch. The [development results](../evidence/r1_d4_native_20261220.json) include the proposal, decoded maximum, output length, equality flag, asn1tools outcome and native digest per case. No E2AP request or DU process takes part.
+
 For D4, distinguish the proposed value, the value approved by the gate, the value handed to the encoder, the decoded request and the independently observed effect. An observed maximum of 100 alone cannot identify the original input. A local rejection, pre-packing adjustment or missing transaction does not count as an acknowledged divergence. Keep live D4 open until those stages are independently evidenced.
 
 ### Single-UE D3 pilot
