@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import r1_d3_session as d
@@ -101,6 +101,67 @@ class Session(unittest.TestCase):
     def test_missing_gnb_event(self):
         self.info["gnb_tail"]="unseen"
         self.assertEqual(self.assess(),"INCONCLUSIVE")
+
+
+class SessionFiles(unittest.TestCase):
+    """Run the real snapshot reader against temporary logs and synthetic process metadata."""
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = root = Path(temp.name)
+        self.log = root/"gnb.log"
+        self.log.write_text("UEContextSetupResponse\nUEContextReleaseCommand\n")
+        (root/"gnb.inode").write_text(str(self.log.stat().st_ino))
+        (root/"environment.txt").write_text("time\nmock-boot\n")
+        (root/"srsue.log").write_text("RRC Connected\nReceived RRC Release\n")
+        (root/"events.json").write_text('{"new_pair":[["10","111"],["20","222"]]}')
+        boot = root/"proc/sys/kernel/random/boot_id"
+        boot.parent.mkdir(parents=True)
+        boot.write_text("mock-boot\n")
+        for pid,start in (("10","111"), ("20","222")):
+            path = root/"proc"/pid/"stat"
+            path.parent.mkdir()
+            path.write_text(pid+" (test process) S "+"0 "*18+start)
+        def pgrep(args, **kwargs):
+            self.assertEqual(args[:2],["pgrep","-x"])
+            return Mock(returncode=0,stdout={"gnb":"10","srsue":"20"}[args[2]])
+        self.enterContext(patch.object(d.subprocess,"run",side_effect=pgrep))
+        self.enterContext(patch.object(d,"Path",side_effect=lambda p,*xs:root/p.lstrip("/")/Path(*xs)))
+        self.enterContext(patch.object(d.ue,"LOG",self.log))
+
+    def test_real_log_through_review(self):
+        probe = dict(outcome="RELEASE_WITHOUT_DELIVERY",prior_context="release",
+                     new_context="unseen",fresh_grant_lines=0,fresh_log_bytes=0,replies=0)
+        with patch.object(d,"identity",return_value="stable"), patch.object(d.ue,"probe",return_value=probe) as ping:
+            report = d.review(self.root)
+        ping.assert_called_once_with()
+        self.assertEqual(report["before"]["gnb_tail"],"release")
+        self.assertEqual(report["after"],report["before"])
+        self.assertEqual(report["outcome"],"RELEASE_WITHOUT_DELIVERY")
+
+    def test_real_log_tail_is_bounded(self):
+        with patch.object(d.ue,"LIMIT",8):
+            self.assertEqual(d.snapshot(self.root)["gnb_tail"],"unseen")
+
+    def test_replaced_between_stat_and_open(self):
+        def rotate(path, mode, **kwargs):
+            self.log.rename(self.root/"original.log")
+            self.log.write_text("UEContextSetupResponse")
+            return open(path, mode, **kwargs)
+        with patch.object(d,"open",side_effect=rotate,create=True), patch.object(d.ue,"probe") as ping:
+            with self.assertRaisesRegex(ValueError,"Unexpected log"):
+                d.review(self.root)
+            ping.assert_not_called()
+
+    def test_symlink_or_rotated_log_skips_probe(self):
+        old = self.log.rename(self.root/"old.log")
+        self.log.symlink_to(old)
+        with patch.object(d.ue,"probe") as ping:
+            self.assertEqual(d.review(self.root)["outcome"],"SESSION_CHANGED")
+            self.log.unlink()
+            self.log.write_text("UEContextSetupResponse")
+            self.assertEqual(d.review(self.root)["outcome"],"SESSION_CHANGED")
+            ping.assert_not_called()
 
 
 if __name__=="__main__":

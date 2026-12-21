@@ -79,14 +79,15 @@ def snapshot(folder):
             if current == start:
                 info[name] = "MATCH"
     log = ue.LOG
-    info["same_log"] = (log.is_file() and not log.is_symlink() and
-                        str(log.stat().st_ino)==(folder/"gnb.inode").read_text().strip())
+    expected_inode = int((folder/"gnb.inode").read_text())
+    info["same_log"] = log.is_file() and not log.is_symlink() and log.stat().st_ino == expected_inode
     info["console"] = console_history((folder/"srsue.log").read_text(errors="replace"))
     info["gnb_tail"] = "unavailable"
     if info["same_log"]:
-        with log.open("rb",opener=lambda p,f:os.open(p,f|os.O_NOFOLLOW)) as stream:
+        with open(log, "rb", opener=lambda path, flags: os.open(path, flags | os.O_NOFOLLOW | os.O_NONBLOCK)) as stream:
             st = os.fstat(stream.fileno())
-            require(stat.S_ISREG(st.st_mode) and os.path.samestat(st,log.lstat()),"Unexpected log")
+            require(stat.S_ISREG(st.st_mode) and st.st_ino == expected_inode and
+                    os.path.samestat(st, log.lstat()), "Unexpected log")
             stream.seek(max(0, st.st_size-ue.LIMIT))
             info["gnb_tail"] = ue.context(stream.read(ue.LIMIT).decode(errors="replace"))
     return info
