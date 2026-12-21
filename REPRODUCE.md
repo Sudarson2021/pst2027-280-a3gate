@@ -217,6 +217,8 @@ Run `python3 -IB experiments/r1_d3_rehearsal.py` to verify the [reported replay]
 
 Run `python3 -IB experiments/test_r1_d3_rehearsal.py -v` for synthetic packet, deadline, session and scoring controls. The [lab procedure](docs/experiment-runbook.md#d3-virtual-marker-rehearsal) is separate and never starts during public reproduction. With a completed private rehearsal, check `(cd "$out" && sha256sum -c rehearsal.sha256)` and run `python3 -IB experiments/r1_d3_rehearsal.py --replay "$out"` from the repository. This reuses the saved in-process timing record and repeats the final scoring. Offline replay cannot reproduce the original observation latency.
 
+The [rehearsal preflight](evidence/r1_d3_preflight_20261221.json) ended before the tunnel probe and produced no latency sample. Run `python3 -IB experiments/r1_d3_session.py` to verify the public record against the pilot and guard summaries. Run `python3 -IB experiments/test_r1_d3_session.py -v` for offline tests of historical releases, changed sessions, partial observations and file integrity. Only the laptop can validate the private stop files with `python3 -IB experiments/r1_d3_session.py --check-stop`. The [optional tunnel check](docs/experiment-runbook.md#d3-session-review) is separate from public reproduction.
+
 ## Bounded model and paper
 
 Run `bash experiments/wp7/reproduce.sh "$(mktemp -d)"` separately with Java, curl and Python 3. It downloads a checksum-pinned TLC jar unless TLA_JAR points to an existing copy. Compare search counts, depth and witnesses as described in the [model notes](docs/wp7-bounded-pilot.md). The full bounded search visited 2,112 distinct states. Its guarantees apply within the model bounds.

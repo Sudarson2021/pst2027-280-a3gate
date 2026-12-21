@@ -364,9 +364,24 @@ For the exploratory sweep, step back from the true stop in 100 ms increments and
 
 The [archived replay](../evidence/r1_d3_guard_laptop_20261221.json) returned BLOCK for the actual stop. Among 170 overlapping windows, 135 passed provisionally and one of those ended UNKNOWN. All 34 windows with zero source packets in both final bins still showed low peaks, sufficient slots and UE delivery. Keep the original UNKNOWN and the unresolved policy scope across UE contexts.
 
+### D3 session review
+
+The [recorded preflight](../evidence/r1_d3_preflight_20261221.json) stopped in the session guard. This check searches the whole original UE console for a release. It runs before the five-ping delivery test. A later successful attachment could coexist with an earlier release in that file.
+
+On the original ZeroMQ bench leave the radio terminal open. Use the free terminal for `bash experiments/check_r1_d3_session.sh --probe`. The wrapper checks the stopped rehearsal manifest and all four files, verifies the pilot archive and records the result in a new private directory. It requires the original host boot, replacement PIDs and process start times, gNB log inode, pinned executables and configurations, and the Open5GS and UE routes. It uses sudo for process and namespace checks and at most five ICMP requests through the lab UE. There is no iperf load, quota request, process shutdown or service restart.
+
+| Outcome | Interpretation |
+|---|---|
+| SESSION_CHANGED | The recorded session could not be matched throughout the review. Inspect the binding before further work. |
+| RELEASE_WITHOUT_DELIVERY | Both logs support release. There were zero replies, zero fresh matching grants and no gNB log growth during the probe. No cause is inferred. |
+| DELIVERY_OBSERVED_REVIEW_BINDING | Five replies and fresh grants corroborate current delivery. A past release still prevents reuse of the original binding. |
+| CONTEXT_CHANGED or INCONCLUSIVE | Keep the report and review changed, incomplete or conflicting evidence. |
+
+No outcome authorises reuse of the original session for a new trial. Keep the original console and all archives intact. A newly established session needs independent checks of its association, mapping, load baseline and policy scope.
+
 ### D3 virtual marker rehearsal
 
-This optional step runs on the dedicated single-UE ZeroMQ bench only. Keep the replacement UE terminal open. Leave other traffic and control writers idle. From the free terminal, supply the original private guard replay directory as `$guard` and run the following command as the lab user.
+The procedure below documents the original attempt. Do not repeat it against the released session. This optional step runs on the dedicated single-UE ZeroMQ bench only. Keep the replacement UE terminal open. Leave other traffic and control writers idle. From the free terminal, supply the original private guard replay directory as `$guard` and run the following command as the lab user.
 
 ~~~bash
 bash experiments/run_r1_d3_rehearsal.sh --load-only "$guard"
