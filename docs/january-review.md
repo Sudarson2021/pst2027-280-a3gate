@@ -54,6 +54,19 @@ Run 2 command 16 reduced the maximum from 100% to 75%. The [five 50 ms slices](.
 
 Across 46 decreases, the laptop reported zero first-slice peaks above the new band in the first 50 ms. Neither start yielded a sustained overshoot candidate. The two windows share 150 ms per command, so this is one paired comparison. Keep the frozen rule as the primary result. The timing comparison cannot establish when the scheduler applied a command or which wait would be optimal on another bench. [Review procedure](experiment-runbook.md#d5-observation-start)
 
+## Would the next reservation change?
+
+The [laptop check](../evidence/r1_d5_review_laptop_20261222.json) matched all five original D5 files. The [offline comparison](../evidence/wp3_guard_decisions_20261222.json) then used each run's 49 adjacent command pairs, with the same approval and later observation in both conditions. We changed only when the initial observation began. The later observation always ended 50 ms before the next request.
+
+| Initial observation | Run 1 reserved | Run 2 reserved | Total | Blocked next commands |
+|---|---:|---:|---:|---|
+| At ACK | 48/49 | 47/49 | 95/98 | Run 1 #35, run 2 #17 and #32 |
+| ACK + 50 ms | 48/49 | 48/49 | 96/98 | Run 1 #35, run 2 #32 |
+
+Run 2 command 17 proposed restoring 100% after the 75% cap. The later observation met the criteria in both conditions. With an immediate start, command 16 had left the target UNKNOWN. The monitor requires explicit recovery before another ordinary reservation. This blocked the proposed restoration in the replay. The direct writer had actually issued command 17 on the bench.
+
+The public calculation reconstructs the later labels from the published counts and the one identified sparse refresh. [The original-laptop check](experiment-runbook.md#observation-timing-and-the-next-reservation) compares all 98 labels with archived bins. Each pair starts with a fresh ledger. The comparison cannot predict what would have happened after a withheld command or measure live availability.
+
 ## Record for each future observation
 
 Preserve the following in the private record and publish a redacted summary with checksums.

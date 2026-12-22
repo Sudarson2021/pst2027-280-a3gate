@@ -495,6 +495,17 @@ Run `bash experiments/review_r1_d5_guard.sh` on the original laptop. This offlin
 4. Print changes in reason by position. For each of 23 decreases per run, flag any first-slice peak more than one PRB above the new reference as a descriptive observation only. A single high peak cannot distinguish a transient from timing uncertainty. For a cap below 100%, two qualified bins both above the band yield a candidate for review. No candidate automatically establishes divergence.
 5. Re-read the table separately and compare the summaries. Preserve the original frozen results. These windows overlap by 150 ms and share the same commands. This comparison adds no trials, measures no online decision time and cannot close G2.
 
+### Observation timing and the next reservation
+
+Run `bash experiments/review_wp3_guard_decisions.sh` in the original laptop checkout. This offline check requires the existing D5 and WP3 exports and Python with cryptography. It reads the two archives and writes a fresh private directory. No service, radio session, new packet capture or elevated privileges are needed.
+
+1. Compare the five D5 files and four WP3 read-back files with their pinned manifests. Keep both schedules separate. Pair previous commands 1 to 49 with commands 2 to 50 in each run.
+2. Score the previous action at both D5 starts. Keep the refresh window fixed at 250 to 50 ms before the next request. The earlier 50 ms wait and the later 50 ms processing allowance refer to different events.
+3. Use the same synthetic approval per pair in separate ledgers. Only an initially VERIFIED state may adopt the later observation without explicit recovery. The 200 ms lease has 150 ms remaining at the logical reservation tick. The reported per-run minimum gap is used solely to check interval separation.
+4. Recompute each private refresh label from its two bins and check the run, order, quotas, prior frozen verdict, refresh reason and originally recorded decision. Verify the new report against the [public reference](../evidence/wp3_guard_decisions_20261222.json). Retain the private CSV locally.
+
+An ordinary reservation for a proposed restoration is distinct from explicit trusted recovery. The replay holds each recorded pair fixed, even if a different decision could have changed later radio observations. It cannot establish live blocking, G2 divergence or online timing.
+
 ### D3 delivery and context
 
 The [timing audit](../evidence/r1_d3_timing_20261219.json) reproduced both final bins with zero source packets. As a follow-up, use the free terminal on the original laptop. The comparison uses the pilot and timing archives only. It requires no live session and sends no traffic.

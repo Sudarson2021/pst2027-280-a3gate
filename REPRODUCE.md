@@ -293,6 +293,14 @@ Run `python3 -IB experiments/r1_d5_guard.py` to reconstruct the writer receipt a
 
 The [laptop procedure](docs/experiment-runbook.md#d5-observation-start) derives five 50 ms slices for each command. To run the original comparison directly, use `python3 -IB experiments/r1_d5_guard.py --table evidence/r1_d5_guard_20261222/bins.csv`. Only the original archives can corroborate the raw observations. D3 is excluded.
 
+### Observation timing and the next reservation
+
+Run `python3 -IB experiments/wp3_guard_decisions.py` with the same Python and cryptography environment as the public suite. The script reads the [D5 data](evidence/r1_d5_guard_20261222/) checked against the [laptop review](evidence/r1_d5_review_laptop_20261222.json). It runs the existing monitor in 196 temporary SQLite databases and checks the [98 paired rows](evidence/wp3_guard_decisions_20261222.json) byte for byte. The synthetic signing keys are temporary and excluded from the report.
+
+Each row starts with the previous command number. Its successor is the proposed command. The two initial labels use the windows starting at ACK and ACK + 50 ms. The [WP3 summary](evidence/wp3_readback_laptop_20261219.json) identifies all 49 run 1 refreshes as VERIFIED and the only UNKNOWN refresh in run 2 as the one after command 31. This determines all labels without reconstructing any underlying packet counts.
+
+Run `python3 -IB experiments/test_wp3_guard_decisions.py -v` for the regression checks. One changes the later outcome and checks that it cannot influence the preceding decision. The [private comparison](docs/experiment-runbook.md#observation-timing-and-the-next-reservation) additionally reads the previously recorded WP3 bins and decisions. This is a comparison of local reservation logic on the same inputs. It adds no independent radio trials.
+
 ## Bounded model and paper
 
 Run `bash experiments/wp7/reproduce.sh "$(mktemp -d)"` separately with Java, curl and Python 3. It downloads a checksum-pinned TLC jar unless TLA_JAR points to an existing copy. Compare search counts, depth and witnesses as described in the [model notes](docs/wp7-bounded-pilot.md). The full bounded search visited 2,112 distinct states. Its guarantees apply within the model bounds.

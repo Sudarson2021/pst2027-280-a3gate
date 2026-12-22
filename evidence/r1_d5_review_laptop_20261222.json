@@ -1,0 +1,20 @@
+{
+  "source": "Original laptop terminal transcript supplied by the operator. This is a repeat comparison of the same archives.",
+  "commit": "5285169c7d066b99d4b04355b633364b084e38d7",
+  "public_manifest_sha256": "7d56c22bf5fb74d155f8e030d39a50be00bd1def2aa31a49659ad871c9a8734c",
+  "review": "r1_d5_guard_20261222.json",
+  "guard_manifest_sha256": "e4fc3fa1277ac1f601c18f46e5116515d95ab1b9bbb94fbcf3c30cbe9df93aac",
+  "tests_passed": 10,
+  "tests_total": 10,
+  "test_seconds": 0.084,
+  "original_files_matched": 5,
+  "exact_peaks_per_start": 200,
+  "at_ack": {"jointly_verified_positions": 48, "longest_by_run": [33, 34], "unknown": 2, "verified": 98},
+  "frozen": {"jointly_verified_positions": 49, "longest_by_run": [33, 50], "unknown": 1, "verified": 99},
+  "exceptions": [
+    {"run": 1, "attempt": 34, "slots_50ms": [18, 29, 19, 29, 26], "at_ack": "UNKNOWN", "frozen": "UNKNOWN"},
+    {"run": 2, "attempt": 16, "slots_50ms": [39, 46, 19, 13, 48], "at_ack": "UNKNOWN", "frozen": "VERIFIED"}
+  ],
+  "new_radio_trials": 0,
+  "G2": "OPEN"
+}
