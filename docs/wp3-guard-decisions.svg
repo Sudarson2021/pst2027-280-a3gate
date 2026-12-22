@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="462" viewBox="0 0 1080 462" role="img" aria-labelledby="title desc">
+<title id="title">Run 2, command 17 in the offline WP3 replay</title>
+<desc id="desc">Only the immediate start produced a bin below 50 slots. The replay blocked restoration in that case. The bench writer sent the restoration.</desc>
+<rect width="1080" height="462" rx="12" fill="#f7fafc"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="30" y="42" text-anchor="start" fill="#142e47" font-weight="700" font-size="28">Why one restoration reservation changed</text>
+<text x="30" y="75" text-anchor="start" fill="#425b73" font-weight="400" font-size="17">Run 2  ·  Command 16 reduced the maximum from 100% to 75%. Command 17 requested 100%.</text>
+<text x="30" y="122" text-anchor="start" fill="#425b73" font-weight="400" font-size="15">Time from ACK</text>
+<text x="200" y="122" text-anchor="middle" fill="#425b73" font-weight="400" font-size="14">0 ms</text>
+<text x="300" y="122" text-anchor="middle" fill="#425b73" font-weight="400" font-size="14">50 ms</text>
+<text x="400" y="122" text-anchor="middle" fill="#425b73" font-weight="400" font-size="14">100 ms</text>
+<text x="500" y="122" text-anchor="middle" fill="#425b73" font-weight="400" font-size="14">150 ms</text>
+<text x="600" y="122" text-anchor="middle" fill="#425b73" font-weight="400" font-size="14">200 ms</text>
+<text x="700" y="122" text-anchor="middle" fill="#425b73" font-weight="400" font-size="14">250 ms</text>
+<text x="30" y="163" text-anchor="start" fill="#142e47" font-weight="700" font-size="17">Populated slots</text>
+<rect x="202" y="133" width="96" height="48" rx="6" fill="#dfeaf5"/>
+<text x="250" y="165" text-anchor="middle" fill="#142e47" font-weight="700" font-size="22">39</text>
+<rect x="302" y="133" width="96" height="48" rx="6" fill="#dfeaf5"/>
+<text x="350" y="165" text-anchor="middle" fill="#142e47" font-weight="700" font-size="22">46</text>
+<rect x="402" y="133" width="96" height="48" rx="6" fill="#dfeaf5"/>
+<text x="450" y="165" text-anchor="middle" fill="#142e47" font-weight="700" font-size="22">19</text>
+<rect x="502" y="133" width="96" height="48" rx="6" fill="#dfeaf5"/>
+<text x="550" y="165" text-anchor="middle" fill="#142e47" font-weight="700" font-size="22">13</text>
+<rect x="602" y="133" width="96" height="48" rx="6" fill="#dfeaf5"/>
+<text x="650" y="165" text-anchor="middle" fill="#142e47" font-weight="700" font-size="22">48</text>
+<text x="805" y="163" text-anchor="middle" fill="#425b73" font-weight="400" font-size="16">Initial verdict</text>
+<text x="977" y="163" text-anchor="middle" fill="#425b73" font-weight="400" font-size="16">Offline #17</text>
+<text x="30" y="239" text-anchor="start" fill="#142e47" font-weight="700" font-size="18">At ACK</text>
+<rect x="202" y="208" width="196" height="48" rx="6" fill="#d3f3e9"/>
+<text x="300" y="240" text-anchor="middle" fill="#006455" font-weight="700" font-size="22">85</text>
+<rect x="402" y="208" width="196" height="48" rx="6" fill="#ffe2b9"/>
+<text x="500" y="240" text-anchor="middle" fill="#8a4200" font-weight="700" font-size="22">32</text>
+<text x="805" y="239" text-anchor="middle" fill="#8a4200" font-weight="700" font-size="17">UNKNOWN</text>
+<text x="977" y="239" text-anchor="middle" fill="#8a4200" font-weight="700" font-size="17">BLOCKED</text>
+<text x="30" y="306" text-anchor="start" fill="#142e47" font-weight="700" font-size="18">ACK + 50 ms</text>
+<rect x="302" y="275" width="196" height="48" rx="6" fill="#d3f3e9"/>
+<text x="400" y="307" text-anchor="middle" fill="#006455" font-weight="700" font-size="22">65</text>
+<rect x="502" y="275" width="196" height="48" rx="6" fill="#d3f3e9"/>
+<text x="600" y="307" text-anchor="middle" fill="#006455" font-weight="700" font-size="22">61</text>
+<text x="805" y="306" text-anchor="middle" fill="#006455" font-weight="700" font-size="17">VERIFIED</text>
+<text x="977" y="306" text-anchor="middle" fill="#006455" font-weight="700" font-size="17">RESERVED</text>
+<text x="30" y="365" text-anchor="start" fill="#425b73" font-weight="400" font-size="16">Each 100 ms bin needs at least 50 populated slots. The peak stayed at 39 PRBs in every bin.</text>
+<text x="30" y="399" text-anchor="start" fill="#425b73" font-weight="400" font-size="16">The later check passed in both cases. Only explicit recovery can clear an earlier UNKNOWN.</text>
+<text x="30" y="434" text-anchor="start" fill="#142e47" font-weight="700" font-size="16">The direct writer sent command 17 on the bench. The replay issued no commands.</text>
+</g>
+</svg>

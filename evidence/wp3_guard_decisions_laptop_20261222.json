@@ -1,0 +1,71 @@
+{
+  "source": "Original laptop transcript. The four entry hashes were reconstructed from the reported environment, test output, public report and printed summary. Their manifest reproduces the reported digest. Raw logs and the private refresh table remain on the laptop.",
+  "commit": "085e92e28b8a581b965d1def4cc2ea54082fc59b",
+  "public_manifest_sha256": "160065591df12a7ca9aef0fe9c81021f854d19816f9b8539a8d6490fdbc5f5df",
+  "utc": "2026-12-22T22:42:18Z",
+  "python": "3.12.3",
+  "sqlite": "3.45.1",
+  "cryptography": "41.0.7",
+  "tests_passed": 9,
+  "tests_total": 9,
+  "test_seconds": 16.257,
+  "d5_manifest_sha256": "e4fc3fa1277ac1f601c18f46e5116515d95ab1b9bbb94fbcf3c30cbe9df93aac",
+  "readback_manifest_sha256": "68dc2f5a11c87c3bfe9d12e5e2138a4417e5b9a32ad4e9502e8f683b1c9f512b",
+  "original_files_matched": 9,
+  "refresh_rows_matched": 98,
+  "reference": "wp3_guard_decisions_20261222.json",
+  "reference_byte_match": true,
+  "local_decisions": 196,
+  "at_ack": {
+    "reserved": 95,
+    "blocked": [
+      [
+        1,
+        34,
+        35
+      ],
+      [
+        2,
+        16,
+        17
+      ],
+      [
+        2,
+        31,
+        32
+      ]
+    ]
+  },
+  "frozen": {
+    "reserved": 96,
+    "blocked": [
+      [
+        1,
+        34,
+        35
+      ],
+      [
+        2,
+        31,
+        32
+      ]
+    ]
+  },
+  "changed": [
+    [
+      2,
+      16,
+      17
+    ]
+  ],
+  "reconstructed_entries": {
+    "environment.txt": "ffda1c856e62dd641fbcf6283181707d2661d87b82c1df5b8755ebeff63eb0a1",
+    "tests.txt": "2e2b4b65edba35358c21b9b03bfc2ac0ac24cbc2d9c89208de57d564b61778a1",
+    "decisions.json": "bb3449bd16a12c6457bedb53b07f9e95c7ec0424788b9113fa35faafe6a974c3",
+    "summary.txt": "fc6429bf443326aba9f683c0064dbfe10a761bf6641a265cf3611ef4e4bac1ea"
+  },
+  "reported_manifest_sha256": "4edad5f27c4daaaa33e9147ba5569960521d92d40dbacf96615117be442ce423",
+  "new_radio_trials": 0,
+  "G2": "OPEN",
+  "limits": "Each pair used separate local databases. The recorded direct writer issued command 17. The replay did not mediate a live restoration."
+}

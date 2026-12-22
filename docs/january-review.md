@@ -4,6 +4,8 @@
 
 The [22 December laptop review](../evidence/r1_january_laptop_20261222.json) passed ten tests, checked five earlier manifests and reproduced the public report byte for byte. The four local approval and proposal combinations below gave the same outcomes on both hosts. No new radio trial occurred.
 
+**Recommendation for 8 January.** Prioritise D4. Review whether the adapter can retain the original proposal, its approval and the validated effective quota in a single record. A rejected proposal ends at validation. For any separately authorised in-range dispatch, require a link to the E2 response and independent read-back. This review does not initiate a live trial.
+
 ## What the two runs establish
 
 The [laptop comparison](../evidence/wp2_pair_review_laptop_20261222.json) checked all five original files and the published [50-row table](../evidence/wp2_paired_20261222/paired.csv). Both runs reached the reference peak in every scored bin. At position 34 the first run had only 48 populated slots in one bin against a minimum of 50, so its verdict remains UNKNOWN. The second run verified. Among the 49 jointly verified pairs, 42 differed in UE payload count. Peak agreement therefore leaves room for different delivery rates. This replay adds zero trials.
@@ -63,9 +65,11 @@ The [laptop check](../evidence/r1_d5_review_laptop_20261222.json) matched all fi
 | At ACK | 48/49 | 47/49 | 95/98 | Run 1 #35, run 2 #17 and #32 |
 | ACK + 50 ms | 48/49 | 48/49 | 96/98 | Run 1 #35, run 2 #32 |
 
+![For run 2 command 16, starting at ACK gave 85 and 32 slots. Waiting 50 ms gave 65 and 61. Only the latter met the 50-slot minimum in both bins.](wp3-guard-decisions.svg)
+
 Run 2 command 17 proposed restoring 100% after the 75% cap. The later observation met the criteria in both conditions. With an immediate start, command 16 had left the target UNKNOWN. The monitor requires explicit recovery before another ordinary reservation. This blocked the proposed restoration in the replay. The direct writer had actually issued command 17 on the bench.
 
-The public calculation reconstructs the later labels from the published counts and the one identified sparse refresh. [The original-laptop check](experiment-runbook.md#observation-timing-and-the-next-reservation) compares all 98 labels with archived bins. Each pair starts with a fresh ledger. The comparison cannot predict what would have happened after a withheld command or measure live availability.
+The [laptop check](../evidence/wp3_guard_decisions_laptop_20261222.json) matched all 98 public refresh labels to the archived bins and reproduced the decision report byte for byte. Across the two starts, 95 pairs reserved in both, two blocked in both and one changed. [Reproduce the comparison and figure](../REPRODUCE.md#observation-timing-and-the-next-reservation). Each pair starts with a fresh ledger. The comparison cannot predict what would have happened after a withheld command or measure live availability.
 
 ## Record for each future observation
 

@@ -504,6 +504,8 @@ Run `bash experiments/review_wp3_guard_decisions.sh` in the original laptop chec
 3. Use the same synthetic approval per pair in separate ledgers. Only an initially VERIFIED state may adopt the later observation without explicit recovery. The 200 ms lease has 150 ms remaining at the logical reservation tick. The reported per-run minimum gap is used solely to check interval separation.
 4. Recompute each private refresh label from its two bins and check the run, order, quotas, prior frozen verdict, refresh reason and originally recorded decision. Verify the new report against the [public reference](../evidence/wp3_guard_decisions_20261222.json). Retain the private CSV locally.
 
+The [22 December laptop run](../evidence/wp3_guard_decisions_laptop_20261222.json) matched all nine input files and all 98 refresh rows. To check that exact output again, run `python3 -IB experiments/wp3_guard_review.py --archive "$original_output"` with `original_output` set to the directory containing its `decisions.sha256`. This reads the saved four files. A fresh run has its own timestamp and test duration, so compare its decision report separately.
+
 An ordinary reservation for a proposed restoration is distinct from explicit trusted recovery. The replay holds each recorded pair fixed, even if a different decision could have changed later radio observations. It cannot establish live blocking, G2 divergence or online timing.
 
 ### D3 delivery and context

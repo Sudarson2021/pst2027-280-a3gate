@@ -301,6 +301,8 @@ Each row starts with the previous command number. Its successor is the proposed 
 
 Run `python3 -IB experiments/test_wp3_guard_decisions.py -v` for the regression checks. One changes the later outcome and checks that it cannot influence the preceding decision. The [private comparison](docs/experiment-runbook.md#observation-timing-and-the-next-reservation) additionally reads the previously recorded WP3 bins and decisions. This is a comparison of local reservation logic on the same inputs. It adds no independent radio trials.
 
+The [laptop record](evidence/wp3_guard_decisions_laptop_20261222.json) reports 98/98 refresh rows matched and nine tests passed. Run `python3 -IB experiments/wp3_guard_review.py` with the standard library alone to rebuild the four-entry manifest from the reconstructed entry hashes, check the decision report and reproduce the [figure](docs/wp3-guard-decisions.svg) in memory. Use `--write-figure` to replace the SVG. The check uses the published D5 counts and the single sparse refresh after run 2 command 31. It should find 95 pairs reserved under both starts, two blocked under both and one change. The public files support this arithmetic. The private refresh bins remain on the laptop.
+
 ## Bounded model and paper
 
 Run `bash experiments/wp7/reproduce.sh "$(mktemp -d)"` separately with Java, curl and Python 3. It downloads a checksum-pinned TLC jar unless TLA_JAR points to an existing copy. Compare search counts, depth and witnesses as described in the [model notes](docs/wp7-bounded-pilot.md). The full bounded search visited 2,112 distinct states. Its guarantees apply within the model bounds.
