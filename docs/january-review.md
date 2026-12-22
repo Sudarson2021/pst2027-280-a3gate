@@ -31,6 +31,20 @@ With minimum and dedicated ratios set to zero, the [fixed helper and codec](../e
 
 The tests use synthetic keys. The isolated signature check tests agreement with the signed proposal. The integrated monitor evaluates quota policy before comparing the approved candidate. A signature on 101 can therefore verify while policy still stops issuance. The fixture ends at local issuance. The separate A1–A3 regression includes the clean control and nine checks varying run, maximum or target.
 
+## What the adapter checks
+
+The [offline trace](../evidence/r1_d4_trace_20261222.json) asks whether a different value could reach the local reservation step. With the maximum set to 100% in both proposal and approval, three outcomes illustrate why we retain both sides of the conversion.
+
+| Value offered to the adapter | Output record examined | Outcome after reopening SQLite |
+|---:|---|---|
+| 100% | 100% | One reservation, target PENDING |
+| 101% | None. The adapter stopped before packing. | Empty ledger, target VERIFIED |
+| 100% | Substituted record for 20% | Empty ledger, target VERIFIED |
+
+The helper would encode 101% and 100% identically. Comparing its input to the approved value catches that change. In the last row 20% is an allowed quota, yet the recorded output disagrees with the approved command. The check rejects it before reservation.
+
+We crossed six signed maxima with six proposals (20, 35, 50, 75, 100 and 101) and added four matching cases at −1, 0, 19 and 99. Five reserved and 35 stopped at issuance. Six additional controls changed one adapter input or replaced the output record for each allowed quota with the next one in cyclic order. All six stopped before reservation. These are selected software checks. The adapter comparison is part of the test fixture. It gives no evidence that the deployed writer enforces these checks, that the capability signs the encoded bytes or that the radio applied a command. [Reproduce both modes](../REPRODUCE.md#d4-approval-and-encoding).
+
 ## What the writer recorded
 
 The [writer audit](../evidence/r1_writer_values_20261222.json) matched all 102 logged maxima to the schedule and decoded fields. Each of the 21 restorations logged 100% before the helper call. None logged 101%. The logged values resolve the ambiguity at that point in the software. They cannot identify any earlier proposal or establish approval. The direct writer ran outside the offline monitor.

@@ -1,0 +1,16 @@
+{
+  "source": "Original laptop terminal transcript for the final WP3 sync. The operator compared the archived four files with the reconstructed entries. No separate sync manifest was generated.",
+  "commit": "06358e554502ac5cb5232c7877fbf788d997b261",
+  "public_manifest_sha256": "e9229a77d22a2b840780e19ed48631d5714c000815b8bc6ffb944996996b18d4",
+  "receipt": "wp3_guard_decisions_laptop_20261222.json",
+  "original_manifest_sha256": "4edad5f27c4daaaa33e9147ba5569960521d92d40dbacf96615117be442ce423",
+  "original_files_matched": 4,
+  "figure_matched": true,
+  "report_matched": true,
+  "pairs": 98,
+  "both_reserved": 95,
+  "both_blocked": 2,
+  "changed": [{"run": 2, "previous": 16, "next": 17, "at_ack": [85, 32], "frozen": [65, 61]}],
+  "new_radio_trials": 0,
+  "G2": "OPEN"
+}

@@ -48,6 +48,22 @@ The replay checks the file digest again before isolating the dictionary construc
 
 The [laptop record](evidence/r1_d4_prepack_laptop_20261220.json) identifies the earlier private kit and the reported digest. The public check reconstructs the four-entry manifest from recorded digests and checks the report bytes. Original runtime logs, the DU source digest check and the previous lab archive verification belong to the [lab procedure](docs/experiment-runbook.md#d4-before-message-packing). Repeated inputs on a second host do not expand the sample size.
 
+## D4 approval and encoding
+
+The [46-case trace](evidence/r1_d4_trace_20261222.json) links the synthetic WP3 approval to one fixed E2SM-RC Format 1 fixture. The development run used Python 3.12.16, cryptography 50.0.0 and the three [pinned packages](experiments/d4-requirements.txt). It produced the same report with the real packer and with archived output values.
+
+- **Public replay.** Run `python3 -IB experiments/r1_d4_trace.py` and `python3 -IB experiments/test_r1_d4_trace.py -v`. This repeats signing, validation, the adapter comparison and SQLite checks. It looks up the [archived codec values](evidence/r1_d4_codec_20261220.json) without running the upstream encoder.
+- **Encoder replication.** Use the shell block in [Optional D4 codec replay](#optional-d4-codec-replay) below. Replace just the final line beginning with `bash experiments/` inside its subshell with these two lines. The first adds the signing library to the temporary environment.
+
+~~~bash
+"$D4_PYTHON" -m pip install 'cryptography==50.0.0'
+bash experiments/review_r1_d4_trace.sh "$work/lib" "$work"
+~~~
+
+The encoder run verifies five upstream files before use. It packs and decodes ten synthetic header and message pairs using separate compiler instances of the same library. The check compares the header digest, all three quota fields, message length and full message digest against the fixed header and [independent message calculation](#fixed-message-reference). A pack-stage call in the archive replay means one lookup. In encoder mode it means one pack and round trip. The wrapper records the mode and environment separately from the deterministic report.
+
+Both routes should reproduce five reservations, 25 approval mismatches, nine policy rejections, one schema rejection, one altered input and five output mismatches. Each case uses an isolated ledger. The event IDs are content digests and can recur across cases. The fixture regenerates keys and verifies signatures locally. It publishes no private keys or historical signatures. [Interpretation and limits](docs/january-review.md#what-the-adapter-checks).
+
 ## Optional D4 codec replay
 
 The default public test checks the [archived codec report](evidence/r1_d4_codec_20261220.json) and its invariants. For an actual encode/decode pass, use these steps from the repository root. Setup uses the network to install three packages into a new virtual environment and retrieve five upstream files. The replay itself runs offline. If the pinned upstream tree is already available, use its `xApps/python/lib` directory as the first argument to the wrapper and omit the downloads.

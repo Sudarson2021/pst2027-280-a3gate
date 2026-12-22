@@ -143,6 +143,14 @@ if __name__ == "__main__":
     args = parser.parse_args()
     info = json.loads(RECEIPT.read_bytes())
     slots = compare(info, receipt(info, args.archive), slices())
+    sync = json.loads((E / "wp3_guard_review_laptop_20261222.json").read_bytes())
+    require(sync["receipt"] == RECEIPT.name and sync["original_manifest_sha256"] == PIN
+            and sync["original_files_matched"] == len(FILES)
+            and sync["figure_matched"] is True and sync["report_matched"] is True
+            and (sync["pairs"], sync["both_reserved"], sync["both_blocked"]) == (98, 95, 2)
+            and sync["changed"] == [dict(run=2, previous=16, next=17,
+                                         at_ack=slot_counts(slots, 0), frozen=slot_counts(slots, 1))]
+            and sync["new_radio_trials"] == 0 and sync["G2"] == "OPEN", "Laptop comparison")
     image = figure(slots)
     if args.write_figure:
         FIGURE.write_bytes(image)

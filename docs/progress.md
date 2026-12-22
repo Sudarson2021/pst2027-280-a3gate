@@ -321,6 +321,12 @@ In [196 local decisions](../evidence/wp3_guard_decisions_20261222.json), varying
 
 The [original laptop run](../evidence/wp3_guard_decisions_laptop_20261222.json) passed nine tests and matched both input manifests, all nine files and every archived refresh row. The public decision report matched byte for byte. Of 98 pairs, 95 reserved under both starts, two blocked under both and one changed. [The figure](january-review.md#would-the-next-reservation-change) shows why the immediate observation blocked the proposed restoration for run 2 command 17 in the replay. The direct writer issued it on the bench. The replay ends at each reservation and adds no radio observations.
 
+### WP3 archive confirmation and D4 trace, 22 December 2026
+
+The [final laptop comparison](../evidence/wp3_guard_review_laptop_20261222.json) confirmed the reconstructed WP3 manifest against all four original files. The public figure matched. This was a check of existing evidence.
+
+The [D4 trace](../evidence/r1_d4_trace_20261222.json) joined synthetic approval, quota conversion checks and local reservation. The development run used the pinned helper and ASN.1 codec. An archive replay reproduced the report byte for byte. Of 46 cases, 35 stopped at issuance, one before packing and five at output comparison. Only the five matching allowed maxima reserved. All 46 database states matched after reopening. [Laptop procedure](experiment-runbook.md#d4-approval-and-encoding). Live D4 and G2 remain open.
+
 ## Next checkpoint
 
 For [8 January](january-review.md), keep the frozen timing rule and prioritise the D4 proposal and approval record. For any authorised dispatch, link the effective value, request, response and independently observed effect. Record decision availability separately from the observation endpoint. Keep rejections and poor coverage separate from divergence. G2 still requires independent confirmation of an acknowledged divergence.

@@ -579,6 +579,25 @@ The [reference report](../evidence/r1_d4_local_20261220.json) covers one fixed s
 
 The distinction between −1 and 101 follows from the monitor's nonnegative integer schema and its five-value policy. These are application-level decisions. A local rejection produces no E2 transaction, so no response is expected. For any separately approved live evaluation, distinguish local rejection, E2 failure, missing response after dispatch and ACK. Measure the resulting radio state independently. This wrapper never imports a radio writer, queries Docker or changes any service.
 
+### D4 approval and encoding
+
+Run the [offline trace](../REPRODUCE.md#d4-approval-and-encoding) without a radio session. With the five pinned sources already on the lab laptop, use a temporary environment that can see the system cryptography package. Package installation may use the network. The comparison itself requires no network or elevated privileges.
+
+~~~bash
+(
+  set -euo pipefail
+  umask 077
+  lab="$HOME/Downloads/ric-graded-assurance"
+  work=$(mktemp -d)
+  python3 -m venv --system-site-packages "$work/venv"
+  export D4_PYTHON="$work/venv/bin/python"
+  "$D4_PYTHON" -m pip install --ignore-installed -r experiments/d4-requirements.txt
+  bash experiments/review_r1_d4_trace.sh "$lab/platform/oran-sc-ric/xApps/python/lib" "$lab/evidence"
+)
+~~~
+
+Retain the new directory and `trace.sha256`. The wrapper compares `trace.json` byte for byte. A mismatch stops the run. The local monitor checks the original maximum before the adapter compares its input and output. Rejection at any of these stages leaves the reopened ledger empty. The fixed header does not establish a live mapping to the synthetic target.
+
 ### D4 before message packing
 
 The [laptop replication](../evidence/r1_d4_local_laptop_20261220.json) matched the 113 local cases and compared both D2 output pairs byte for byte. The [laptop helper replay](../evidence/r1_d4_prepack_laptop_20261220.json) matched the development report on the overlapping integer inputs. Reviewers can use the [public helper replay](../REPRODUCE.md#optional-d4-helper-replay) without either private archive.
