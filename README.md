@@ -8,7 +8,7 @@ Run `python3 -IB experiments/reproduce_public.py` with Python 3.12 and cryptogra
 
 ## Status on 22 December 2026
 
-[8 January review brief](docs/january-review.md) · [Offline checks](REPRODUCE.md#january-evidence-review). Run 2 achieved 50 consecutive VERIFIED commands. G2 still requires an independently confirmed acknowledged divergence.
+[8 January review brief](docs/january-review.md) · [Laptop replication](evidence/r1_january_laptop_20261222.json) · [Offline checks](REPRODUCE.md#january-evidence-review). Run 2 achieved 50 consecutive VERIFIED commands. G2 still requires an independently confirmed acknowledged divergence.
 
 | Work | Status |
 |---|---|

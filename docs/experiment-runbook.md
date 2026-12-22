@@ -471,6 +471,18 @@ The wrapper writes `paired.sha256` and a derived count table in a fresh evidence
 
 The [22 December summary](../evidence/wp2_paired_20261222.json) records the output of the original replay at `d89ffcf`. Use the [archive check](../REPRODUCE.md#reviewing-the-22-december-paired-results) on the public table, then compare with that directory using `--archive`. It checks the five original file hashes, the CSV schema, all 50 positions and their post-ACK outcomes. Preserve the original directory. If the check fails, retain the reported aggregates separately and investigate the discrepancy before using the affected copy. No radio session or elevated privileges are needed.
 
+### Archived writer values
+
+Run `bash experiments/review_r1_writer_values.sh` once on the original laptop. It reads only archived inputs and writes a new evidence directory. It requires no live session, new capture, elevated privileges or additional packages.
+
+1. Verify the January manifest and each file, then verify the earlier field report against its receipt. Retain all 50 + 50 + 2 decoded records.
+2. In each WP2 run, check the frozen writer and collector, schedule, capture manifest, writer log and frozen results through their checksum links. Match the numbered lines by run and attempt. Require the scheduled quota and a joined ACK at each position.
+3. For the D3 pilot, verify the two writer logs and events against the original pilot manifest. Join cap and restoration separately to their recorded invocation spans and transactions. Preserve the original inconclusive D3 verdict.
+4. Compare each logged maximum as written with the decoded maximum. Report every differing position. For the 21 scheduled 100% controls also count the logged 100 and 101 values. These are selected by schedule before reading the logs. Missing, ambiguous, malformed or duplicate markers stop the comparison.
+5. Report the signed minimum and maximum of request timestamp minus writer timestamp, in nanoseconds per group. A writer timestamp later than its request, at or before the previous ACK, or outside its D3 invocation span requires review. Equality with the request is allowed at the recorded resolution. The printed timestamp precedes the helper call in the source. These wall-clock differences include logging and timestamp placement uncertainty. They cannot isolate encoder or network latency.
+
+Keep raw logs private. The summary includes counts, exception positions and relative timing only. Review any flag before interpreting it. Even a consistent writer line cannot establish an earlier proposal, approval or independent application. No outcome here closes G2.
+
 ### D3 delivery and context
 
 The [timing audit](../evidence/r1_d3_timing_20261219.json) reproduced both final bins with zero source packets. As a follow-up, use the free terminal on the original laptop. The comparison uses the pilot and timing archives only. It requires no live session and sends no traffic.

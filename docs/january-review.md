@@ -2,6 +2,8 @@
 
 **Snapshot on 22 December 2026. G2 remains open.** The second WP2 holdout met the 50 consecutive VERIFIED criterion. No acknowledged divergence has been independently confirmed. The next decision is which scenario has sufficient evidence of authority, target scope and observation quality to support a live test.
 
+The [22 December laptop review](../evidence/r1_january_laptop_20261222.json) passed ten tests, checked five earlier manifests and reproduced the public report byte for byte. The four local approval and proposal combinations below gave the same outcomes on both hosts. No new radio trial occurred.
+
 ## What the two runs establish
 
 The [laptop comparison](../evidence/wp2_pair_review_laptop_20261222.json) checked all five original files and the published [50-row table](../evidence/wp2_paired_20261222/paired.csv). Both runs reached the reference peak in every scored bin. At position 34 the first run had only 48 populated slots in one bin against a minimum of 50, so its verdict remains UNKNOWN. The second run verified. Among the 49 jointly verified pairs, 42 differed in UE payload count. Peak agreement therefore leaves room for different delivery rates. This replay adds zero trials.
@@ -26,6 +28,10 @@ With minimum and dedicated ratios set to zero, the [fixed helper and codec](../e
 | 101 | 101 | Yes | Policy rejection |
 
 The tests use synthetic keys. The isolated signature check tests agreement with the signed proposal. The integrated monitor evaluates quota policy before comparing the approved candidate. A signature on 101 can therefore verify while policy still stops issuance. The fixture ends at local issuance. The separate A1–A3 regression includes the clean control and nine checks varying run, maximum or target.
+
+## Next check using existing data
+
+The WP2 and D3 writers printed the maximum immediately before calling the control helper. The [archived writer comparison](experiment-runbook.md#archived-writer-values) checks these records against all 102 scheduled and decoded maxima. It identifies the 21 restorations separately. The log can document the value recorded by the writer. Any upstream proposal and approval require their own evidence. The original holdout writer operated directly, outside the offline monitor.
 
 ## Record for each future observation
 

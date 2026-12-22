@@ -1,0 +1,24 @@
+{
+  "source": "Operator transcript from the original laptop. The four entry hashes below were reconstructed from the reported environment, tests, matched JSON and console output. Together they reproduce the printed manifest digest.",
+  "commit": "9699e0ced620a6638e10143d75b43a8e59532207",
+  "public_manifest_sha256": "9e47267b96e8811611c4680335dfbe94d6bad4791a87ede0b45913ca93e76fd8",
+  "utc": "2026-12-22T17:54:46Z",
+  "python": "3.12.3",
+  "cryptography": "41.0.7",
+  "tests_passed": 10,
+  "tests_total": 10,
+  "test_seconds": 0.412,
+  "prior_manifests_checked": ["D2 comparison", "D3 timing", "D4 codec", "control fields", "paired WP2"],
+  "reference": "r1_january_review_20261222.json",
+  "reference_byte_match": true,
+  "reconstructed_entries": {
+    "environment.txt": "575b1ccbff20b6ce89fed5d1930e52b9c456e85daece6ac760cedc68351a41de",
+    "tests.txt": "4611afd997e8bd60b02cef3115214a0b1a7f43c0994fceb9e1c7bbfef6fcb323",
+    "review.json": "1eba5f28c0713c4817d5c5a103f4995352d8dc6efa66b3159a207c5fcc3bf1a7",
+    "summary.txt": "8c8fd9fc0c7e9df37aeebec1f1caadd802ebc96a655d6ef24b73884d57cef29a"
+  },
+  "reported_manifest_sha256": "1adb6ad4fd94d421d3ac5fb64f38e9357b767c60291df4bbc8018aea6463ba78",
+  "new_radio_trials": 0,
+  "G2": "OPEN",
+  "limits": "Repeatability on the same archives and synthetic approval controls. The original proposal cannot be inferred from the encoded quota alone."
+}

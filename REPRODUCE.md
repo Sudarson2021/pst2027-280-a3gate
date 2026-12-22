@@ -275,6 +275,12 @@ Run `python3 -IB experiments/r1_january_review.py` for the public [8 January che
 
 Compare the output with the [reference](evidence/r1_january_review_20261222.json). Only the [original laptop procedure](docs/experiment-runbook.md#january-scenario-review) checks the five private manifests. Both procedures reuse existing observations. The public replay checks the reported D2 and D3 limitations and cannot establish a new live outcome.
 
+## Archived writer values
+
+Run `python3 -IB experiments/r1_writer_values.py` to check the [January laptop record](evidence/r1_january_laptop_20261222.json), public report digest and the 21 scheduled restoration positions. Use `python3 -IB experiments/test_r1_writer_values.py -v` to exercise synthetic logs and file replacement checks. The public command reconstructs the manifest from the reported file hashes. It cannot recover private writer lines.
+
+The [original laptop check](docs/experiment-runbook.md#archived-writer-values) verifies all four January files and compares the two archived writer formats with the earlier decoded field report. Neither mode imports a radio writer or invokes Docker. A match establishes consistency across the selected records. The same transactions supplied the field and frame reviews.
+
 ## Bounded model and paper
 
 Run `bash experiments/wp7/reproduce.sh "$(mktemp -d)"` separately with Java, curl and Python 3. It downloads a checksum-pinned TLC jar unless TLA_JAR points to an existing copy. Compare search counts, depth and witnesses as described in the [model notes](docs/wp7-bounded-pilot.md). The full bounded search visited 2,112 distinct states. Its guarantees apply within the model bounds.

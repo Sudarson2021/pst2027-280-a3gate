@@ -158,4 +158,5 @@ if __name__ == "__main__":
     python("experiments/r1_paired_effects.py")
     python("experiments/wp2_pair_review.py")
     python("experiments/r1_january_review.py")
+    python("experiments/r1_writer_values.py")
     print("PASS. Public offline checks complete. No private capture replay or live control.")
