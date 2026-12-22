@@ -254,6 +254,8 @@ Keep command rows private. The [coverage audit](../evidence/wp2_coverage_2026121
 
 ### January scenario review
 
+Use the [22 December evidence brief](january-review.md) for the scenario questions and the observation record. On the original laptop run `bash experiments/review_r1_january.sh` from the repository root. It checks the D2 comparison, D3 timing, D4 codec, named fields and WP2 paired manifests. It reruns synthetic approval checks, compares the result with the public reference and writes a fresh, private evidence directory. No radio session, new traffic, Docker access or elevated privileges are needed. A successful replay leaves the outstanding G2 criterion open.
+
 The synthetic A1–A3 regression matched 10/10 checks. It tests approval binding to run, maximum percentage and target. Keep this separate from the three testbed observations due on 8 January 2027.
 
 | Probe | Evidence required | Current status |

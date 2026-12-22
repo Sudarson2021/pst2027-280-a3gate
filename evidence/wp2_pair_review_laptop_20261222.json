@@ -1,0 +1,20 @@
+{
+  "reported_date": "2026-12-22",
+  "source": "Operator transcript of the WP2 paired review on the original laptop. The command reported no new timestamp or manifest.",
+  "commit": "19a3a4682bd194147a143d8c294c88347e63d01e",
+  "public_manifest_sha256": "c9bef6786c1a2bdacc9c5de8730366baa4e70a4e283abdab279bf9ea3c4e78e1",
+  "original_manifest_sha256": "7d4f070b2661b63671b9fc406dcb6a783301bc0a18a4b49d0fa5b8c15f4d5e1d",
+  "reference": "wp2_paired_20261222.json",
+  "tests_passed": 10,
+  "tests_total": 10,
+  "test_seconds": 0.068,
+  "original_files_matched": 5,
+  "csv_byte_match": true,
+  "clean_main": true,
+  "exact_peak_bins": 200,
+  "columns": ["pairs", "different_ue_counts", "median_absolute_gap_kbps", "maximum_absolute_gap_kbps", "position_at_max", "run1_kbps_at_max", "run2_kbps_at_max"],
+  "all": [50, 43, 312, 12528, 34, 14256, 26784],
+  "both_verified": [49, 42, 288, 9216, 50, 16464, 25680],
+  "new_trials": 0,
+  "scope": "Same derived counts. No raw capture replay, additional bench or independent radio replication."
+}

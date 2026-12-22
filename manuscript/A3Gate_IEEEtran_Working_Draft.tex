@@ -262,7 +262,7 @@ The integrated monitor checked signed observations, proposals, critiques and app
 
 Both hosts reproduced 113 signed quota cases and reopened states. Only 20, 35, 50, 75 and 100 reached reservation. The 10 schema and 98 policy rejections preserved state and ledger.
 
-The Style~2, Action~6 helper preserved 0--100, mapped $-1$ to 0 and 101 to 100, and rejected 19 but accepted 20 at a minimum of 20. With minimum and dedicated ratios zero, 103 proposals yielded 101 distinct 79-byte messages in \texttt{asn1tools} 0.167.0. Audits therefore need both proposed and effective values.
+The helper preserved 0--100, mapped $-1$ to 0 and 101 to 100, and rejected 19 but accepted 20 at a minimum of 20. With both companion ratios zero, 103 proposals yielded 101 distinct 79-byte messages in \texttt{asn1tools} 0.167.0. In four synthetic tests crossing approvals and proposals for 100 and 101, the monitor issued a capability only when both values were 100.
 
 On both hosts, \texttt{pycrate} 0.8.1 decoded the header and all 103 messages under v5.00 with full consumption and structure agreement. Re-encoding 20\% raised \texttt{IndexError}, even in a fresh process. OCUDU recovered every triplet and reproduced the header bytes. Its messages occupied 76 bytes for two zero maxima and 77 otherwise. Pycrate decoded all 103, while \texttt{asn1tools} raised \texttt{ValueError} on each.
 
@@ -270,7 +270,7 @@ All 208 zero fields occupied one content octet in \texttt{asn1tools} and none in
 
 After inspecting the archives we reconstructed one Format~1 tree with separate aligned PER code~\cite{x691}. Message lengths and digests matched 101/101 distinct \texttt{asn1tools} outputs and 0/101 OCUDU outputs on both hosts. This check excludes headers and E2AP and cannot certify a codec.
 
-Pycrate matched E2AP request and ACK IDs for all 100 holdout commands and both restart pilot commands. From IEs 22 and 23, \texttt{asn1tools} decoded Style~2, Action~6 and quota ratios $(0,q,0)$ for each scheduled maximum $q$. Both fields re-encoded identically. All scheduled values were in range.
+Pycrate matched all 102 E2AP request and ACK IDs (100 holdout, two restart). From IEs 22 and 23, \texttt{asn1tools} decoded Style~2, Action~6 and $(0,q,0)$ for each scheduled maximum $q$. Both fields re-encoded identically. All 21 scheduled 100\% requests matched the same message as synthetic 101. The message alone cannot identify the proposal.
 
 \subsection{Paired admission pilot}
 We specified 24 cases to block and eight controls to allow before applying eight rules to the same inputs. We scored each decision against that specification, regardless of whether the rule used a capability. Table~\ref{tab:wp3-pairs} reports local decisions. The cases were deliberately selected and do not estimate population error rates.

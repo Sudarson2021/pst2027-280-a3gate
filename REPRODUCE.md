@@ -269,6 +269,12 @@ On the original laptop, add `--archive /path/to/original-paired-directory` to ch
 
 For each run at each position, the UE payload rate over the two consecutive 100 ms bins is the sum of the two packet counts times 0.048 Mbit/s. The script reports the median and largest absolute between-run rate differences for all 50 positions and for the 49 verified in both runs. The second set is a subset of the first. This descriptive comparison cannot identify a cause for delivery differences or estimate a population failure rate.
 
+## January evidence review
+
+Run `python3 -IB experiments/r1_january_review.py` for the public [8 January checkpoint](docs/january-review.md) and `python3 -IB experiments/test_r1_january_review.py -v` for the tests. These use Python and cryptography. The script checks the laptop comparison against the public counts and reruns A1–A3 with fresh synthetic keys. It links each archived decoded quota to the independently reconstructed fixed message and enumerates matching inputs in the published 103-row codec grid. It checks four signed and proposed maximum combinations with the isolated approval predicate and the integrated monitor. Private keys and signatures are discarded.
+
+Compare the output with the [reference](evidence/r1_january_review_20261222.json). Only the [original laptop procedure](docs/experiment-runbook.md#january-scenario-review) checks the five private manifests. Both procedures reuse existing observations. The public replay checks the reported D2 and D3 limitations and cannot establish a new live outcome.
+
 ## Bounded model and paper
 
 Run `bash experiments/wp7/reproduce.sh "$(mktemp -d)"` separately with Java, curl and Python 3. It downloads a checksum-pinned TLC jar unless TLA_JAR points to an existing copy. Compare search counts, depth and witnesses as described in the [model notes](docs/wp7-bounded-pilot.md). The full bounded search visited 2,112 distinct states. Its guarantees apply within the model bounds.

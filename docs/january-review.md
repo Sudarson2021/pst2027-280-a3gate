@@ -1,0 +1,40 @@
+# Evidence for the 8 January 2027 review
+
+**Snapshot on 22 December 2026. G2 remains open.** The second WP2 holdout met the 50 consecutive VERIFIED criterion. No acknowledged divergence has been independently confirmed. The next decision is which scenario has sufficient evidence of authority, target scope and observation quality to support a live test.
+
+## What the two runs establish
+
+The [laptop comparison](../evidence/wp2_pair_review_laptop_20261222.json) checked all five original files and the published [50-row table](../evidence/wp2_paired_20261222/paired.csv). Both runs reached the reference peak in every scored bin. At position 34 the first run had only 48 populated slots in one bin against a minimum of 50, so its verdict remains UNKNOWN. The second run verified. Among the 49 jointly verified pairs, 42 differed in UE payload count. Peak agreement therefore leaves room for different delivery rates. This replay adds zero trials.
+
+## Three testbed questions
+
+| Scenario | What we have | What would resolve the question |
+|---|---|---|
+| D2. Did a second writer change the setting? | [One scheduled writer](../evidence/r1_d2_control_20261219.json) per run. 96 of 98 adjacent comparisons qualified. A later scheduled request can change the observed band. | Establish two separately approved writer identities, link each dispatch to its own request and response, and observe the first effect before the second write. Record whether the later command legitimately superseded the first. |
+| D3. Did the cap still apply across restart? | [One pilot](../evidence/r1_d3_timing_20261219.json) with a 20% ACK and two initial 10-PRB peaks. Source counts were zero in both final pre-stop bins. Scope across reattachment remains unestablished. | Establish whether the obligation survives reattachment and how the old and new targets map. Only then consider a repeat with qualified source demand through the actual stop and observation after reattachment before restoration. The later load-only rehearsal cannot fill the original gap. |
+| D4. Which value reached the controller? | [Offline checks](../evidence/r1_january_review_20261222.json) distinguish policy decisions from encoded values. All 102 archived requests followed in-range schedules. No live out-of-range trial is recorded. | Preserve the original proposal before conversion, its approval, the local decision and the exact effective value. If validation rejects it, record the rejection and stop there. For an authorised dispatch, link the encoded control to its E2 response and independently observe the applicable effect. |
+
+## Why retain the original proposal?
+
+With minimum and dedicated ratios set to zero, the [fixed helper and codec](../evidence/r1_d4_codec_20261220.json) gave proposals 100 and 101 the same 79-byte control message. Of the [102 decoded requests](../evidence/r1_control_fields_20261221.json), 21 were scheduled at 100% (ten per WP2 run and the D3 restoration). Their messages match both synthetic inputs within the tested integer grid from −1 through 101. This gives no evidence that a 101% command was sent. The count refers to repeated uses of a single message value.
+
+| Signed maximum | Proposed maximum | Signature bound to this proposal? | Local monitor decision |
+|---:|---:|---|---|
+| 100 | 100 | Yes | Capability issued |
+| 100 | 101 | No | Policy rejection |
+| 101 | 100 | No | Approval binding rejection |
+| 101 | 101 | Yes | Policy rejection |
+
+The tests use synthetic keys. The isolated signature check tests agreement with the signed proposal. The integrated monitor evaluates quota policy before comparing the approved candidate. A signature on 101 can therefore verify while policy still stops issuance. The fixture ends at local issuance. The separate A1–A3 regression includes the clean control and nine checks varying run, maximum or target.
+
+## Record for each future observation
+
+Preserve the following in the private record and publish a redacted summary with checksums.
+
+1. Record the scenario, trial ID, applicable policy and version, authorised writer and target context. Fix the scoring windows, stop conditions and restoration plan before the trial.
+2. Retain the original proposed fields, approval reference, validation result and any conversion to the effective command. Keep local rejection, E2 failure, missing response and ACK distinct.
+3. For a dispatch, link the request and response identifiers on the same association to the timestamped command. Note other writers, restarts or changes to target identity.
+4. Record source demand, populated slots, DU grant peaks and UE delivery in each fixed bin. Retain missing or low-quality observations and report the restoration result separately.
+5. Document the independent review of any candidate mismatch. Only a confirmed mismatch after an ACK under a still-applicable obligation can satisfy the remaining G2 criterion. A rejection, an observation gap or a change in throughput alone cannot do so.
+
+[Reproduce the review](../REPRODUCE.md#january-evidence-review) · [Experiment runbook](experiment-runbook.md#january-scenario-review)

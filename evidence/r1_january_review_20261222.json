@@ -1,0 +1,87 @@
+{
+  "as_of": "2026-12-22",
+  "wp2_commands": {
+    "VERIFIED": 99,
+    "UNKNOWN": 1,
+    "DIVERGED": 0
+  },
+  "run2_consecutive_verified": 50,
+  "D2": "SECOND_WRITER_UNVERIFIED",
+  "D3": "INCONCLUSIVE",
+  "D4": "LIVE_OPEN",
+  "message_review": {
+    "scheduled_requests": 102,
+    "matching_proposals_within_grid": [
+      100,
+      101
+    ],
+    "positions_with_two_matches": {
+      "run1": [
+        3,
+        6,
+        8,
+        15,
+        17,
+        28,
+        30,
+        34,
+        39,
+        50
+      ],
+      "run2": [
+        3,
+        6,
+        8,
+        15,
+        17,
+        28,
+        30,
+        34,
+        39,
+        50
+      ],
+      "pilot": [
+        2
+      ]
+    },
+    "two_matches": 21
+  },
+  "approval_regression": {
+    "A1_A3_checks_including_clean": 10,
+    "columns": [
+      "signed_max_pct",
+      "proposed_max_pct",
+      "isolated_binding",
+      "monitor_issue"
+    ],
+    "synthetic_cases": [
+      [
+        100,
+        100,
+        "ACCEPT",
+        "ISSUED"
+      ],
+      [
+        100,
+        101,
+        "REJECT",
+        "POLICY"
+      ],
+      [
+        101,
+        100,
+        "REJECT",
+        "APPROVAL_BINDING"
+      ],
+      [
+        101,
+        101,
+        "ACCEPT",
+        "POLICY"
+      ]
+    ]
+  },
+  "new_radio_trials": 0,
+  "G2": "OPEN",
+  "limits": "The 21 matches are scheduled 100% values. No 101% dispatch is inferred. Synthetic approvals test local decisions only. No confirmed acknowledged divergence."
+}

@@ -6,7 +6,9 @@ Research progress and experiment preparation for IEEE PST 2027.
 
 Run `python3 -IB experiments/reproduce_public.py` with Python 3.12 and cryptography on Linux. This offline check uses public data and synthetic inputs. The [guide](REPRODUCE.md) also covers the optional upstream helper, [ASN.1 replay](REPRODUCE.md#optional-d4-codec-replay), [second decoder](REPRODUCE.md#second-asn1-decoder), [OCUDU comparison](REPRODUCE.md#standalone-ocudu-codec) and bounded model. The [laptop check](evidence/public_review_laptop_20261220.json) records the earlier public checkout at `3abb98c`.
 
-## Status on 21 December 2026
+## Status on 22 December 2026
+
+[8 January review brief](docs/january-review.md) · [Offline checks](REPRODUCE.md#january-evidence-review). Run 2 achieved 50 consecutive VERIFIED commands. G2 still requires an independently confirmed acknowledged divergence.
 
 | Work | Status |
 |---|---|
@@ -18,7 +20,7 @@ Run `python3 -IB experiments/reproduce_public.py` with Python 3.12 and cryptogra
 | R1 benign exhibit | Complete. A separate three-command run aligns 100 ms DU grant peaks and UE payload arrivals on the lab host clock. [Derived evidence](evidence/wp1/r1_benign_20261217.json) · [Vector figure source](manuscript/R1_Benign_Quota_Timeline.tex) |
 | R1 benign variant matrix | Complete. 20 directed changes, 20 matched ACKs and 20 sustained DU effects. [Derived evidence](evidence/wp1/r1_benign_matrix_20261217.json) |
 | WP2 benign holdouts | [Run 1](evidence/wp2_holdout_20261217.json) verified 49/50. [Run 2](evidence/wp2_replication_20261218.json) verified 50/50 consecutively. Across the two runs, all 100 requests received ACKs, 99 were VERIFIED and one was UNKNOWN. |
-| WP2 [paired effects](evidence/wp2_paired_20261222.json) | The [derived table](evidence/wp2_paired_20261222/paired.csv) shows exact reference peaks in all 200 bins. At 49/50 schedule positions both runs verified, yet UE packet counts differed in 42 of those 49 pairs. Run 1 position 34 remained UNKNOWN because one bin had 48 populated slots. [Review procedure](REPRODUCE.md#paired-wp2-effect-replay) |
+| WP2 [paired effects](evidence/wp2_paired_20261222.json) | The [laptop comparison](evidence/wp2_pair_review_laptop_20261222.json) matched all five files. The [derived table](evidence/wp2_paired_20261222/paired.csv) shows exact reference peaks in all 200 bins. At 49/50 schedule positions both runs verified, yet UE packet counts differed in 42 of those 49 pairs. Run 1 position 34 remained UNKNOWN because one bin had 48 populated slots. [Review procedure](REPRODUCE.md#paired-wp2-effect-replay) |
 | WP2 [later observations](evidence/wp2_persistence_20261219.json) | All 39 later windows matched for 90/100 commands. Sparse slot coverage affected 30 of 3,900 overlapping windows across ten commands. No sustained overshoot candidate appeared. |
 | WP2 [coverage audit](evidence/wp2_coverage_20261219.json) | 17 of 4,000 distinct later bins fell below the slot minimum. They formed 13 episodes. None of the ten affected schedule positions recurred across runs. A separate synthetic A1–A3 regression matched all ten checks. |
 | R1 [restart review](evidence/r1_restart_review_20261219.json) | The final 100% restoration and the next run’s baseline both reached 48 PRBs. The subsequent 20% setting reached 10 PRBs. No lower cap was observed across the restart. D3 remains open. |
