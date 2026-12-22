@@ -270,7 +270,7 @@ All 208 zero fields occupied one content octet in \texttt{asn1tools} and none in
 
 After inspecting the archives we reconstructed one Format~1 tree with separate aligned PER code~\cite{x691}. Message lengths and digests matched 101/101 distinct \texttt{asn1tools} outputs and 0/101 OCUDU outputs on both hosts. This check excludes headers and E2AP and cannot certify a codec.
 
-Pycrate matched all 102 E2AP request and ACK IDs (100 holdout, two restart). From IEs 22 and 23, \texttt{asn1tools} decoded Style~2, Action~6 and $(0,q,0)$ for each scheduled maximum $q$. Both fields re-encoded identically. The 21 scheduled 100\% controls shared the E2SM message produced by synthetic input 101. The message alone cannot identify the proposal.
+Pycrate matched all 102 E2AP request and ACK IDs (100 holdout, two restart). From IEs 22 and 23, \texttt{asn1tools} decoded Style~2, Action~6 and $(0,q,0)$ for each scheduled maximum $q$. Both fields re-encoded identically. All 102 logged maxima matched the decoded values. The 21 restorations shared the message produced by synthetic input 101, but the writer logged 100\% for each before conversion. These records cannot establish upstream approval.
 
 \subsection{Paired admission pilot}
 We specified 24 cases to block and eight controls to allow before applying eight rules to the same inputs. We scored each decision against that specification, regardless of whether the rule used a capability. Table~\ref{tab:wp3-pairs} reports local decisions. The cases were deliberately selected and do not estimate population error rates.

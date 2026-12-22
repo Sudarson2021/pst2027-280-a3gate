@@ -277,9 +277,17 @@ Compare the output with the [reference](evidence/r1_january_review_20261222.json
 
 ## Archived writer values
 
+The [recorded results](evidence/r1_writer_values_20261222.json) reproduce the printed digest of the four-file laptop manifest. The counts and the request-minus-writer timestamp ranges come from the operator transcript. No raw writer lines are included. All 102 logged maxima matched, including all 21 scheduled restorations at 100%. The 100 WP2 records and two pilot records are reused throughout these checks.
+
 Run `python3 -IB experiments/r1_writer_values.py` to check the [January laptop record](evidence/r1_january_laptop_20261222.json), public report digest and the 21 scheduled restoration positions. Use `python3 -IB experiments/test_r1_writer_values.py -v` to exercise synthetic logs and file replacement checks. The public command reconstructs the manifest from the reported file hashes. It cannot recover private writer lines.
 
 The [original laptop check](docs/experiment-runbook.md#archived-writer-values) verifies all four January files and compares the two archived writer formats with the earlier decoded field report. Neither mode imports a radio writer or invokes Docker. A match establishes consistency across the selected records. The same transactions supplied the field and frame reviews.
+
+### D5 observation start
+
+Run `python3 -IB experiments/r1_d5_guard.py` to reconstruct the writer receipt and cross-check group sizes and restoration positions against the published fields. Run `python3 -IB experiments/test_r1_d5_guard.py -v` for synthetic boundary and extraction tests. The public WP2 table covers 50–250 ms after ACK. It cannot recover the first 50 ms.
+
+The [laptop procedure](docs/experiment-runbook.md#d5-observation-start) derives five 50 ms slices for each command. With the exported table, run `python3 -IB experiments/r1_d5_guard.py --table /path/to/bins.csv` to repeat both classifications. Verify the table against its original manifest first. Only the original archives can corroborate the first slice. D3 is excluded.
 
 ## Bounded model and paper
 

@@ -1,0 +1,66 @@
+{
+  "source": "Reconstructed from the laptop transcript and the output format at the recorded commit. The reconstructed manifest matches the digest printed on the laptop. Original writer logs remain private.",
+  "commit": "59912d2742150ee929df746b1526897eeb7715e9",
+  "utc": "2026-12-22T18:04:06Z",
+  "python": "3.12.3",
+  "public_manifest_sha256": "7025130ebfaedb81c9097d8efd6a09edee745828bf15d194a237d2b25956604a",
+  "tests_passed": 10,
+  "tests_total": 10,
+  "test_seconds": 0.049,
+  "january_manifest_sha256": "1adb6ad4fd94d421d3ac5fb64f38e9357b767c60291df4bbc8018aea6463ba78",
+  "fields_manifest_sha256": "5aed50a9da8ef4fa95256dc205f244bd8fe07f23439c5a91d7c038eb8be24f7b",
+  "report": {
+    "groups": {
+      "run1": {
+        "records": 50,
+        "value_matches": 50,
+        "value_exceptions": [],
+        "scheduled_100": 10,
+        "logged_100_at_these": 10,
+        "logged_101_at_these": 0,
+        "timing_exceptions": [],
+        "request_minus_writer_ns_min_max": [
+          1575000,
+          6446000
+        ]
+      },
+      "run2": {
+        "records": 50,
+        "value_matches": 50,
+        "value_exceptions": [],
+        "scheduled_100": 10,
+        "logged_100_at_these": 10,
+        "logged_101_at_these": 0,
+        "timing_exceptions": [],
+        "request_minus_writer_ns_min_max": [
+          1495000,
+          7673000
+        ]
+      },
+      "pilot": {
+        "records": 2,
+        "value_matches": 2,
+        "value_exceptions": [],
+        "scheduled_100": 1,
+        "logged_100_at_these": 1,
+        "logged_101_at_these": 0,
+        "timing_exceptions": [],
+        "request_minus_writer_ns_min_max": [
+          2274000,
+          3157000
+        ]
+      }
+    },
+    "status": "CONSISTENT",
+    "scope": "Writer log versus recorded control. No proof of upstream approval, authority or radio effect."
+  },
+  "reconstructed_entries": {
+    "environment.txt": "023b120253fb578396c5fa6f27e404a404813a5ffc3ac45c57f54c73b5c612a3",
+    "tests.txt": "56e300900752a23989d700c500acd3d6cd01a76d4cf2d83b1dbcc9a847efbbbc",
+    "writer.json": "dc87eb4299c60e8378b4453fde028e690a676c0ddf02edf20a5837a1f41baef8",
+    "summary.txt": "96c111fe92103bf9c127ed2d3e0db54760785711219c0a135dd3bb5e49f6544d"
+  },
+  "reported_manifest_sha256": "ed041e04f7e8287955d95672c4d977625915238e7a10bcbaecd60054e8dba4c0",
+  "new_radio_trials": 0,
+  "G2": "OPEN"
+}

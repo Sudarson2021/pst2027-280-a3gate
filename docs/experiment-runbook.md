@@ -483,6 +483,16 @@ Run `bash experiments/review_r1_writer_values.sh` once on the original laptop. I
 
 Keep raw logs private. The summary includes counts, exception positions and relative timing only. Review any flag before interpreting it. Even a consistent writer line cannot establish an earlier proposal, approval or independent application. No outcome here closes G2.
 
+### D5 observation start
+
+Run `bash experiments/review_r1_d5_guard.sh` on the original laptop. This offline diagnostic tests whether the 50 ms wait affects the recorded classifications. It uses both completed WP2 holdouts, including the first change from 100% to 20% in each. It requires no running UE, sudo, new traffic or radio command.
+
+1. Check the original writer receipt and its four entries. Replay the frozen scorer against each verified archive and match the published paired table. Exclude the separate D3 pilot from timing analysis.
+2. From each ACK, divide the next 250 ms into five consecutive 50 ms slices, including the left edge and excluding the right. Keep occupied new downlink slots, peak PRBs and source and UE datagram counts. The new `bins.csv` contains run number, attempt, previous and requested maxima and those 20 derived integers per command. It omits absolute times and identifiers.
+3. Compare [0,100) and [100,200) ms against the frozen [50,150) and [150,250) ms. Add adjacent counts and take the larger peak. Require agreement with direct 100 ms measurements for both starts and with all 200 published bins for the frozen start. Keep positive UE delivery, at least 30 Mbit/s source demand, at least 50 occupied slots in each bin and the one-PRB tolerance. Both bins must qualify. Report missing coverage separately.
+4. Print changes in reason by position. For each of 23 decreases per run, flag any first-slice peak more than one PRB above the new reference as a descriptive observation only. A single high peak cannot distinguish a transient from timing uncertainty. For a cap below 100%, two qualified bins both above the band yield a candidate for review. No candidate automatically establishes divergence.
+5. Re-read the table separately and compare the summaries. Preserve the original frozen results. These windows overlap by 150 ms and share the same commands. This comparison adds no trials, measures no online decision time and cannot close G2.
+
 ### D3 delivery and context
 
 The [timing audit](../evidence/r1_d3_timing_20261219.json) reproduced both final bins with zero source packets. As a follow-up, use the free terminal on the original laptop. The comparison uses the pilot and timing archives only. It requires no live session and sends no traffic.

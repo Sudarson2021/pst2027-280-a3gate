@@ -14,7 +14,7 @@ The [laptop comparison](../evidence/wp2_pair_review_laptop_20261222.json) checke
 |---|---|---|
 | D2. Did a second writer change the setting? | [One scheduled writer](../evidence/r1_d2_control_20261219.json) per run. 96 of 98 adjacent comparisons qualified. A later scheduled request can change the observed band. | Establish two separately approved writer identities, link each dispatch to its own request and response, and observe the first effect before the second write. Record whether the later command legitimately superseded the first. |
 | D3. Did the cap still apply across restart? | [One pilot](../evidence/r1_d3_timing_20261219.json) with a 20% ACK and two initial 10-PRB peaks. Source counts were zero in both final pre-stop bins. Scope across reattachment remains unestablished. | Establish whether the obligation survives reattachment and how the old and new targets map. Only then consider a repeat with qualified source demand through the actual stop and observation after reattachment before restoration. The later load-only rehearsal cannot fill the original gap. |
-| D4. Which value reached the controller? | [Offline checks](../evidence/r1_january_review_20261222.json) distinguish policy decisions from encoded values. All 102 archived requests followed in-range schedules. No live out-of-range trial is recorded. | Preserve the original proposal before conversion, its approval, the local decision and the exact effective value. If validation rejects it, record the rejection and stop there. For an authorised dispatch, link the encoded control to its E2 response and independently observe the applicable effect. |
+| D4. Which value reached the controller? | [Offline checks](../evidence/r1_january_review_20261222.json) distinguish policy decisions from encoded values. All [102 writer values](../evidence/r1_writer_values_20261222.json) agreed with their schedules and decoded fields, including 21 logged at 100%. No live out-of-range trial is recorded. | Preserve the original proposal before conversion, its approval, the local decision and the exact effective value. If validation rejects it, record the rejection and stop there. For an authorised dispatch, link the encoded control to its E2 response and independently observe the applicable effect. |
 
 ## Why retain the original proposal?
 
@@ -29,9 +29,21 @@ With minimum and dedicated ratios set to zero, the [fixed helper and codec](../e
 
 The tests use synthetic keys. The isolated signature check tests agreement with the signed proposal. The integrated monitor evaluates quota policy before comparing the approved candidate. A signature on 101 can therefore verify while policy still stops issuance. The fixture ends at local issuance. The separate A1–A3 regression includes the clean control and nine checks varying run, maximum or target.
 
-## Next check using existing data
+## What the writer recorded
 
-The WP2 and D3 writers printed the maximum immediately before calling the control helper. The [archived writer comparison](experiment-runbook.md#archived-writer-values) checks these records against all 102 scheduled and decoded maxima. It identifies the 21 restorations separately. The log can document the value recorded by the writer. Any upstream proposal and approval require their own evidence. The original holdout writer operated directly, outside the offline monitor.
+The [writer audit](../evidence/r1_writer_values_20261222.json) matched all 102 logged maxima to the schedule and decoded fields. Each of the 21 restorations logged 100% before the helper call. None logged 101%. The logged values resolve the ambiguity at that point in the software. They cannot identify any earlier proposal or establish approval. The direct writer ran outside the offline monitor.
+
+| Archive | Matched maxima | Logged 100% at restorations | Writer timestamp to request, ms |
+|---|---:|---:|---:|
+| WP2 run 1 | 50/50 | 10/10 | 1.575–6.446 |
+| WP2 run 2 | 50/50 | 10/10 | 1.495–7.673 |
+| D3 pilot | 2/2 | 1/1 | 2.274–3.157 |
+
+These ranges include logging and clock placement. They do not isolate network latency. The pilot remains inconclusive and WP2 run 1 position 34 remains UNKNOWN.
+
+## Benign timing control (D5)
+
+The [next replay](experiment-runbook.md#d5-observation-start) asks whether starting the same two-bin check at the ACK changes any classification compared with waiting 50 ms. The earlier window may include grants during a transition. A difference would show sensitivity to observation timing. It cannot determine the exact moment the scheduler applied the quota.
 
 ## Record for each future observation
 
