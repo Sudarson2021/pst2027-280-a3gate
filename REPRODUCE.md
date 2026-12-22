@@ -253,7 +253,13 @@ Run `python3 -IB experiments/test_r1_control_fields.py -v` for the metadata, tra
 "$D4_PYTHON" -IB experiments/test_r1_control_fields.py --example "$work/lib"
 ~~~
 
-This exercises five scheduled values on Ethernet and both Linux cooked layouts using synthetic data in memory. Three additional controls test trailing bytes, a different quota and a different requestor. A separate synthetic test uses temporary pcap records for the full 50 + 50 + 2 schedule with simulated joins. The [lab procedure](docs/experiment-runbook.md#archived-control-fields) checks the same decoder on the original pairs. Its outcome is pending.
+This exercises five scheduled values on Ethernet and both Linux cooked layouts using synthetic data in memory. Three additional controls test trailing bytes, a different quota and a different requestor. A separate synthetic test uses temporary pcap records for the full 50 + 50 + 2 schedule with simulated joins. The [lab procedure](docs/experiment-runbook.md#archived-control-fields) checks the same decoder on the original pairs. The [reported laptop run](evidence/r1_control_fields_20261221.json) decoded all 102 requests and matched the paired ACK identifiers. The 20% and 100% maxima occurred 21 times each. The other three occurred 20 times each. These are repeated in-range commands. No original out-of-range proposal can be inferred from a decoded maximum.
+
+## Paired WP2 effect replay
+
+Run `python3 -IB experiments/r1_paired_effects.py` to verify the [four reconstructed files](evidence/control_fields_reconstructed/), regenerate all 102 field rows from the schedules and rescore the two public post-ACK observations for attempt 34. Run `python3 -IB experiments/test_r1_paired_effects.py -v` for the synthetic and consistency tests. The four files reproduce the laptop manifest digest. This verifies transcription and schedule agreement. Packet-level validation still requires the original captures.
+
+The [lab procedure](docs/experiment-runbook.md#paired-wp2-effect-replay) creates a table of 50 pairs. With that table, `python3 -IB experiments/r1_paired_effects.py --table /path/to/paired.csv` recomputes the post-ACK scores. Each row has a position, a common decoded maximum and four bins ordered by run then time. Each bin records populated slots, peak PRBs and 1,200-byte source and UE payload packet counts. Multiply a count by 0.096 for Mbit/s in a 100 ms bin. The table omits pre-request observations, timestamps and packet identifiers. It cannot check the original joins or preconditions on its own.
 
 ## Bounded model and paper
 

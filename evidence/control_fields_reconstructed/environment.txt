@@ -1,0 +1,8 @@
+7d38bb60f10d112dd7a984fdd4573c375b8f8633
+2026-12-21T23:45:23Z
+Python 3.12.3
+pycrate 0.8.1
+asn1tools 0.167.0
+bitstruct 8.24.0
+pyparsing 3.3.4
+TShark (Wireshark) 4.4.0.

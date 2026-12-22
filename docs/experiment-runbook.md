@@ -455,6 +455,16 @@ First verify the earlier frame manifest, all five entries and the reconstructed 
 
 Check both field digests, decode the v5.00 service model with asn1tools 0.167.0 and require identical re-encodings of the two service model values. Check the Format 1 header, Style 2, Action 6, F1AP ID 0 and parameters 11, 12 and 13 against zero, the scheduled maximum and zero. Retain the three groups. Require equality with the previous screen and all 102 pairs for a complete report. Stop and inspect any unresolved case privately. A decoder or layout mismatch alone cannot establish a failed control. A match cannot establish authority, initial proposal, policy continuity or radio effect.
 
+On 21 December the [laptop report](../evidence/r1_control_fields_20261221.json) matched the scheduled triplets and request and ACK identifiers for 50, 50 and 2 pairs. The first two groups cover the two WP2 holdouts. The pilot uses two different attachments. Keep those two requests separate from holdout effect statistics.
+
+### Paired WP2 effect replay
+
+Run `bash experiments/review_r1_paired_effects.sh` on the original laptop. No new installation, packet capture, Docker access, privilege or radio session is needed. Verify the original field manifest and four files, then the two WP2 manifests and frozen reviewer hashes. Recompute all 100 score rows from the archived inputs using the original scorer in a temporary directory. Require exact agreement with the archived rows. Join each decoded triplet by run, schedule position and target. Preserve all 50 positions, including attempt 34. The D3 pilot is outside this comparison.
+
+For each quota report the number of pairs, pairs verified in both runs, pairs with the same ordered peak vector, and pairs with all four peaks exactly at the reference. Include sparse bins in peak comparisons. Verification still requires the original demand, delivery, slot coverage, timing and peak conditions. Equality of observed peaks alone never overrides UNKNOWN. These are descriptive counts on one schedule.
+
+The wrapper writes `paired.sha256` and a derived count table in a fresh evidence directory. It prints the [column definitions and counts](../REPRODUCE.md#paired-wp2-effect-replay) without host or device identifiers, addresses, timestamps, frame numbers or payloads. Keep raw data on the laptop.
+
 ### D3 delivery and context
 
 The [timing audit](../evidence/r1_d3_timing_20261219.json) reproduced both final bins with zero source packets. As a follow-up, use the free terminal on the original laptop. The comparison uses the pilot and timing archives only. It requires no live session and sends no traffic.

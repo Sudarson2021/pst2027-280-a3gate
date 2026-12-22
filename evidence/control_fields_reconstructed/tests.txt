@@ -1,0 +1,38 @@
+test_average (__main__.Archive.test_average) ... ok
+test_changed_reserve_order_same_totals (__main__.Archive.test_changed_reserve_order_same_totals) ... ok
+test_lost_tail (__main__.Archive.test_lost_tail) ... ok
+test_wrong_manifest (__main__.Archive.test_wrong_manifest) ... ok
+test_controls (__main__.Frames.test_controls) ... ok
+test_duplicate_frame (__main__.Frames.test_duplicate_frame) ... ok
+test_frame_number_and_endianness (__main__.Frames.test_frame_number_and_endianness) ... ok
+test_join_and_swapped_results (__main__.Frames.test_join_and_swapped_results) ... ok
+test_other_target (__main__.Frames.test_other_target) ... ok
+test_public_grid (__main__.Frames.test_public_grid) ... ok
+test_three_groups_with_synthetic_captures (__main__.Frames.test_three_groups_with_synthetic_captures) ... ok
+test_truncation (__main__.Frames.test_truncation) ... ok
+test_wrong_time (__main__.Frames.test_wrong_time) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.074s
+
+OK
+test_changed_verdict (__main__.Fields.test_changed_verdict) ... ok
+test_extra_command_in_ack (__main__.Fields.test_extra_command_in_ack) ... ok
+test_incomplete_or_ambiguous (__main__.Fields.test_incomplete_or_ambiguous) ... ok
+test_links_and_padding (__main__.Fields.test_links_and_padding) ... ok
+test_manifest_and_changed_entry (__main__.Fields.test_manifest_and_changed_entry) ... ok
+test_mislabelled (__main__.Fields.test_mislabelled) ... ok
+test_named_fields (__main__.Fields.test_named_fields) ... ok
+test_reallocated_totals (__main__.Fields.test_reallocated_totals) ... ok
+test_reference (__main__.Fields.test_reference) ... ok
+test_repeated_ie (__main__.Fields.test_repeated_ie) ... ok
+test_report_change (__main__.Fields.test_report_change) ... ok
+test_wrong_requestor (__main__.Fields.test_wrong_requestor) ... ok
+test_wrong_type (__main__.Fields.test_wrong_type) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.013s
+
+OK
+Synthetic pcap exercise passed for the full 50 + 50 + 2 schedule. No lab data.
+Synthetic decoder checks passed for five quotas and three link formats, plus three negative controls.

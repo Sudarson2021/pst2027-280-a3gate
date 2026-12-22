@@ -260,7 +260,7 @@ We terminated a worker after the insert, after the state update or immediately a
 
 The integrated monitor checked signed observations, proposals, critiques and approvals before local reservation. Of 38 cases, 15 stopped at issuance, 17 at reservation and six reserved successfully. All decisions and database states matched expectations across ten runs of the same suite with a logical clock, one policy and no E2 dispatch.
 
-Both hosts reproduced 113 signed quota cases and reopened states. Only 20, 35, 50, 75 and 100 reached reservation. Ten schema and 98 policy rejections preserved state and ledger.
+Both hosts reproduced 113 signed quota cases and reopened states. Only 20, 35, 50, 75 and 100 reached reservation. The 10 schema and 98 policy rejections preserved state and ledger.
 
 The Style~2, Action~6 helper preserved 0--100, mapped $-1$ to 0 and 101 to 100, and rejected 19 but accepted 20 at a minimum of 20. With minimum and dedicated ratios zero, 103 proposals yielded 101 distinct 79-byte messages in \texttt{asn1tools} 0.167.0. Audits therefore need both proposed and effective values.
 
@@ -268,9 +268,9 @@ On both hosts, \texttt{pycrate} 0.8.1 decoded the header and all 103 messages un
 
 All 208 zero fields occupied one content octet in \texttt{asn1tools} and none in OCUDU. Other segments matched. The distinct messages contain 203 zero and 100 positive integers. The shortest signed representation uses one octet for 0--100~\cite{x691}. Both Python encoders matched all 108 standalone cases on both hosts.
 
-After inspecting the archives, we reconstructed one Format~1 tree with separate aligned PER code~\cite{x691}. On both hosts, message lengths and digests matched 101/101 distinct \texttt{asn1tools} outputs and 0/101 OCUDU outputs. This excludes headers and E2AP and cannot certify a codec or explain either exception.
+After inspecting the archives we reconstructed one Format~1 tree with separate aligned PER code~\cite{x691}. Message lengths and digests matched 101/101 distinct \texttt{asn1tools} outputs and 0/101 OCUDU outputs on both hosts. This check excludes headers and E2AP and cannot certify a codec.
 
-In both holdouts and the restart pilot, all 102 archived requests (50, 50 and 2) contained the expected 8-byte header followed by the scheduled 79-byte message. Neither appeared in any paired ACK. This SHA-256 scan checked contiguous spans only. The restoration with sparse grants remains \textsc{Unknown} despite matching bytes.
+Pycrate matched E2AP request and ACK IDs for all 100 holdout commands and both restart pilot commands. From IEs 22 and 23, \texttt{asn1tools} decoded Style~2, Action~6 and quota ratios $(0,q,0)$ for each scheduled maximum $q$. Both fields re-encoded identically. All scheduled values were in range.
 
 \subsection{Paired admission pilot}
 We specified 24 cases to block and eight controls to allow before applying eight rules to the same inputs. We scored each decision against that specification, regardless of whether the rule used a capability. Table~\ref{tab:wp3-pairs} reports local decisions. The cases were deliberately selected and do not estimate population error rates.
@@ -349,7 +349,7 @@ A stronger claim fails even with all checks enabled. A run reserves the target, 
 \subsection{Verification and containment}
 We calibrated the DU observation rule on 36 earlier commands and checked source demand in separate 5 and 35~Mbit/s trials. We then froze the rule and ran the same 50-command sequence twice on one single-UE bench, with ten commands per setting in each run. The gNB restarted and the UE reattached between runs. The final ACK in run~1 and first request in run~2 were 9,895.957~s apart. Both the final 100\% restoration and the next baseline reached 48~PRBs. This gap precludes a continuity claim, and neither observation tests whether a lower cap survived the restart. We checked the prior grant band and slot coverage in two 100~ms bins before dispatch. After a 50~ms guard from the ACK, the offline reviewer scored two consecutive 100~ms bins. Each required at least 50 slots carrying new UE downlink data, at least 30~Mbit/s offered UDP traffic, positive UE delivery and a peak within one PRB of the reference. The observation window ended 250~ms after the ACK by design.
 
-All 100 requests received matching ACKs. Table~\ref{tab:wp2-holdouts} reports transport timing for every request, including the one with insufficient evidence of application. The longest sequence of VERIFIED commands was 33 in the first run and 50 in the second.
+Table~\ref{tab:wp2-holdouts} includes all 100 matched ACKs. The longest VERIFIED streaks were 33 and 50 commands.
 
 \begin{table}[t]
 \centering
@@ -368,7 +368,7 @@ Run & ACKs & VERIFIED & Median & p95 & Max.\\
 \end{tabular}
 \end{table}
 
-Command 34 requested restoration from 20\% to 100\%. In both runs, each scored bin reached 48 PRBs. The first run had 48 and 55 populated slots, so the first bin missed the minimum by two and the verdict remained UNKNOWN. The second run had 94 and 97 populated slots and the verdict was VERIFIED. Overall, 80/80 capped commands and 19/20 restorations verified. Neither run yielded a DIVERGED verdict. These counts describe coverage for a repeated sequence on one bench. Detection sensitivity and online decision latency remain unmeasured.
+Command 34 decoded to $(0,100,0)$ after a 20\% cap in both runs. Both bins peaked at 48 PRBs each time. With 48 and 55 populated slots, run~1 missed the minimum by two in the first bin (UNKNOWN). Run~2 had 94 and 97 slots (VERIFIED). Overall, 80/80 caps and 19/20 restorations verified. No verdict was DIVERGED. These repeated observations on one bench leave detection sensitivity and online decision latency unmeasured.
 
 In exploratory replays, 200 and 300~ms windows reproduced all frozen verdicts at tolerances of 0, 1 and 2 PRBs. At 500~ms, 98/100 verified at each tolerance. Run~1 command~9 (100\% to 20\%) became UNKNOWN. At 350--450~ms after the ACK, 48 slots carried new data versus 94 in run~2. Demand and delivery qualified and all five peaks in each run were 10~PRBs. No replay indicated divergence.
 

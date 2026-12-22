@@ -1,0 +1,12 @@
+Earlier frame manifest and five laptop files matched.
+run1 | ACK 50 | {'VERIFIED': 49, 'UNKNOWN': 1, 'DIVERGED': 0} | longest VERIFIED 33
+Request to ACK (ms) | median 0.8300 | p95 2.983 | max 4.452
+run2 | ACK 50 | {'VERIFIED': 50, 'UNKNOWN': 0, 'DIVERGED': 0} | longest VERIFIED 50
+Request to ACK (ms) | median 0.8165 | p95 1.979 | max 2.674
+Recovery setup SHA-256 at review ca924ce7470dc1baba3df31950fb44eb441bef6683be9d4bdf038d1acb79159b
+Recovery setup SHA-256 at review 40888d321d9618c6581242bec0993cf4f8939094a748243d3250ab8a4fd63055
+run1 50 named field matches | decoded maximum counts {20: 10, 35: 10, 50: 10, 75: 10, 100: 10}
+run2 50 named field matches | decoded maximum counts {20: 10, 35: 10, 50: 10, 75: 10, 100: 10}
+pilot 2 named field matches | decoded maximum counts {20: 1, 100: 1}
+Style 2, action 6, F1AP ID 0. Request and ACK identifiers matched.
+Offline decoding only. Original proposals, authority and radio effects require separate evidence.

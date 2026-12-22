@@ -1,0 +1,69 @@
+{
+  "scope": "Offline decode of the same 102 archived request and ACK pairs as the frame screen.",
+  "provenance": "Reconstructed from the operator transcript and published schedules. The reconstructed files reproduce the reported manifest digest. Original captures and logs remain on the lab host.",
+  "commit": "7d38bb60f10d112dd7a984fdd4573c375b8f8633",
+  "utc": "2026-12-21T23:45:23Z",
+  "python": "3.12.3",
+  "tshark": "4.4.0",
+  "packages": {
+    "pycrate": "0.8.1",
+    "asn1tools": "0.167.0",
+    "bitstruct": "8.24.0",
+    "pyparsing": "3.3.4"
+  },
+  "public_manifest_sha256": "066704d2b8fb45d32207173e1708233a7a13b76a9fc4872554c9600bf601079f",
+  "reported_manifest_sha256": "5aed50a9da8ef4fa95256dc205f244bd8fe07f23439c5a91d7c038eb8be24f7b",
+  "reconstructed_entries": {
+    "environment.txt": "4caef5cd74cfa567db3fd0dfc1ad743a951b5d273d4c8cfd944214b4a8d0ab03",
+    "tests.txt": "ef9a821d8e8fa7e06651808207b6f7e766cf7709fef59db269702e06ce626d4c",
+    "fields.json": "c172652c803d992f46725b19dcd9b75efe8c4adb35947a22cf4391d8ccaac045",
+    "summary.txt": "1c552abb4a0f9fc8b5f7e55aece88a08afcd896b38a617bb047392396a9546f9"
+  },
+  "prior_frames_sha256": "db4558a7c5c8300c0de9a1e351095e05c354819006e5bb4754ea979ccee07e8e",
+  "prior_files_checked": 5,
+  "unit_tests": {
+    "frames": 13,
+    "fields": 13
+  },
+  "procedure": 4,
+  "ran_function": 3,
+  "style": 2,
+  "action": 6,
+  "cu_ue_f1ap_id": 0,
+  "request_ack_id_matches": 102,
+  "header_ie": 22,
+  "message_ie": 23,
+  "ratio_parameter_ids": [
+    11,
+    12,
+    13
+  ],
+  "named_field_matches": {
+    "run1": 50,
+    "run2": 50,
+    "pilot": 2
+  },
+  "maxima_pct": {
+    "run1": {
+      "20": 10,
+      "35": 10,
+      "50": 10,
+      "75": 10,
+      "100": 10
+    },
+    "run2": {
+      "20": 10,
+      "35": 10,
+      "50": 10,
+      "75": 10,
+      "100": 10
+    },
+    "pilot": {
+      "20": 1,
+      "100": 1
+    }
+  },
+  "minimum_pct": 0,
+  "dedicated_pct": 0,
+  "limits": "The five in-range maxima repeat on one bench. The decoded fields do not establish original input, authority, continuity across the restart or delivery. WP2 effect verdicts are unchanged. D3 remains inconclusive and live D4 remains open."
+}
