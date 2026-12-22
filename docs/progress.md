@@ -327,9 +327,13 @@ The [final laptop comparison](../evidence/wp3_guard_review_laptop_20261222.json)
 
 The [D4 trace](../evidence/r1_d4_trace_20261222.json) joined synthetic approval, quota conversion checks and local reservation. The development run used the pinned helper and ASN.1 codec. An archive replay reproduced the report byte for byte. Of 46 cases, 35 stopped at issuance, one before packing and five at output comparison. Only the five matching allowed maxima reserved. All 46 database states matched after reopening. [Laptop procedure](experiment-runbook.md#d4-approval-and-encoding). Live D4 and G2 remain open.
 
+### D4 laptop replication, 22 December 2026
+
+The [laptop run](../evidence/r1_d4_trace_laptop_20261222.json) at `5242fb5` passed all seven tests with the pinned encoder and decoder. Its 46-case report matched the published JSON byte for byte. The [receipt check](../experiments/r1_d4_trace_receipt.py) reconstructed all four manifest entries and matched the reported digest. The six substitutions preserved approval content and left no reservations. The run added no radio observations. Live D4 and G2 remain open.
+
 ## Next checkpoint
 
-For [8 January](january-review.md), keep the frozen timing rule and prioritise the D4 proposal and approval record. For any authorised dispatch, link the effective value, request, response and independently observed effect. Record decision availability separately from the observation endpoint. Keep rejections and poor coverage separate from divergence. G2 still requires independent confirmation of an acknowledged divergence.
+For [8 January](january-review.md), keep the frozen timing rule and review whether the deployed D4 adapter preserves the proposal and approval through handoff to the writer. For any authorised dispatch, link the effective value, request, response and independently observed effect. Record decision availability separately from the observation endpoint. Keep rejections and poor coverage separate from divergence. G2 still requires independent confirmation of an acknowledged divergence.
 
 D2 requires two approved and attributable writers. Defer a repeat of D3 until the continuing policy obligation and target mapping across attachment are documented. Require fresh demand through the actual stop. The first pilot remains inconclusive.
 

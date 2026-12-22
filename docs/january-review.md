@@ -33,7 +33,7 @@ The tests use synthetic keys. The isolated signature check tests agreement with 
 
 ## What the adapter checks
 
-The [offline trace](../evidence/r1_d4_trace_20261222.json) asks whether a different value could reach the local reservation step. With the maximum set to 100% in both proposal and approval, three outcomes illustrate why we retain both sides of the conversion.
+The [laptop run](../evidence/r1_d4_trace_laptop_20261222.json) reproduced the development host's [46-case trace](../evidence/r1_d4_trace_20261222.json) byte for byte. Both hosts used the same codec versions. In each of the six substitution controls, the proposal, candidate, approval and capability content IDs matched the corresponding successful case. Each substitution left the reopened ledger empty. These are repeated checks of the same cases. With the maximum set to 100% in both proposal and approval, three outcomes illustrate why we retain both sides of the conversion.
 
 | Value offered to the adapter | Output record examined | Outcome after reopening SQLite |
 |---:|---|---|
@@ -44,6 +44,8 @@ The [offline trace](../evidence/r1_d4_trace_20261222.json) asks whether a differ
 The helper would encode 101% and 100% identically. Comparing its input to the approved value catches that change. In the last row 20% is an allowed quota, yet the recorded output disagrees with the approved command. The check rejects it before reservation.
 
 We crossed six signed maxima with six proposals (20, 35, 50, 75, 100 and 101) and added four matching cases at −1, 0, 19 and 99. Five reserved and 35 stopped at issuance. Six additional controls changed one adapter input or replaced the output record for each allowed quota with the next one in cyclic order. All six stopped before reservation. These are selected software checks. The adapter comparison is part of the test fixture. It gives no evidence that the deployed writer enforces these checks, that the capability signs the encoded bytes or that the radio applied a command. [Reproduce both modes](../REPRODUCE.md#d4-approval-and-encoding).
+
+**Decision for 8 January.** Can the deployed adapter link the original approval to the exact message handed to the writer for the same target and version? Review one authorised, in-range transaction with that evidence before drawing any conclusion about live enforcement. A local rejection has no E2 response. The earlier direct-writer records cannot supply the missing approval.
 
 ## What the writer recorded
 

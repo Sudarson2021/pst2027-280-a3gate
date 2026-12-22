@@ -596,7 +596,9 @@ Run the [offline trace](../REPRODUCE.md#d4-approval-and-encoding) without a radi
 )
 ~~~
 
-Retain the new directory and `trace.sha256`. The wrapper compares `trace.json` byte for byte. A mismatch stops the run. The local monitor checks the original maximum before the adapter compares its input and output. Rejection at any of these stages leaves the reopened ledger empty. The fixed header does not establish a live mapping to the synthetic target.
+The [22 December laptop run](../evidence/r1_d4_trace_laptop_20261222.json) matched the public report with the pinned codec. To verify the receipt without installing dependencies, run `python3 -IB experiments/r1_d4_trace_receipt.py`. To compare the saved files, pass `--archive` followed by the original output directory from that run.
+
+For a new replication, retain the new directory and `trace.sha256`. The wrapper compares `trace.json` byte for byte. A mismatch stops the run. The local monitor checks the original maximum before the adapter compares its input and output. Rejection at any of these stages leaves the reopened ledger empty. The fixed header does not establish a live mapping to the synthetic target.
 
 ### D4 before message packing
 

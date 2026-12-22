@@ -52,6 +52,9 @@ The [laptop record](evidence/r1_d4_prepack_laptop_20261220.json) identifies the 
 
 The [46-case trace](evidence/r1_d4_trace_20261222.json) links the synthetic WP3 approval to one fixed E2SM-RC Format 1 fixture. The development run used Python 3.12.16, cryptography 50.0.0 and the three [pinned packages](experiments/d4-requirements.txt). It produced the same report with the real packer and with archived output values.
 
+The [laptop replication](evidence/r1_d4_trace_laptop_20261222.json) used Python 3.12.3, SQLite 3.45.1 and cryptography 41.0.7. The pinned codec packages were identical on both hosts. All seven tests passed and the wrapper compared the laptop trace byte for byte with the public report. Count the 46 cases once.
+
+- **Receipt check.** Run `python3 -IB experiments/r1_d4_trace_receipt.py` with the standard library alone. This reconstructs the laptop manifest from the transcript and public JSON. It also pairs the six substitutions with the corresponding clean approvals. The manifest digest checks consistency with the supplied transcript. It does not authenticate the machine or operator. To compare the files from the original run, append `--archive /path/to/original/output`. A new run will have a different time and manifest.
 - **Public replay.** Run `python3 -IB experiments/r1_d4_trace.py` and `python3 -IB experiments/test_r1_d4_trace.py -v`. This repeats signing, validation, the adapter comparison and SQLite checks. It looks up the [archived codec values](evidence/r1_d4_codec_20261220.json) without running the upstream encoder.
 - **Encoder replication.** Use the shell block in [Optional D4 codec replay](#optional-d4-codec-replay) below. Replace just the final line beginning with `bash experiments/` inside its subshell with these two lines. The first adds the signing library to the temporary environment.
 

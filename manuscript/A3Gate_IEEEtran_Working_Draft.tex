@@ -264,7 +264,7 @@ Both hosts reproduced 113 signed quota cases and reopened states. Only 20, 35, 5
 
 The helper preserved 0--100, mapped $-1$ to 0 and 101 to 100, and rejected 19 but accepted 20 at a minimum of 20. With both companion ratios zero, 103 proposals yielded 101 distinct 79-byte messages in \texttt{asn1tools} 0.167.0. We tested all four combinations of signed and proposed maxima of 100 and 101. On both hosts, the offline monitor issued a capability only when both values were 100.
 
-We then linked approval to encoding in 46 synthetic cases. Of 40 input combinations, 35 stopped at issuance and five reserved locally. In six further controls, the adapter check stopped a change from 100 to 101 before packing and rejected five substituted output records before reservation. Each substituted record described another allowed quota. No E2 request was sent.
+Both hosts reproduced the same trace for 46 synthetic cases linking approval to encoding. Of 40 input combinations, 35 stopped at issuance and five reserved locally. The adapter check stopped a change from 100 to 101 before packing, even though both encode identically. It also rejected five substituted output records for other allowed quotas before reservation. No E2 request was sent.
 
 On both hosts, \texttt{pycrate} 0.8.1 decoded the header and all 103 messages under v5.00 with full consumption and structure agreement. Re-encoding 20\% raised \texttt{IndexError}, even in a fresh process. OCUDU recovered every triplet and reproduced the header bytes. Its messages occupied 76 bytes for two zero maxima and 77 otherwise. Pycrate decoded all 103, while \texttt{asn1tools} raised \texttt{ValueError} on each.
 
