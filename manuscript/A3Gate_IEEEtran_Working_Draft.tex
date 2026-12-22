@@ -347,9 +347,9 @@ ACK promotes state to VERIFIED & PENDING & 3\\
 A stronger claim fails even with all checks enabled. A run reserves the target, an external change occurs without a registry update, and the adapter dispatches before observing the change. P5 constrains the monitor's known state. The three transitions establish a possible observation gap in the model. Its duration and incidence on the radio bench remain unmeasured.
 
 \subsection{Verification and containment}
-We calibrated the DU observation rule on 36 earlier commands and checked source demand in separate 5 and 35~Mbit/s trials. We then froze the rule and ran the same 50-command sequence twice on one single-UE bench, with ten commands per setting in each run. The gNB restarted and the UE reattached between runs. The final ACK in run~1 and first request in run~2 were 9,895.957~s apart. Both the final 100\% restoration and the next baseline reached 48~PRBs. This gap precludes a continuity claim, and neither observation tests whether a lower cap survived the restart. We checked the prior grant band and slot coverage in two 100~ms bins before dispatch. After a 50~ms guard from the ACK, the offline reviewer scored two consecutive 100~ms bins. Each required at least 50 slots carrying new UE downlink data, at least 30~Mbit/s offered UDP traffic, positive UE delivery and a peak within one PRB of the reference. The observation window ended 250~ms after the ACK by design.
+After calibrating on 36 commands and checking demand at 5 and 35~Mbit/s, we froze the rule. We repeated one 50-command sequence (ten per setting) on a single-UE bench. Between runs the gNB restarted and the UE reattached. Run~1's last ACK preceded run~2's first request by 9,895.957~s. Both the final 100\% restoration and next baseline reached 48~PRBs, leaving continuity of lower caps untested.
 
-Table~\ref{tab:wp2-holdouts} includes all 100 matched ACKs. The longest VERIFIED streaks were 33 and 50 commands.
+We checked the prior band and coverage in two 100~ms bins before dispatch. The offline reviewer scored two more from 50 to 250~ms after ACK. Each required 50 or more slots with new UE downlink data, at least 30~Mbit/s offered UDP traffic, positive UE delivery and a peak within one PRB of the reference. The longest VERIFIED streaks were 33 and 50 (Table~\ref{tab:wp2-holdouts}).
 
 \begin{table}[t]
 \centering
@@ -368,13 +368,15 @@ Run & ACKs & VERIFIED & Median & p95 & Max.\\
 \end{tabular}
 \end{table}
 
-All 200 post-ACK bins reached the exact reference peak. Both runs met the criteria at 49/50 positions. At position~34, both decoded $(0,100,0)$ after a 20\% cap and peaked twice at 48~PRBs. Slot counts were 48 and 55 (UNKNOWN) versus 94 and 97 (VERIFIED). Overall, 80/80 caps and 19/20 restorations verified. No verdict was DIVERGED. Detection sensitivity and online latency remain unmeasured.
+All 200 frozen bins reached their reference peaks. We verified 80/80 caps and 19/20 restorations with no DIVERGED verdict. At position~34 both runs restored 100\% from 20\% and reached 48~PRBs twice. Run~1 had 48 and 55 slots (UNKNOWN), run~2 had 94 and 97 (VERIFIED). Detection sensitivity and online latency remain unmeasured.
 
-Across the 49 jointly verified pairs, the median absolute difference in 200~ms UE payload rate was 0.288~Mbit/s. At position~50, both runs peaked at 48~PRBs but delivery differed most (343 versus 535 datagrams, 16.464 versus 25.680~Mbit/s).
+For the 49 jointly verified pairs, the median absolute UE rate difference over 200~ms was 0.288~Mbit/s. The largest occurred at position~50 despite equal 48-PRB peaks (343 versus 535 datagrams, 16.464 versus 25.680~Mbit/s).
 
-In exploratory replays, 200 and 300~ms windows reproduced all frozen verdicts at tolerances of 0, 1 and 2 PRBs. At 500~ms, 98/100 verified at each tolerance. Run~1 command~9 (100\% to 20\%) became UNKNOWN. At 350--450~ms after the ACK, 48 slots carried new data versus 94 in run~2. Demand and delivery qualified and all five peaks in each run were 10~PRBs. No replay indicated divergence.
+Starting at ACK verified 98/100 with all 200 peaks still exact. Only run~2 command~16 (100\% to 75\%) became UNKNOWN, shortening the longest streak from 50 to 34. Slot counts changed from 65 and 61 to 85 and 32. All four peaks were 39~PRBs. The windows overlap by 150~ms and cannot establish application delay.
 
-From 250 to 4,250~ms after each ACK, 17 of 4,000 distinct 100~ms bins lacked slot coverage despite matching peaks. These 13 episodes (100--300~ms) affected 30 of 3,900 overlapping adjacent pairs. The other 3,870 matched. All 39 pairs matched for 44/50 commands in run~1 and 46/50 in run~2. All ten affected commands initially verified. Run~1 command~34 remained UNKNOWN despite at least 81 slots per later bin. Thus 89/100 commands met both the initial and all later checks. These overlapping observations add no independent trials.
+With the 50~ms guard, 200 and 300~ms windows preserved all verdicts at tolerances of 0, 1 and 2~PRBs. At 500~ms, 98/100 verified at each tolerance. Run~1 command~9 (100\% to 20\%) became UNKNOWN with 48 slots at 350--450~ms versus 94 in run~2. Demand and delivery qualified. All ten peaks were 10~PRBs.
+
+From 250 to 4,250~ms after ACK, 17/4,000 distinct 100~ms bins lacked coverage despite matching peaks. These 13 episodes (100--300~ms) affected 30/3,900 overlapping pairs. All 39 pairs matched for 44/50 commands in run~1 and 46/50 in run~2. Run~1 command~34 remained UNKNOWN despite at least 81 slots per later bin. Thus 89/100 met both initial and later checks. These replays add no independent trials.
 
 In a restart pilot, peaks fell from 48 to 10~PRBs in both 100~ms bins after the 20\% ACK. The stop request came 33.544~s after the first source packet of a nominal 30~s flow. The last source packet preceded the request by 3.521~s. All 35 complete 100~ms bins before the stop were empty at the source. The final two bins still peaked at 10~PRBs across 93 and 94 populated slots. The UE received 61 and 62 datagrams. All 123 matched unique earlier source records by flow and first 32 payload bytes, with median capture gaps of 8.365 and 8.366~s. These gaps do not locate the delay. Without source demand the pre-stop verdict was UNKNOWN.
 

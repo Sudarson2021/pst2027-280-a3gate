@@ -485,6 +485,8 @@ Keep raw logs private. The summary includes counts, exception positions and rela
 
 ### D5 observation start
 
+The [original replay](../evidence/r1_d5_guard_20261222.json) is complete. To inspect that export, use the [read-only comparison](../REPRODUCE.md#d5-observation-start). The following steps describe how to regenerate it.
+
 Run `bash experiments/review_r1_d5_guard.sh` on the original laptop. This offline diagnostic tests whether the 50 ms wait affects the recorded classifications. It uses both completed WP2 holdouts, including the first change from 100% to 20% in each. It requires no running UE, sudo, new traffic or radio command.
 
 1. Check the original writer receipt and its four entries. Replay the frozen scorer against each verified archive and match the published paired table. Exclude the separate D3 pilot from timing analysis.

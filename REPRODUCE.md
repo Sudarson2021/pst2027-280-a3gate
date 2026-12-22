@@ -285,9 +285,13 @@ The [original laptop check](docs/experiment-runbook.md#archived-writer-values) v
 
 ### D5 observation start
 
-Run `python3 -IB experiments/r1_d5_guard.py` to reconstruct the writer receipt and cross-check group sizes and restoration positions against the published fields. Run `python3 -IB experiments/test_r1_d5_guard.py -v` for synthetic boundary and extraction tests. The public WP2 table covers 50–250 ms after ACK. It cannot recover the first 50 ms.
+Run `python3 -IB experiments/r1_d5_review.py` to reconstruct the [timing comparison](evidence/r1_d5_guard_20261222.json). The [derived export](evidence/r1_d5_guard_20261222/) includes the original count table and manifest. All four reconstructed text files match the corresponding manifest entries. The public check compares the reported change with a replay of all 100 rows, independently reassembles the bins and verifies the frozen counts, exact peaks, demand, delivery and sparse positions. The longest verified sequences in runs 1 and 2 are 33 and 34 for the earlier start and 33 and 50 under the frozen rule. The exported counts reproduce both sets of verdicts. The raw captures and DU logs remain private.
 
-The [laptop procedure](docs/experiment-runbook.md#d5-observation-start) derives five 50 ms slices for each command. With the exported table, run `python3 -IB experiments/r1_d5_guard.py --table /path/to/bins.csv` to repeat both classifications. Verify the table against its original manifest first. Only the original archives can corroborate the first slice. D3 is excluded.
+On the original laptop run `python3 -IB experiments/r1_d5_review.py --archive "$HOME/Downloads/ric-graded-assurance/evidence/r1-d5-guard-ZkWXNj"`. The read-only check verifies the reported manifest and all five files, compares all 100 rows with the reported outcomes and prints both observation windows for the two affected commands. The expected SHA-256 of `guard.sha256` is `e4fc3fa1277ac1f601c18f46e5116515d95ab1b9bbb94fbcf3c30cbe9df93aac`.
+
+Run `python3 -IB experiments/r1_d5_guard.py` to reconstruct the writer receipt and cross-check group sizes and restoration positions against the published fields. Run `python3 -IB experiments/test_r1_d5_guard.py -v` for synthetic boundary and extraction tests. The earlier WP2 table covers 50–250 ms after ACK. The D5 export adds the first 50 ms and separates the remaining slices.
+
+The [laptop procedure](docs/experiment-runbook.md#d5-observation-start) derives five 50 ms slices for each command. To run the original comparison directly, use `python3 -IB experiments/r1_d5_guard.py --table evidence/r1_d5_guard_20261222/bins.csv`. Only the original archives can corroborate the raw observations. D3 is excluded.
 
 ## Bounded model and paper
 

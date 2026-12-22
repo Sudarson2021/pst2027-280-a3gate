@@ -1,0 +1,47 @@
+{
+  "source": "Original laptop bins.csv and guard.sha256 with four reconstructed text files. All five entries match the manifest. Both starts reuse the same WP2 holdouts.",
+  "commit": "e08f8aa0507e17f502fcc6ea89e456391aa93968",
+  "public_manifest_sha256": "c5a0f004c6f6f89758d1899644b49943a894653790f4c3530f10da9d638400b4",
+  "utc": "2026-12-22T22:27:44Z",
+  "python": "3.12.3",
+  "tests_passed": 11,
+  "tests_total": 11,
+  "test_seconds": 3.223,
+  "reported_manifest_sha256": "e4fc3fa1277ac1f601c18f46e5116515d95ab1b9bbb94fbcf3c30cbe9df93aac",
+  "bins_sha256": "3627cc9a72fac0fb1ff6c9ecf159ecc6e1f725d1b413b25ce486b0efd53e1bd3",
+  "writer_manifest_sha256": "ed041e04f7e8287955d95672c4d977625915238e7a10bcbaecd60054e8dba4c0",
+  "paired_csv_sha256": "2b877580533a7372aebea87034e6bbbcf85004c1c734bb69e410fc30d5d48567",
+  "windows_ms_from_ack": {"at_ack": [[0,100],[100,200]], "frozen": [[50,150],[150,250]]},
+  "change_columns": ["attempt", "reason_at_ack", "reason_frozen"],
+  "reported": {
+    "run1": {
+      "at_ack": {"VERIFIED": 49, "sparse_slots": 1},
+      "candidates_at_ack": [],
+      "changes": [],
+      "decreases": 23,
+      "decreases_above_band_in_first_50ms": [],
+      "frozen": {"VERIFIED": 49, "sparse_slots": 1}
+    },
+    "run2": {
+      "at_ack": {"VERIFIED": 49, "sparse_slots": 1},
+      "candidates_at_ack": [],
+      "changes": [[16, "sparse_slots", "cap_effect"]],
+      "decreases": 23,
+      "decreases_above_band_in_first_50ms": [],
+      "frozen": {"VERIFIED": 50}
+    }
+  },
+  "derived": {
+    "at_ack": {"verified": 98, "unknown": 2, "jointly_verified_positions": 48, "longest_by_run": [33,34]},
+    "frozen": {"verified": 99, "unknown": 1, "jointly_verified_positions": 49, "longest_by_run": [33,50]},
+    "changed": {"run": 2, "attempt": 16, "prior_pct": 100, "maximum_pct": 75, "frozen_slots": [65,61], "frozen_peaks_prbs": [39,39]}
+  },
+  "table_audit": {
+    "at_ack": {"exact_peaks": 200, "sparse_bins": [[1,34,1,47],[1,34,2,48],[2,16,2,32]], "min_source_packets": 362, "min_ue_packets": 51},
+    "frozen": {"exact_peaks": 200, "sparse_bins": [[1,34,1,48]], "min_source_packets": 358, "min_ue_packets": 48}
+  },
+  "sparse_columns": ["run","attempt","bin_number","slots"],
+  "new_radio_trials": 0,
+  "G2": "OPEN",
+  "limits": "The two starts share 150 ms. Slot coverage changed the verdict. Neither application delay nor divergence is established. The original 50 ms guard remains the primary analysis."
+}

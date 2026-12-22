@@ -43,7 +43,16 @@ These ranges include logging and clock placement. They do not isolate network la
 
 ## Benign timing control (D5)
 
-The [next replay](experiment-runbook.md#d5-observation-start) asks whether starting the same two-bin check at the ACK changes any classification compared with waiting 50 ms. The earlier window may include grants during a transition. A difference would show sensitivity to observation timing. It cannot determine the exact moment the scheduler applied the quota.
+The [laptop replay](../evidence/r1_d5_guard_20261222.json) moved the same two 100 ms bins 50 ms earlier. One of 100 verdicts changed. It matters because the milestone counts consecutive verified commands.
+
+| Observation start | Verified commands | Unknown commands | Positions verified in both runs | Longest streak in run 1 | Longest streak in run 2 |
+|---|---:|---:|---:|---:|---:|
+| At ACK, exploratory | 98/100 | 2 | 48/50 | 33 | 34 |
+| ACK + 50 ms, frozen | 99/100 | 1 | 49/50 | 33 | 50 |
+
+Run 2 command 16 reduced the maximum from 100% to 75%. The [five 50 ms slices](../evidence/r1_d5_guard_20261222/) had 39, 46, 19, 13 and 48 populated slots. Starting at the ACK gave 85 and 32 slots. The second bin missed the 50-slot minimum. After the frozen wait, 65 and 61 slots carried data and both peaks reached the 39-PRB reference. Command 16 therefore split the earlier sequence into 15 and 34 verified commands. All 200 peaks at each start matched their references. Run 1 command 34 stayed UNKNOWN at both starts, with 47 and 48 slots versus 48 and 55.
+
+Across 46 decreases, the laptop reported zero first-slice peaks above the new band in the first 50 ms. Neither start yielded a sustained overshoot candidate. The two windows share 150 ms per command, so this is one paired comparison. Keep the frozen rule as the primary result. The timing comparison cannot establish when the scheduler applied a command or which wait would be optimal on another bench. [Review procedure](experiment-runbook.md#d5-observation-start)
 
 ## Record for each future observation
 

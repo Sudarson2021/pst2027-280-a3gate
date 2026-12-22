@@ -1,0 +1,11 @@
+Writer receipt reconstructed. 102 matches including 21 logged restorations at 100%.
+Original writer manifest and four files matched.
+run1 | ACK 50 | {'VERIFIED': 49, 'UNKNOWN': 1, 'DIVERGED': 0} | longest VERIFIED 33
+Request to ACK (ms) | median 0.8300 | p95 2.983 | max 4.452
+run2 | ACK 50 | {'VERIFIED': 50, 'UNKNOWN': 0, 'DIVERGED': 0} | longest VERIFIED 50
+Request to ACK (ms) | median 0.8165 | p95 1.979 | max 2.674
+100 commands | changes [attempt, reason at ACK, reason after 50 ms]
+run1 {"at_ack": {"VERIFIED": 49, "sparse_slots": 1}, "candidates_at_ack": [], "changes": [], "decreases": 23, "decreases_above_band_in_first_50ms": [], "frozen": {"VERIFIED": 49, "sparse_slots": 1}}
+run2 {"at_ack": {"VERIFIED": 49, "sparse_slots": 1}, "candidates_at_ack": [], "changes": [[16, "sparse_slots", "cap_effect"]], "decreases": 23, "decreases_above_band_in_first_50ms": [], "frozen": {"VERIFIED": 50}}
+Exploratory timing comparison. First 50 ms peaks alone cannot establish delay or divergence.
+Frozen WP2 unchanged. No new trial. G2 OPEN.
