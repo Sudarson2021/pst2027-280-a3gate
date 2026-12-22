@@ -1,0 +1,17 @@
+test_different_decoded_field (__main__.Paired.test_different_decoded_field) ... ok
+test_nonintegral_count (__main__.Paired.test_nonintegral_count) ... ok
+test_order_and_missing (__main__.Paired.test_order_and_missing) ... ok
+test_peak_equality_independent_of_coverage (__main__.Paired.test_peak_equality_independent_of_coverage) ... ok
+test_private_layout_with_synthetic_logs (__main__.Paired.test_private_layout_with_synthetic_logs) ... ok
+test_private_manifest (__main__.Paired.test_private_manifest) ... ok
+test_public_reconstruction (__main__.Paired.test_public_reconstruction) ... ok
+test_quality_boundaries (__main__.Paired.test_quality_boundaries) ... ok
+test_replaced_entry (__main__.Paired.test_replaced_entry) ... ok
+test_same_total_wrong_run (__main__.Paired.test_same_total_wrong_run) ... ok
+test_tolerance_distinct_from_equality (__main__.Paired.test_tolerance_distinct_from_equality) ... ok
+test_wrong_maximum_count (__main__.Paired.test_wrong_maximum_count) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 2.169s
+
+OK

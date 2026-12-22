@@ -465,6 +465,10 @@ For each quota report the number of pairs, pairs verified in both runs, pairs wi
 
 The wrapper writes `paired.sha256` and a derived count table in a fresh evidence directory. It prints the [column definitions and counts](../REPRODUCE.md#paired-wp2-effect-replay) without host or device identifiers, addresses, timestamps, frame numbers or payloads. Keep raw data on the laptop.
 
+### Verifying the original paired export
+
+The [22 December summary](../evidence/wp2_paired_20261222.json) records the output of the original replay at `d89ffcf`. Use the [archive check](../REPRODUCE.md#reviewing-the-22-december-paired-results) on the public table, then compare with that directory using `--archive`. It checks the five original file hashes, the CSV schema, all 50 positions and their post-ACK outcomes. Preserve the original directory. If the check fails, retain the reported aggregates separately and investigate the discrepancy before using the affected copy. No radio session or elevated privileges are needed.
+
 ### D3 delivery and context
 
 The [timing audit](../evidence/r1_d3_timing_20261219.json) reproduced both final bins with zero source packets. As a follow-up, use the free terminal on the original laptop. The comparison uses the pilot and timing archives only. It requires no live session and sends no traffic.

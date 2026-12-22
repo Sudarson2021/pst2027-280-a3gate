@@ -1,0 +1,33 @@
+{
+  "scope": "Two archived WP2 holdouts on one bench, matched by schedule position. No D3 commands or additional trials.",
+  "provenance": "Original operator-supplied paired.csv and paired.sha256. The four reconstructed text files match the original manifest. The delivery comparison was computed after the replay from the derived CSV.",
+  "commit": "d89ffcfe1200fa30c0d862358d297235e8d0f3a8",
+  "utc": "2026-12-22T17:30:42Z",
+  "python": "3.12.3",
+  "tests_passed": 12,
+  "public_manifest_sha256": "53e1a09a912f972d8bd034b7515050d384541ea62cf12b1f371c89e0597e8dbf",
+  "field_manifest_sha256": "5aed50a9da8ef4fa95256dc205f244bd8fe07f23439c5a91d7c038eb8be24f7b",
+  "reported_paired_manifest_sha256": "7d4f070b2661b63671b9fc406dcb6a783301bc0a18a4b49d0fa5b8c15f4d5e1d",
+  "csv_sha256": "2b877580533a7372aebea87034e6bbbcf85004c1c734bb69e410fc30d5d48567",
+  "columns": ["decoded_max_pct", "reference_prbs", "pairs", "both_verified", "identical_peak_pairs", "both_exact_reference"],
+  "rows": [
+    [20, 10, 10, 10, 10, 10],
+    [35, 18, 10, 10, 10, 10],
+    [50, 26, 10, 10, 10, 10],
+    [75, 39, 10, 10, 10, 10],
+    [100, 48, 10, 9, 10, 10]
+  ],
+  "commands": {"VERIFIED": 99, "UNKNOWN": 1, "DIVERGED": 0},
+  "paired_positions": 50,
+  "both_verified": 49,
+  "exact_peak_bins": 200,
+  "bins_per_command": 2,
+  "exception": {"position": 34, "run": 1, "reason": "sparse_slots"},
+  "delivery_method": "Sum UE counts in two consecutive 100 ms bins, multiply by 48 kbit/s per 1200-byte datagram and take absolute differences between runs. The verified subset excludes only position 34.",
+  "maxima_columns": ["position", "run1_kbps", "run2_kbps"],
+  "delivery_kbps": {
+    "all": {"pairs": 50, "different_counts": 43, "median_absolute_gap_kbps": 312, "maximum_absolute_gap_kbps": 12528, "maxima": [[34, 14256, 26784]]},
+    "both_verified": {"pairs": 49, "different_counts": 42, "median_absolute_gap_kbps": 288, "maximum_absolute_gap_kbps": 9216, "maxima": [[50, 16464, 25680]]}
+  },
+  "limits": "Repeated schedule on one bench. Peak agreement includes the sparse observation. No evidence of an acknowledged divergence or a throughput guarantee."
+}

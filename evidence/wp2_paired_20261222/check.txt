@@ -1,0 +1,8 @@
+run1 attempt 34 decoded [0, 100, 0] slots [48, 55] peaks [48, 48] UNKNOWN
+run2 attempt 34 decoded [0, 100, 0] slots [94, 97] peaks [48, 48] VERIFIED
+20 {'pairs': 10, 'both_verified': 10, 'identical_peak_pairs': 10, 'both_exact_reference': 10}
+35 {'pairs': 10, 'both_verified': 10, 'identical_peak_pairs': 10, 'both_exact_reference': 10}
+50 {'pairs': 10, 'both_verified': 10, 'identical_peak_pairs': 10, 'both_exact_reference': 10}
+75 {'pairs': 10, 'both_verified': 10, 'identical_peak_pairs': 10, 'both_exact_reference': 10}
+100 {'pairs': 10, 'both_verified': 9, 'identical_peak_pairs': 10, 'both_exact_reference': 10}
+All 50 positions retained. Peak equality includes sparse bins. No new trials.

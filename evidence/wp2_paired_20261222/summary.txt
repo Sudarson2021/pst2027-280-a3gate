@@ -1,0 +1,13 @@
+run1 attempt 34 decoded [0, 100, 0] slots [48, 55] peaks [48, 48] UNKNOWN
+run2 attempt 34 decoded [0, 100, 0] slots [94, 97] peaks [48, 48] VERIFIED
+Field manifest and all four private files matched. D3 excluded from pairing.
+run1 | ACK 50 | {'VERIFIED': 49, 'UNKNOWN': 1, 'DIVERGED': 0} | longest VERIFIED 33
+Request to ACK (ms) | median 0.8300 | p95 2.983 | max 4.452
+run2 | ACK 50 | {'VERIFIED': 50, 'UNKNOWN': 0, 'DIVERGED': 0} | longest VERIFIED 50
+Request to ACK (ms) | median 0.8165 | p95 1.979 | max 2.674
+20 {'pairs': 10, 'both_verified': 10, 'identical_peak_pairs': 10, 'both_exact_reference': 10}
+35 {'pairs': 10, 'both_verified': 10, 'identical_peak_pairs': 10, 'both_exact_reference': 10}
+50 {'pairs': 10, 'both_verified': 10, 'identical_peak_pairs': 10, 'both_exact_reference': 10}
+75 {'pairs': 10, 'both_verified': 10, 'identical_peak_pairs': 10, 'both_exact_reference': 10}
+100 {'pairs': 10, 'both_verified': 9, 'identical_peak_pairs': 10, 'both_exact_reference': 10}
+All 50 positions retained. Peak equality includes sparse bins. No new trials.

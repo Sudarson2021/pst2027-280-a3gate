@@ -368,7 +368,9 @@ Run & ACKs & VERIFIED & Median & p95 & Max.\\
 \end{tabular}
 \end{table}
 
-Command 34 decoded to $(0,100,0)$ after a 20\% cap in both runs. Both bins peaked at 48 PRBs each time. With 48 and 55 populated slots, run~1 missed the minimum by two in the first bin (UNKNOWN). Run~2 had 94 and 97 slots (VERIFIED). Overall, 80/80 caps and 19/20 restorations verified. No verdict was DIVERGED. These repeated observations on one bench leave detection sensitivity and online decision latency unmeasured.
+All 200 post-ACK bins reached the exact reference peak. Both runs met the criteria at 49/50 positions. At position~34, both decoded $(0,100,0)$ after a 20\% cap and peaked twice at 48~PRBs. Slot counts were 48 and 55 (UNKNOWN) versus 94 and 97 (VERIFIED). Overall, 80/80 caps and 19/20 restorations verified. No verdict was DIVERGED. Detection sensitivity and online latency remain unmeasured.
+
+Across the 49 jointly verified pairs, the median absolute difference in 200~ms UE payload rate was 0.288~Mbit/s. At position~50, both runs peaked at 48~PRBs but delivery differed most (343 versus 535 datagrams, 16.464 versus 25.680~Mbit/s).
 
 In exploratory replays, 200 and 300~ms windows reproduced all frozen verdicts at tolerances of 0, 1 and 2 PRBs. At 500~ms, 98/100 verified at each tolerance. Run~1 command~9 (100\% to 20\%) became UNKNOWN. At 350--450~ms after the ACK, 48 slots carried new data versus 94 in run~2. Demand and delivery qualified and all five peaks in each run were 10~PRBs. No replay indicated divergence.
 
@@ -465,7 +467,7 @@ Verify signature & 0.107 & 0.212 & 0.474 & 0.218 & 0.383 & 0.482\\
 
 Median validation time rose about $10.2\times$ per tenfold increase in size. Proposal fan-in also rose from 3 to 498. In an exploratory audit of the same 1,000 passes per size and host, all 10-event passes took less than 25~ms and all 1,000-event passes took at least 50~ms. At 100 events, 5 development and 482 laptop passes took at least 25~ms. At 50~ms the counts fell to 0 and 4, respectively. Three of the four laptop crossings were consecutive in the 100-event series.
 
-These measurements cover one synthetic topology, a restricted ASCII encoding and a fixed logical clock. They exclude signing and storage. We measured graph validation separately from local admission and radio control. The results cannot establish compliance with an online deadline.
+Graph timings cover one synthetic topology, restricted ASCII and a fixed logical clock. They exclude signing, storage, admission and radio control and cannot establish online deadline compliance.
 
 \subsection{Planned studies}
 We will compare models on matched KPM scenarios, scoring recommendations, unsupported claims, dispatch violations and utility separately. Further timing studies will cover model inference, E2 exchange and outcome verification.
@@ -474,7 +476,7 @@ We will compare models on matched KPM scenarios, scoring recommendations, unsupp
 Typed dependencies build on provenance concepts formalised in PROV-DM \cite{prov}. PRGA checks captured policy and resource versions and leases before release. On its scripted OAI RFsim REST path, it implements atomic conditional writes and independently reads back PRB masks. PRGA adopts a non-adversarial model \cite{prga}. A3Gate couples independently observed E2 outcomes to subsequent dispatch authority and enforces run-scoped binding of evidence and approvals.
 
 \section{Limitations and Ethics}
-We tested one control on one cell over ZeroMQ without over-the-air RF. In a separate connectivity check after UE context release, both tunnel routes remained present, yet none of five pings returned and the scheduler log did not advance. After reattachment, all five probes in each of two checks received replies. Under a 35~Mbit/s offered load, two consecutive 100~ms bins starting 4~s after the first source datagram contained 80 and 91 populated slots. Both peaks reached 48~PRBs, with UE payload rates of 22.560 and 25.344~Mbit/s, respectively. These checks issued no control. The E2 endpoint and SCTP verification tag changed across recovery, while the same numerical UE identifiers appeared in both logs. The scheduler applies the limit to a UE context. Identifier reuse alone cannot establish that the earlier limit still applies. A signed observation authenticates its provenance. Truth depends on source integrity and corroboration, including when several agents see the same false observation. The configuration envelope does not establish QoS adequacy. Complete mediation is a design assumption awaiting deployment verification.
+We tested one control on one ZeroMQ cell without over-the-air RF. After UE release, both tunnel routes persisted, but all five pings failed and the scheduler log stopped advancing. After reattachment, both checks received five replies each. At 35~Mbit/s offered load, two 100~ms bins starting 4~s after the first datagram had 80 and 91 populated slots, 48~PRB peaks and UE rates of 22.560 and 25.344~Mbit/s. These checks issued no control. The E2 endpoint and SCTP tag changed across recovery. The same numeric UE identifiers reappeared, but the limit applies to a UE context. Reuse cannot establish continuity. Signatures authenticate provenance. Truth depends on source integrity and corroboration, as several agents may share a false observation. The configuration envelope cannot guarantee QoS. Complete mediation awaits deployment verification.
 
 \begin{thebibliography}{9}
 \bibitem{hardy}

@@ -259,7 +259,15 @@ This exercises five scheduled values on Ethernet and both Linux cooked layouts u
 
 Run `python3 -IB experiments/r1_paired_effects.py` to verify the [four reconstructed files](evidence/control_fields_reconstructed/), regenerate all 102 field rows from the schedules and rescore the two public post-ACK observations for attempt 34. Run `python3 -IB experiments/test_r1_paired_effects.py -v` for the synthetic and consistency tests. The four files reproduce the laptop manifest digest. This verifies transcription and schedule agreement. Packet-level validation still requires the original captures.
 
-The [lab procedure](docs/experiment-runbook.md#paired-wp2-effect-replay) creates a table of 50 pairs. With that table, `python3 -IB experiments/r1_paired_effects.py --table /path/to/paired.csv` recomputes the post-ACK scores. Each row has a position, a common decoded maximum and four bins ordered by run then time. Each bin records populated slots, peak PRBs and 1,200-byte source and UE payload packet counts. Multiply a count by 0.096 for Mbit/s in a 100 ms bin. The table omits pre-request observations, timestamps and packet identifiers. It cannot check the original joins or preconditions on its own.
+The [lab procedure](docs/experiment-runbook.md#paired-wp2-effect-replay) produced the [50-row table](evidence/wp2_paired_20261222/paired.csv). With that table, `python3 -IB experiments/r1_paired_effects.py --table evidence/wp2_paired_20261222/paired.csv` recomputes the post-ACK scores. Each row has a position, a common decoded maximum and four bins ordered by run then time. Each bin records populated slots, peak PRBs and 1,200-byte source and UE payload packet counts. Multiply a count by 0.096 for Mbit/s in a 100 ms bin. The table omits pre-request observations, timestamps and packet identifiers. It cannot check the original joins or preconditions on its own.
+
+### Reviewing the 22 December paired results
+
+Run `python3 -IB experiments/wp2_pair_review.py` from the repository root. This offline check verifies the [original manifest and five files](evidence/wp2_paired_20261222/), rescores all 50 positions and compares the [reported counts](evidence/wp2_paired_20261222.json) with the decoded schedule and both holdouts. It checks the original bins at positions 9 and 34 and the slot counts at all restorations. The exact peak comparisons use the table because the frozen rule allows a one-PRB tolerance.
+
+On the original laptop, add `--archive /path/to/original-paired-directory` to check the five original files against the same manifest and compare the CSV byte for byte. The laptop manifest includes the test runtime and timestamp. A fresh execution has a different manifest.
+
+For each run at each position, the UE payload rate over the two consecutive 100 ms bins is the sum of the two packet counts times 0.048 Mbit/s. The script reports the median and largest absolute between-run rate differences for all 50 positions and for the 49 verified in both runs. The second set is a subset of the first. This descriptive comparison cannot identify a cause for delivery differences or estimate a population failure rate.
 
 ## Bounded model and paper
 
