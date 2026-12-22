@@ -45,7 +45,9 @@ The helper would encode 101% and 100% identically. Comparing its input to the ap
 
 We crossed six signed maxima with six proposals (20, 35, 50, 75, 100 and 101) and added four matching cases at −1, 0, 19 and 99. Five reserved and 35 stopped at issuance. Six additional controls changed one adapter input or replaced the output record for each allowed quota with the next one in cyclic order. All six stopped before reservation. These are selected software checks. The adapter comparison is part of the test fixture. It gives no evidence that the deployed writer enforces these checks, that the capability signs the encoded bytes or that the radio applied a command. [Reproduce both modes](../REPRODUCE.md#d4-approval-and-encoding).
 
-**Decision for 8 January.** Can the deployed adapter link the original approval to the exact message handed to the writer for the same target and version? Review one authorised, in-range transaction with that evidence before drawing any conclusion about live enforcement. A local rejection has no E2 response. The earlier direct-writer records cannot supply the missing approval.
+The [final laptop check](../evidence/r1_d4_trace_archive_20261222.json) matched the reconstructed manifest and all four original files. The offline replication is complete.
+
+**Decision for 8 January.** The [deployment review](../evidence/wp3_deployment_20261218.json) identified a direct writer in both WP2 runs. Restricted mediation remains unverified. Establish which component, if any, checks the approved command at the writer boundary. Review the [handoff evidence](wp3-release-audit.md#linking-approval-to-the-writer) before attributing a live transaction to the gate.
 
 ## What the writer recorded
 

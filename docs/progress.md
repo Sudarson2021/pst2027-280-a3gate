@@ -331,9 +331,13 @@ The [D4 trace](../evidence/r1_d4_trace_20261222.json) joined synthetic approval,
 
 The [laptop run](../evidence/r1_d4_trace_laptop_20261222.json) at `5242fb5` passed all seven tests with the pinned encoder and decoder. Its 46-case report matched the published JSON byte for byte. The [receipt check](../experiments/r1_d4_trace_receipt.py) reconstructed all four manifest entries and matched the reported digest. The six substitutions preserved approval content and left no reservations. The run added no radio observations. Live D4 and G2 remain open.
 
+### D4 archive confirmation, 22 December 2026
+
+The [original archive check](../evidence/r1_d4_trace_archive_20261222.json) at `946a6b8` matched `trace.sha256` and the four files it lists. This closes the offline replication check. It adds no encoder run or radio observation. The [handoff review](wp3-release-audit.md#linking-approval-to-the-writer) identifies the missing evidence between local reservation and dispatch.
+
 ## Next checkpoint
 
-For [8 January](january-review.md), keep the frozen timing rule and review whether the deployed D4 adapter preserves the proposal and approval through handoff to the writer. For any authorised dispatch, link the effective value, request, response and independently observed effect. Record decision availability separately from the observation endpoint. Keep rejections and poor coverage separate from divergence. G2 still requires independent confirmation of an acknowledged divergence.
+For [8 January](january-review.md), keep the frozen timing rule and establish whether a restricted adapter is deployed and where it records the handoff to the writer. For any authorised dispatch, link the effective value, request, response and independently observed effect. Record decision availability separately from the observation endpoint. Keep rejections and poor coverage separate from divergence. G2 still requires independent confirmation of an acknowledged divergence.
 
 D2 requires two approved and attributable writers. Defer a repeat of D3 until the continuing policy obligation and target mapping across attachment are documented. Require fresh demand through the actual stop. The first pilot remains inconclusive.
 

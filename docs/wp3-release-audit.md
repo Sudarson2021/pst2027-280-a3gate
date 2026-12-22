@@ -14,6 +14,20 @@ The [offline fixture](../experiments/wp3_release_fixture.py) extends the synthet
 
 The ten identical executions are repeatability evidence for 14 selected cases. The receipt table and active-owner trigger belong only to this fixture. The ten comparison mutations target the earlier pinned monitor and exclude these additions.
 
+## Linking approval to the writer
+
+The [D4 archive confirmation](../evidence/r1_d4_trace_archive_20261222.json) closes the offline reproduction step. The following records come from separate experiments. Equal quotas alone cannot link them into one transaction.
+
+| Evidence | What it records | What remains unverified |
+|---|---|---|
+| [D4 trace](../experiments/r1_d4_trace.py) | The fixture compares the original proposal, approval, adapter input, decoded ratios and header and message digests before local reservation. | Which bytes a deployed writer received after reservation. |
+| [WP3 release fixture](../experiments/wp3_release_fixture.py) | A separate SQLite transaction rechecks the pending owner, decision, policy, version and expiry. Its receipt stores nonce, target and quota. | The receipt contains no header or message digest. It cannot identify the bytes handed to a sender. |
+| [Writer audit](../evidence/r1_writer_values_20261222.json) | All 102 logged maxima agreed with decoded controls. The [WP2 review](../evidence/wp3_deployment_20261218.json) identified a direct writer in both holdouts. | No approval or gate reservation links those captured requests to the synthetic checks. |
+
+**Next evidence to collect.** Identify the adapter revision and the process that owns dispatch. For one authorised, in-range case, preserve the approval and candidate IDs, target and version, reservation owner and the exact header and message digests at validation and writer handoff. Link the same transaction to its E2 association and request identifiers, response and independent observation bins. Retain the raw identifiers privately. If a link is missing, report where the evidence stops.
+
+A recording-only handoff can test the first part without sending traffic. An ACK requires a separate live observation. Even a fully matched benign transaction would leave the acknowledged-divergence criterion open.
+
 ## Evidence required before a live claim
 
 1. Pin the restricted adapter revision and identify where reservation ownership and final version checks are enforced. Record a redacted role-to-process map and the intended writer for the permitted lab target.

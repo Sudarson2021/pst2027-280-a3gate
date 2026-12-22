@@ -1,0 +1,18 @@
+{
+  "source": "Operator-supplied D4_FINAL laptop transcript. The operator ran the receipt checker with --archive on the original encoder output directory. The public reconstruction can be repeated without access to that directory.",
+  "verification_commit": "946a6b804cd342da2d5056c579c4d0ec786e44ab",
+  "public_manifest_sha256": "cb3b89faf204e4d4210c55430ab62f14d91a8af8c2a08d35b3ec0473d318835b",
+  "encoder_commit": "5242fb550fd222b9e1e5c2363e8f1aebbe01b76c",
+  "receipt": "r1_d4_trace_laptop_20261222.json",
+  "receipt_sha256": "0e0ebdc3fcc6f82055040b9836b545e5b31d10c1b996e3446a366d995f255889",
+  "original_manifest_sha256": "1ec898764b093d17794d0476d781524959308826be96464b0bee4b0d93fcc06c",
+  "original_manifest_matched": true,
+  "original_files_matched": ["environment.txt", "tests.txt", "trace.json", "summary.txt"],
+  "existing_synthetic_cases": 46,
+  "substitutions_with_matching_approval_content": 6,
+  "new_cases": 0,
+  "encoder_executed_in_this_check": false,
+  "new_radio_trials": 0,
+  "live_d4": "OPEN",
+  "G2": "OPEN"
+}
