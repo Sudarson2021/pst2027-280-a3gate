@@ -49,6 +49,26 @@ In a separate database, two workers received the same valid 20% request. One rec
 
 The processes share an OS account and trust the local database, public-key registry and logical clock. The fixture has no E2 sender. It cannot establish credential isolation, sole dispatch authority, delivery or exactly-once radio application. A live ACK and independent effect observation remain separate requirements. [Reproduction instructions](../REPRODUCE.md#wp3-approval-to-writer).
 
+### Can the fields identify the writer?
+
+The [23 December laptop transcript](../evidence/wp3_byte_handoff_laptop_20261223.json) reproduces the five-entry manifest. The fixed reconstruction and the pinned encoder each yielded the same public JSON as the development run. Count 51 sequential attempts once. The separate two-worker test left one receipt per execution. The digest comparison checks consistency of the supplied evidence. It cannot authenticate a host or person.
+
+The historical records answer a different question. If an auditor knew the request identifiers and the exact command bytes, could they select a single record across the two holdouts and restart pilot? We grouped the [102 previously checked requests](../evidence/r1_control_fields_20261221.json) without using timestamps or row numbers. The [public reconstruction](../evidence/wp3_writer_authority_20261223.json) uses the [earlier decoder's](../experiments/r1_control_fields.py) checked requestor IDs (position in each holdout and 1 for both pilot requests), instance 0 and RAN function 3. For each quota we use the header and message digests verified by that decoder and present in the new recording fixture. The archive label is a dataset label supplied by the analyst.
+
+| Fields used for grouping | Distinct groups | Requests alone in their group | Requests sharing a group |
+|---|---:|---:|---:|
+| Header and message digests | 5 | 0 | 102 |
+| Requestor, instance and function IDs | 50 | 0 | 102 |
+| IDs and both digests | 51 | 1 | 101 |
+| Archive label and IDs | 101 | 100 | 2 |
+| Archive label, IDs and both digests | 102 | 102 | 0 |
+
+For example, the first request in each holdout and the pilot cap all used requestor 1 and a 20% maximum. The pilot restoration also used requestor 1, with 100%. With IDs and both digests there are 49 pairs, one group of three and one single request. This is expected reuse across recordings. It gives no indication of duplicate execution or a protocol fault.
+
+The [lab replay](experiment-runbook.md#wp3-writer-authority) checks this prediction by extracting IDs from the recorded request and ACK independently and hashing the two request fields. Neither grouping nor an analyst's archive label proves which process had permission to transmit. No historical approval link can be inferred from matching a later synthetic receipt.
+
+The [service check](../experiments/wp3_service_roles.py) separately samples the known xApp runner and E2 termination. It compares numeric effective UID sets in the Docker daemon's view. It verifies the project, service, container ID, running state, start time and restart count around sampling. It discards raw IDs. The snapshots are sequential. A short-lived writer may be absent and UID mappings may differ across namespaces. Shared or disjoint account numbers cannot establish who issued a historical request, whether a restricted adapter is installed, or who can use a credential. The tool never requests command lines, environment values or key material.
+
 ## Evidence required before a live claim
 
 1. Pin the restricted adapter revision and identify where reservation ownership and final version checks are enforced. Record a redacted role-to-process map and the intended writer for the permitted lab target.

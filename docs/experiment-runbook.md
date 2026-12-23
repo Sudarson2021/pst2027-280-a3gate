@@ -14,6 +14,23 @@ python3 -IB experiments/compare_wp2.py "$RUN1" "$RUN2"
 
 The 250 ms ACK-relative observation endpoint is fixed. Measure decision time separately for R4. Preserve both sequences and label any threshold sweep exploratory.
 
+### WP3 writer authority
+
+On the original laptop, first verify the public checkout. The wrapper expects the 23 December handoff directory and the two WP2 and one D3 capture archives in the existing private evidence tree. It uses the installed TShark and pycrate 0.8.1. It creates a fresh output directory and runs no writer or radio command.
+
+~~~bash
+sha256sum --quiet -c SHA256SUMS
+work=$(mktemp -d)
+python3 -m venv "$work/venv"
+export D4_PYTHON="$work/venv/bin/python"
+"$D4_PYTHON" -m pip install 'pycrate==0.8.1'
+bash experiments/review_wp3_writer_authority.sh --local-roles
+~~~
+
+Omit `--local-roles` to skip Docker. The original handoff manifest and five files must match before the capture review. The archive check decodes each E2AP request and response, checks the paired IDs and compares the exact field lengths and digests against the synthetic reference for that quota. It compares each position with the public reconstruction before reporting aggregate agreement. Any discrepancy stops the comparison.
+
+The optional final check samples only the known runner and termination containers for project `ric-m2` via the local Docker Unix socket. It asks for selected status fields and numeric PID and effective UID columns. It saves only categories and account counts. A missing service, changed container or failed read leaves the comparison unresolved. Do not restart services to obtain a result. Keep raw captures and any local diagnostic traces private. Preserve the new `authority.sha256` and the files it lists.
+
 ### WP3 approval to writer
 
 Use a free terminal. This synthetic check requires no running radio stack or privileged access. Verify the checkout against its published manifest first. Set `D4_PYTHON` to the Python interpreter with cryptography and, for encoder mode, the [pinned D4 packages](../experiments/d4-requirements.txt). Supply an existing output parent and optionally the pinned upstream source directory.

@@ -48,6 +48,19 @@ The replay checks the file digest again before isolating the dictionary construc
 
 The [laptop record](evidence/r1_d4_prepack_laptop_20261220.json) identifies the earlier private kit and the reported digest. The public check reconstructs the four-entry manifest from recorded digests and checks the report bytes. Original runtime logs, the DU source digest check and the previous lab archive verification belong to the [lab procedure](docs/experiment-runbook.md#d4-before-message-packing). Repeated inputs on a second host do not expand the sample size.
 
+## Writer authority review
+
+The [laptop record](evidence/wp3_byte_handoff_laptop_20261223.json) preserves the reported environment, names of the nine passing tests, summary and file digests. The two JSON files are identical to the public report. Together these inputs reproduce the reported five-entry manifest. An operator with the original directory can add `--handoff /path/to/folder` to the second command to check those files directly.
+
+~~~bash
+python3 -IB experiments/test_wp3_writer_authority.py -v
+python3 -IB experiments/wp3_writer_authority.py
+~~~
+
+The public commands verify the reconstruction and compute [group sizes](evidence/wp3_writer_authority_20261223.json) for five ways to identify the same 102 historical requests. They use the earlier field check and its published acceptance criteria. They read no captures and do not query Docker. The [interpretation](docs/wp3-release-audit.md#can-the-fields-identify-the-writer) separates record matching from permission to send a command.
+
+For a synthetic E2AP decoder test, install `pycrate==0.8.1` in a temporary Python 3.12 environment and use that interpreter to run `-IB experiments/test_wp3_writer_authority.py --synthetic`. It substitutes invented frames for the private capture reader, exercises the 50 + 50 + 2 schedule and changes one message, a paired identifier, and an ACK in separate controls. The [lab procedure](docs/experiment-runbook.md#wp3-writer-authority) checks archived frames and can also take a separate read-only sample from two known services.
+
 ## WP3 approval to writer
 
 Run these checks from the repository root in the Python environment described above. The [worker](experiments/wp3_byte_writer.py) uses a local pipe and a temporary SQLite database. No lab files, credentials or services are required.

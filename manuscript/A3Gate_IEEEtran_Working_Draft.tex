@@ -307,7 +307,7 @@ The laptop reproduced all 256 decisions and reason codes in ten identical report
 \subsection{Local release and boundary tests}
 The ledger retains consumed nonces. A SQLite fixture tracked each target's active nonce and checked ownership, versions, validity and signatures under a write lock. Two workers left one receipt. A former owner could not record a new operation. All 14 cases matched in ten runs.
 
-We then stored the checked header and message at reservation. A separate process rechecked the signed chain and owner and compared both byte strings before recording them. Five of 51 sequential attempts added receipts. All 20 swaps between allowed quotas and five signed requests from another run with identical bytes failed. In a separate test, two workers received the same request and left one receipt. This local test trusts the database and key registry and sends no E2 request.
+We stored the checked header and message at reservation. A separate worker rechecked signatures, ownership and both byte strings. Five of 51 attempts added receipts. All 20 quota swaps and five requests with identical bytes signed for another run failed. Two workers sharing one request left one receipt in a separate test. Both hosts reproduced the report using fixed bytes and the pinned encoder. We trusted the local database and keys. No E2 request was sent.
 
 In a 19-step test under one account, expiry before reservation left VERIFIED and expiry afterwards left PENDING without a receipt. Termination after committing the reservation or receipt left zero or one receipts, respectively. Recovery set UNKNOWN and blocked replay and fresh requests.
 

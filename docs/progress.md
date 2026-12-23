@@ -341,6 +341,10 @@ The [WP3 handoff report](../evidence/wp3_byte_handoff_20261222.json) records the
 
 The fixture stops at local recording under one OS account. Live D4 and G2 remain open. The [release audit](wp3-release-audit.md#recording-the-received-bytes) distinguishes this check from the 102 earlier direct-writer transactions.
 
+The [laptop handoff run](../evidence/wp3_byte_handoff_laptop_20261223.json) at `9ae5d0d` passed nine tests. Reconstructing the five entries from the transcript and public report reproduced the printed manifest digest. Both JSON outputs match the development report. These are repeated executions of the same test cases.
+
+The [writer review](wp3-release-audit.md#can-the-fields-identify-the-writer) reconstructs five groupings of 102 historical requests. Request IDs and command digests alone distinguish 51 groups. The public calculation uses existing evidence. The [laptop procedure](experiment-runbook.md#wp3-writer-authority) checks the actual archives and samples current service account overlap separately. Current deployment and exclusive authority remain unverified.
+
 ## Next checkpoint
 
 For [8 January](january-review.md), keep the frozen timing rule and establish whether a restricted adapter is deployed and where it records the handoff to the writer. For any authorised dispatch, link the effective value, request, response and independently observed effect. Record decision availability separately from the observation endpoint. Keep rejections and poor coverage separate from divergence. G2 still requires independent confirmation of an acknowledged divergence.

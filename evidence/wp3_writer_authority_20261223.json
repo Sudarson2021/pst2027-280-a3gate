@@ -1,0 +1,74 @@
+{
+  "source": "Reconstructed from the earlier named-field checks and schedules. No capture access.",
+  "handoff_manifest_sha256": "df3b3c5efee8deada9361095b1d7582ba9a9c03f14d769ed3a68dc6dda104bfc",
+  "fields_manifest_sha256": "5aed50a9da8ef4fa95256dc205f244bd8fe07f23439c5a91d7c038eb8be24f7b",
+  "request_ids": [
+    "ricRequestorID",
+    "ricInstanceID",
+    "RANfunctionID"
+  ],
+  "bytes_compared": [
+    "RICcontrolHeader SHA-256",
+    "RICcontrolMessage SHA-256"
+  ],
+  "archive_labels": [
+    "run1",
+    "run2",
+    "pilot"
+  ],
+  "grouping": {
+    "requests": 102,
+    "bytes_only": {
+      "distinct": 5,
+      "singleton_requests": 0,
+      "requests_in_repeated_groups": 102,
+      "groups_by_size": {
+        "20": 3,
+        "21": 2
+      }
+    },
+    "request_ids": {
+      "distinct": 50,
+      "singleton_requests": 0,
+      "requests_in_repeated_groups": 102,
+      "groups_by_size": {
+        "2": 49,
+        "4": 1
+      }
+    },
+    "request_ids_and_bytes": {
+      "distinct": 51,
+      "singleton_requests": 1,
+      "requests_in_repeated_groups": 101,
+      "groups_by_size": {
+        "1": 1,
+        "2": 49,
+        "3": 1
+      }
+    },
+    "archive_and_request_ids": {
+      "distinct": 101,
+      "singleton_requests": 100,
+      "requests_in_repeated_groups": 2,
+      "groups_by_size": {
+        "1": 100,
+        "2": 1
+      }
+    },
+    "archive_request_ids_and_bytes": {
+      "distinct": 102,
+      "singleton_requests": 102,
+      "requests_in_repeated_groups": 0,
+      "groups_by_size": {
+        "1": 102
+      }
+    }
+  },
+  "wp2_writer": "WP2_DIRECT",
+  "historical_approval_link": "UNESTABLISHED",
+  "restricted_adapter": "UNVERIFIED",
+  "exclusive_writer": "UNVERIFIED",
+  "credential_isolation": "UNVERIFIED",
+  "new_trials": 0,
+  "G2": "OPEN"
+}

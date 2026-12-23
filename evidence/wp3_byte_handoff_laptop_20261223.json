@@ -1,0 +1,56 @@
+{
+  "source": "Reconstruction from the operator transcript, the two reported exact matches and the published report. No original laptop files were accessed in this reconstruction.",
+  "commit": "9ae5d0dcdeeeca17b49c04acc4c2eb81ba0b673a",
+  "utc": "2026-12-23T10:53:12Z",
+  "python": "3.12.3",
+  "sqlite": "3.45.1",
+  "cryptography": "41.0.7",
+  "codec": {
+    "asn1tools": "0.167.0",
+    "bitstruct": "8.24.0",
+    "pyparsing": "3.3.4"
+  },
+  "public_manifest_sha256": "ad5b0e6fbe15deda36cb26e55919de9e7ea6cabfb2bf8a42cee283a30c9488bf",
+  "tests_passed": 9,
+  "test_seconds": 1.226,
+  "reference": "wp3_byte_handoff_20261222.json",
+  "reconstructed_entries": {
+    "environment.txt": "5a8b6446dd934f693811371de263dc3eeb1d6f7d53063dcd8777efba9806a255",
+    "tests.txt": "d888508714dae837515e62122de3b4dd29b40c20ac32acdb549da8de9d3dbf3f",
+    "handoff.json": "ed016690c6c40aa164166313d35c9bf6dbee60a1e0568c02c49616468d7874fe",
+    "encoder.json": "ed016690c6c40aa164166313d35c9bf6dbee60a1e0568c02c49616468d7874fe",
+    "summary.txt": "e81a1067b9b19699c8467dde50395a38396f0cc4f659f4492ca1b9b1edbd29c3"
+  },
+  "reported_manifest_sha256": "df3b3c5efee8deada9361095b1d7582ba9a9c03f14d769ed3a68dc6dda104bfc",
+  "sequential_attempts": 51,
+  "added_receipts": 5,
+  "unchanged": 46,
+  "separate_two_worker_receipts": 1,
+  "new_radio_trials": 0,
+  "live_d4": "OPEN",
+  "G2": "OPEN",
+  "test_names": [
+    "test_exact_frame_boundaries",
+    "test_fresh_worker_and_replay",
+    "test_receipt_rollback",
+    "test_reference_grid",
+    "test_reserved_bytes_roll_back_with_state_update",
+    "test_same_length_byte_edit_and_changed_split",
+    "test_time_boundary_after_lock",
+    "test_unknown_owner",
+    "test_wrong_input_never_reserves"
+  ],
+  "summary_lines": [
+    "Fixed public byte reconstruction",
+    "D4 content IDs and both byte digests matched for [20, 35, 50, 75, 100]",
+    "Sequential attempts 51 {'MESSAGE': 21, 'HEADER': 5, 'CANDIDATE': 5, 'RECORDED': 5, 'ALREADY_RECORDED': 5, 'FORMAT': 1, 'SCOPE': 1, 'OWNER': 1, 'CAPABILITY': 1, 'SIGNATURE': 1, 'CAP_TIME': 1, 'VERSION': 2, 'LEASE': 1, 'STATE': 1}",
+    "Separate two-worker check {'approved_pct': 20, 'results': ['ALREADY_RECORDED', 'RECORDED'], 'reopened_receipts': 1}",
+    "Exact report match. Local receipts only. No E2AP or radio. Live D4 and G2 OPEN.",
+    "Pinned encoder and decoder",
+    "D4 content IDs and both byte digests matched for [20, 35, 50, 75, 100]",
+    "Sequential attempts 51 {'MESSAGE': 21, 'HEADER': 5, 'CANDIDATE': 5, 'RECORDED': 5, 'ALREADY_RECORDED': 5, 'FORMAT': 1, 'SCOPE': 1, 'OWNER': 1, 'CAPABILITY': 1, 'SIGNATURE': 1, 'CAP_TIME': 1, 'VERSION': 2, 'LEASE': 1, 'STATE': 1}",
+    "Separate two-worker check {'approved_pct': 20, 'results': ['ALREADY_RECORDED', 'RECORDED'], 'reopened_receipts': 1}",
+    "Exact report match. Local receipts only. No E2AP or radio. Live D4 and G2 OPEN.",
+    "Pinned encoder and fixed reconstruction matched byte for byte."
+  ]
+}

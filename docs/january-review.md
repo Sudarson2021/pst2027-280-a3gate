@@ -49,6 +49,8 @@ The [final laptop check](../evidence/r1_d4_trace_archive_20261222.json) matched 
 
 **What changed after reservation.** In the [recording experiment](wp3-release-audit.md#recording-the-received-bytes), a separate local process wrote five exact receipts in 51 attempts. It refused every substitution of another allowed quota (20/20). It also refused all five valid bundles for another run even when the bytes matched. This distinction matters because the same command can appear in two different approval contexts. The gate and recorder trusted a shared database. No E2 request was sent.
 
+**23 December update.** The [laptop report](../evidence/wp3_byte_handoff_laptop_20261223.json) matched both development modes. The [historical reconstruction](wp3-release-audit.md#can-the-fields-identify-the-writer) shows why we need an explicit transaction link. Across three recordings, 101 of 102 requests shared their identifier and command digest combination with at least one other request. Adding an archive label makes every combination unique in this sample. A label does not grant permission. For a future authorised transaction, record the adapter revision, writer identity, approval, reservation and association at dispatch.
+
 **Decision for 8 January.** The [deployment review](../evidence/wp3_deployment_20261218.json) identified a direct writer in both WP2 runs. Restricted mediation remains unverified. Establish which component, if any, checks the approved command at the writer boundary. Review the [handoff evidence](wp3-release-audit.md#linking-approval-to-the-writer) before attributing a live transaction to the gate.
 
 ## What the writer recorded
