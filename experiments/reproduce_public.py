@@ -165,4 +165,5 @@ if __name__ == "__main__":
     python("experiments/wp3_guard_review.py")
     python("experiments/r1_d4_trace.py")
     python("experiments/r1_d4_trace_receipt.py")
+    python("experiments/wp3_byte_handoff.py")
     print("PASS. Public offline checks complete. No private capture replay or live control.")

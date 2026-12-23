@@ -48,6 +48,28 @@ The replay checks the file digest again before isolating the dictionary construc
 
 The [laptop record](evidence/r1_d4_prepack_laptop_20261220.json) identifies the earlier private kit and the reported digest. The public check reconstructs the four-entry manifest from recorded digests and checks the report bytes. Original runtime logs, the DU source digest check and the previous lab archive verification belong to the [lab procedure](docs/experiment-runbook.md#d4-before-message-packing). Repeated inputs on a second host do not expand the sample size.
 
+## WP3 approval to writer
+
+Run these checks from the repository root in the Python environment described above. The [worker](experiments/wp3_byte_writer.py) uses a local pipe and a temporary SQLite database. No lab files, credentials or services are required.
+
+~~~bash
+python3 -IB experiments/test_wp3_byte_handoff.py -v
+python3 -IB experiments/wp3_byte_handoff.py
+~~~
+
+The [default run](experiments/wp3_byte_handoff.py) uses an eight-byte header and reconstructs each 79-byte message from the fixed Format 1 layout. It checks both against the published codec digests. It generates fresh keys, signs the synthetic inputs and launches a separate recording process for each attempt. The script compares its complete output with the [reference report](evidence/wp3_byte_handoff_20261222.json).
+
+For an independent rerun with the pinned upstream packer, use the [optional codec setup](#optional-d4-codec-replay) below. Replace the final wrapper invocation inside its subshell with these lines.
+
+~~~bash
+"$D4_PYTHON" -m pip install 'cryptography==50.0.0'
+bash experiments/review_wp3_byte_handoff.sh "$work" "$work/lib"
+~~~
+
+The wrapper runs the tests and both modes. The encoder mode checks the five upstream file digests, packs and decodes one pair per quota and requires exact agreement with the fixed bytes. It then uses those encoder outputs in the same cases. Both reports must match byte for byte. The local manifest also covers the environment, tests and summary, so its digest varies with execution time.
+
+Expect five new receipts in 51 sequential attempts and one receipt in a separate two-worker check. Count the two modes once. The [case table](docs/wp3-release-audit.md#recording-the-received-bytes) explains why a duplicate shows one existing receipt even though it added none. A local receipt leaves the target PENDING. No E2AP request or radio observation follows.
+
 ## D4 approval and encoding
 
 The [46-case trace](evidence/r1_d4_trace_20261222.json) links the synthetic WP3 approval to one fixed E2SM-RC Format 1 fixture. The development run used Python 3.12.16, cryptography 50.0.0 and the three [pinned packages](experiments/d4-requirements.txt). It produced the same report with the real packer and with archived output values.

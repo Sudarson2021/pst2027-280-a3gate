@@ -14,6 +14,18 @@ python3 -IB experiments/compare_wp2.py "$RUN1" "$RUN2"
 
 The 250 ms ACK-relative observation endpoint is fixed. Measure decision time separately for R4. Preserve both sequences and label any threshold sweep exploratory.
 
+### WP3 approval to writer
+
+Use a free terminal. This synthetic check requires no running radio stack or privileged access. Verify the checkout against its published manifest first. Set `D4_PYTHON` to the Python interpreter with cryptography and, for encoder mode, the [pinned D4 packages](../experiments/d4-requirements.txt). Supply an existing output parent and optionally the pinned upstream source directory.
+
+~~~bash
+sha256sum --quiet -c SHA256SUMS
+lab="$HOME/Downloads/ric-graded-assurance"
+bash experiments/review_wp3_byte_handoff.sh "$lab/evidence" "$lab/platform/oran-sc-ric/xApps/python/lib"
+~~~
+
+For reconstruction alone omit the second argument. The wrapper creates a new directory and checks `handoff.json` against the public report. With both arguments it also checks `encoder.json` and compares both files. Retain the commit, output and `handoff.sha256`. If either comparison fails, preserve the files and inspect the first discrepancy. A fresh run cannot confirm a live writer's permissions. [Public setup](../REPRODUCE.md#wp3-approval-to-writer).
+
 ### WP3 offline reproduction
 
 From the repository root, compare one execution of each suite with the laptop reports. The exact byte comparison assumes Python 3.12.3, SQLite 3.45.1 and cryptography 41.0.7. On other versions, inspect any differences in the version fields separately from the decisions, state checks and script digests.

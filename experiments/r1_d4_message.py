@@ -1,4 +1,4 @@
-"""Digest-only comparison of the fixed synthetic Format 1 control message.
+"""Digest comparison of the fixed synthetic Format 1 control message.
 
 This small reference follows the root alternatives used by one v5.00 fixture.
 No codec, upstream helper, header, E2AP, transport or private data is needed.
@@ -51,7 +51,7 @@ def laptop(meta, prior=None):
     return ref["archive"]["lengths_sha256"]
 
 
-def reference(maximum):
+def fixed_bytes(maximum):
     # Reconstruct only the fixed artificial example. Widths and comparison
     # digests never enter the calculation. X.691 clauses 11, 13, 17, 19, 20, 23.
     check(type(maximum) is int and 0 <= maximum <= 100, "effective maximum")
@@ -121,7 +121,12 @@ def reference(maximum):
     parameter(1, "list", [(2, "structure", group)])
     align()
     length = len(bits) // 8
-    return length, digest(int("".join(bits), 2).to_bytes(length, "big"))
+    return int("".join(bits), 2).to_bytes(length, "big")
+
+
+def reference(maximum):
+    data = fixed_bytes(maximum)
+    return len(data), digest(data)
 
 
 def compare(left, right, widths):

@@ -26,7 +26,28 @@ The [D4 archive confirmation](../evidence/r1_d4_trace_archive_20261222.json) clo
 
 **Next evidence to collect.** Identify the adapter revision and the process that owns dispatch. For one authorised, in-range case, preserve the approval and candidate IDs, target and version, reservation owner and the exact header and message digests at validation and writer handoff. Link the same transaction to its E2 association and request identifiers, response and independent observation bins. Retain the raw identifiers privately. If a link is missing, report where the evidence stops.
 
-A recording-only handoff can test the first part without sending traffic. An ACK requires a separate live observation. Even a fully matched benign transaction would leave the acknowledged-divergence criterion open.
+### Recording the received bytes
+
+The [new experiment](../experiments/wp3_byte_handoff.py) tests the local part of that link on five synthetic commands for cell-A. The human approval covers the candidate. The gate checks the typed quota and the exact header and message against the fixed encoding. A SQLite trigger saves both byte strings and the capability ID with the reservation. The transaction also records the owner and sets PENDING. The binding to bytes depends on this trusted transaction. The human does not sign a wire image.
+
+A [separate process](../experiments/wp3_byte_writer.py) receives five signed events and two length-delimited buffers. Under a write lock it checks signatures, scope, logical validity, the active reservation, candidate and capability IDs, policy, version and lease. It compares header and message separately and stores the received buffers only on success. Reopening the database checks the bytes directly, the ledger and the target state. For each success the experiment also compares three content IDs and both byte digests to the corresponding [D4 control](../evidence/r1_d4_trace_20261222.json). Fresh keys sign these fixtures. Repeated content IDs indicate equal inputs across tests and cannot identify a historical lab transaction.
+
+| Sequential test | Attempts | New receipts | Expected result |
+|---|---:|---:|---|
+| Unchanged 20%, 35%, 50%, 75% and 100% | 5 | 5 | RECORDED |
+| Each allowed quota replaced by each other allowed value | 20 | 0 | MESSAGE |
+| One changed header bit per quota | 5 | 0 | HEADER |
+| Same bytes with a valid bundle for a different run | 5 | 0 | CANDIDATE |
+| Repeat each recorded request | 5 | 0 | ALREADY_RECORDED |
+| Short message, extra frame byte, wrong target, different nonce, reissued token, damaged approval at 100% | 6 | 0 | MESSAGE, FORMAT, SCOPE, OWNER, CAPABILITY, SIGNATURE |
+| Expired capability, changed version or policy, expired lease, UNKNOWN at 20% | 5 | 0 | CAP_TIME, VERSION twice, LEASE, STATE |
+| **Total** | **51** | **5** | [Individual attempts](../evidence/wp3_byte_handoff_20261222.json) |
+
+Each quota uses its own database. The altered inputs precede the clean request and its replay. The last five state and time controls use fresh databases. Denials leave the pre-attempt state unchanged. The report lists the receipt count after each attempt, including any earlier receipt. These are selected checks with shared state within a group.
+
+In a separate database, two workers received the same valid 20% request. One recorded it and one reported ALREADY_RECORDED. Reopening found one receipt. The harness does not force a particular interleaving. [Unit tests](../experiments/test_wp3_byte_handoff.py) also interrupt reservation and receipt writes with SQL errors and check rollback.
+
+The processes share an OS account and trust the local database, public-key registry and logical clock. The fixture has no E2 sender. It cannot establish credential isolation, sole dispatch authority, delivery or exactly-once radio application. A live ACK and independent effect observation remain separate requirements. [Reproduction instructions](../REPRODUCE.md#wp3-approval-to-writer).
 
 ## Evidence required before a live claim
 

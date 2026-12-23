@@ -335,6 +335,12 @@ The [laptop run](../evidence/r1_d4_trace_laptop_20261222.json) at `5242fb5` pass
 
 The [original archive check](../evidence/r1_d4_trace_archive_20261222.json) at `946a6b8` matched `trace.sha256` and the four files it lists. This closes the offline replication check. It adds no encoder run or radio observation. The [handoff review](wp3-release-audit.md#linking-approval-to-the-writer) identifies the missing evidence between local reservation and dispatch.
 
+## 23 December 2026
+
+The [WP3 handoff report](../evidence/wp3_byte_handoff_20261222.json) records the 22 December development experiment. The [public reconstruction](../REPRODUCE.md#wp3-approval-to-writer) and pinned encoder produced identical reports. A separate worker recorded the exact bytes for the five unchanged commands. The other 46 attempts left the database unchanged. A separate duplicate submission to two workers left one receipt. Nine focused tests include transaction rollback and expiry at the boundary.
+
+The fixture stops at local recording under one OS account. Live D4 and G2 remain open. The [release audit](wp3-release-audit.md#recording-the-received-bytes) distinguishes this check from the 102 earlier direct-writer transactions.
+
 ## Next checkpoint
 
 For [8 January](january-review.md), keep the frozen timing rule and establish whether a restricted adapter is deployed and where it records the handoff to the writer. For any authorised dispatch, link the effective value, request, response and independently observed effect. Record decision availability separately from the observation endpoint. Keep rejections and poor coverage separate from divergence. G2 still requires independent confirmation of an acknowledged divergence.

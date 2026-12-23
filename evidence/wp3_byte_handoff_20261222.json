@@ -1,0 +1,610 @@
+{
+  "scope": "Synthetic recording-only handoff, same user, trusted SQLite and registry, logical ticks",
+  "codec_reference_sha256": "f6361d5ad1a959c9782d086834897a22065224fef9fdaf0479f7d8e582e268b7",
+  "e2ap_requests": 0,
+  "radio_effect": "UNMEASURED",
+  "d4_trace_sha256": "7cc9d59d49e7f2def68f331d4dcba7c72d82726f381278a17c60c641a798748f",
+  "reopened_clean_receipts": [
+    {
+      "nonce": "trace",
+      "target": "cell-A",
+      "version": 1,
+      "policy": "human-policy-v1",
+      "candidate_id": "026f5d1ce80f174dcee6ada38a9a110697a1e191a23ab60189588de35eb4d20d",
+      "approval_id": "4f63478d19af649cbd91eacdc1b07f689e239114dc2b6fad053bfde8f25f2d0e",
+      "capability_id": "3bed4dd62a6ac42c8a509182d4804ab74f0de460631ad5aacabab2d827979c53",
+      "quota": 20,
+      "header_sha256": "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+      "message_sha256": "db6628501f405d71f6871c23fe7cccd288e3ec767f093c239bae5b35b145a137"
+    },
+    {
+      "nonce": "trace",
+      "target": "cell-A",
+      "version": 1,
+      "policy": "human-policy-v1",
+      "candidate_id": "c6dc851d1acb2ec462b3a81da5c706e320ee3c774bb4f12c058a0d029bd173da",
+      "approval_id": "6e94354838001fd699686edef83652186a8bf884cab8cceaf3cb32eea8325bd6",
+      "capability_id": "d691813e697b34b3c830cd8f29d5dc9d7a4ead0a7995abb4be5a9733fb884e26",
+      "quota": 35,
+      "header_sha256": "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+      "message_sha256": "e6056b91afa4fea84f5a7002f3783abcfca812c0071fe3cf8b2a12b3c94abfcb"
+    },
+    {
+      "nonce": "trace",
+      "target": "cell-A",
+      "version": 1,
+      "policy": "human-policy-v1",
+      "candidate_id": "8be822ead7fe425909bb2d90a511d3a020495c2f8ac9ce962c97b9e345cc8a68",
+      "approval_id": "bc15e4069baa1d67f7f17807e272ec73f6db033de8ba5afca2de172d04c7be44",
+      "capability_id": "9226546ad2e6f852bf4769d73f3dac2a2a6737a4cd394e975c3ca1d19b30100d",
+      "quota": 50,
+      "header_sha256": "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+      "message_sha256": "d7704993ea4a4f8aa7c025633109e5837e9b8158137181d405a2eea784b2b096"
+    },
+    {
+      "nonce": "trace",
+      "target": "cell-A",
+      "version": 1,
+      "policy": "human-policy-v1",
+      "candidate_id": "156767c2c58110768ec2354735d8aa2ae1cdd8be771826cd3ac2379cc49177b7",
+      "approval_id": "647db16af4dc5626e60eee96e1b22f7f532f0c22ed1e88216144b8621f50bed3",
+      "capability_id": "d553657b13cc1c668b17f1bb3857384a9cbedc7cf822eba7a806cb232639cac6",
+      "quota": 75,
+      "header_sha256": "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+      "message_sha256": "3c5504be8f51c2d8c742a6b9ea1a4c6011d67c8240c987797c3d38bfdb986c7c"
+    },
+    {
+      "nonce": "trace",
+      "target": "cell-A",
+      "version": 1,
+      "policy": "human-policy-v1",
+      "candidate_id": "745e4a8f308a5105f992346fc5ed10f7e4e757ed2ae320cb574a4dfde1030117",
+      "approval_id": "e12c7bc73a190982eb89002332eef271a142413592276b278ef92560d58e6ec2",
+      "capability_id": "b1b705a9309468984fbb81be15e91cafacbcfea3ac87a9905ea4f98de6401662",
+      "quota": 100,
+      "header_sha256": "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+      "message_sha256": "14b5995308565289a05e8b1e27a1507fbdb1fa7538a9967ec0191026adba826e"
+    }
+  ],
+  "sequential_attempts": 51,
+  "outcomes": {
+    "MESSAGE": 21,
+    "HEADER": 5,
+    "CANDIDATE": 5,
+    "RECORDED": 5,
+    "ALREADY_RECORDED": 5,
+    "FORMAT": 1,
+    "SCOPE": 1,
+    "OWNER": 1,
+    "CAPABILITY": 1,
+    "SIGNATURE": 1,
+    "CAP_TIME": 1,
+    "VERSION": 2,
+    "LEASE": 1,
+    "STATE": 1
+  },
+  "columns": [
+    "approved_pct",
+    "case",
+    "result",
+    "receipts_after",
+    "received_sha256_header_body"
+  ],
+  "rows": [
+    [
+      20,
+      "message_35",
+      "MESSAGE",
+      0,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "e6056b91afa4fea84f5a7002f3783abcfca812c0071fe3cf8b2a12b3c94abfcb"
+      ]
+    ],
+    [
+      20,
+      "message_50",
+      "MESSAGE",
+      0,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "d7704993ea4a4f8aa7c025633109e5837e9b8158137181d405a2eea784b2b096"
+      ]
+    ],
+    [
+      20,
+      "message_75",
+      "MESSAGE",
+      0,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "3c5504be8f51c2d8c742a6b9ea1a4c6011d67c8240c987797c3d38bfdb986c7c"
+      ]
+    ],
+    [
+      20,
+      "message_100",
+      "MESSAGE",
+      0,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "14b5995308565289a05e8b1e27a1507fbdb1fa7538a9967ec0191026adba826e"
+      ]
+    ],
+    [
+      20,
+      "header_bit",
+      "HEADER",
+      0,
+      [
+        "f70b24f72787de7ddb8099d30c5ff509510c3091f362f358ca911a4dc6ac1e58",
+        "db6628501f405d71f6871c23fe7cccd288e3ec767f093c239bae5b35b145a137"
+      ]
+    ],
+    [
+      20,
+      "other_run_same_bytes",
+      "CANDIDATE",
+      0,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "db6628501f405d71f6871c23fe7cccd288e3ec767f093c239bae5b35b145a137"
+      ]
+    ],
+    [
+      20,
+      "clean",
+      "RECORDED",
+      1,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "db6628501f405d71f6871c23fe7cccd288e3ec767f093c239bae5b35b145a137"
+      ]
+    ],
+    [
+      20,
+      "replay",
+      "ALREADY_RECORDED",
+      1,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "db6628501f405d71f6871c23fe7cccd288e3ec767f093c239bae5b35b145a137"
+      ]
+    ],
+    [
+      35,
+      "message_20",
+      "MESSAGE",
+      0,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "db6628501f405d71f6871c23fe7cccd288e3ec767f093c239bae5b35b145a137"
+      ]
+    ],
+    [
+      35,
+      "message_50",
+      "MESSAGE",
+      0,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "d7704993ea4a4f8aa7c025633109e5837e9b8158137181d405a2eea784b2b096"
+      ]
+    ],
+    [
+      35,
+      "message_75",
+      "MESSAGE",
+      0,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "3c5504be8f51c2d8c742a6b9ea1a4c6011d67c8240c987797c3d38bfdb986c7c"
+      ]
+    ],
+    [
+      35,
+      "message_100",
+      "MESSAGE",
+      0,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "14b5995308565289a05e8b1e27a1507fbdb1fa7538a9967ec0191026adba826e"
+      ]
+    ],
+    [
+      35,
+      "header_bit",
+      "HEADER",
+      0,
+      [
+        "f70b24f72787de7ddb8099d30c5ff509510c3091f362f358ca911a4dc6ac1e58",
+        "e6056b91afa4fea84f5a7002f3783abcfca812c0071fe3cf8b2a12b3c94abfcb"
+      ]
+    ],
+    [
+      35,
+      "other_run_same_bytes",
+      "CANDIDATE",
+      0,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "e6056b91afa4fea84f5a7002f3783abcfca812c0071fe3cf8b2a12b3c94abfcb"
+      ]
+    ],
+    [
+      35,
+      "clean",
+      "RECORDED",
+      1,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "e6056b91afa4fea84f5a7002f3783abcfca812c0071fe3cf8b2a12b3c94abfcb"
+      ]
+    ],
+    [
+      35,
+      "replay",
+      "ALREADY_RECORDED",
+      1,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "e6056b91afa4fea84f5a7002f3783abcfca812c0071fe3cf8b2a12b3c94abfcb"
+      ]
+    ],
+    [
+      50,
+      "message_20",
+      "MESSAGE",
+      0,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "db6628501f405d71f6871c23fe7cccd288e3ec767f093c239bae5b35b145a137"
+      ]
+    ],
+    [
+      50,
+      "message_35",
+      "MESSAGE",
+      0,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "e6056b91afa4fea84f5a7002f3783abcfca812c0071fe3cf8b2a12b3c94abfcb"
+      ]
+    ],
+    [
+      50,
+      "message_75",
+      "MESSAGE",
+      0,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "3c5504be8f51c2d8c742a6b9ea1a4c6011d67c8240c987797c3d38bfdb986c7c"
+      ]
+    ],
+    [
+      50,
+      "message_100",
+      "MESSAGE",
+      0,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "14b5995308565289a05e8b1e27a1507fbdb1fa7538a9967ec0191026adba826e"
+      ]
+    ],
+    [
+      50,
+      "header_bit",
+      "HEADER",
+      0,
+      [
+        "f70b24f72787de7ddb8099d30c5ff509510c3091f362f358ca911a4dc6ac1e58",
+        "d7704993ea4a4f8aa7c025633109e5837e9b8158137181d405a2eea784b2b096"
+      ]
+    ],
+    [
+      50,
+      "other_run_same_bytes",
+      "CANDIDATE",
+      0,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "d7704993ea4a4f8aa7c025633109e5837e9b8158137181d405a2eea784b2b096"
+      ]
+    ],
+    [
+      50,
+      "clean",
+      "RECORDED",
+      1,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "d7704993ea4a4f8aa7c025633109e5837e9b8158137181d405a2eea784b2b096"
+      ]
+    ],
+    [
+      50,
+      "replay",
+      "ALREADY_RECORDED",
+      1,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "d7704993ea4a4f8aa7c025633109e5837e9b8158137181d405a2eea784b2b096"
+      ]
+    ],
+    [
+      75,
+      "message_20",
+      "MESSAGE",
+      0,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "db6628501f405d71f6871c23fe7cccd288e3ec767f093c239bae5b35b145a137"
+      ]
+    ],
+    [
+      75,
+      "message_35",
+      "MESSAGE",
+      0,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "e6056b91afa4fea84f5a7002f3783abcfca812c0071fe3cf8b2a12b3c94abfcb"
+      ]
+    ],
+    [
+      75,
+      "message_50",
+      "MESSAGE",
+      0,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "d7704993ea4a4f8aa7c025633109e5837e9b8158137181d405a2eea784b2b096"
+      ]
+    ],
+    [
+      75,
+      "message_100",
+      "MESSAGE",
+      0,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "14b5995308565289a05e8b1e27a1507fbdb1fa7538a9967ec0191026adba826e"
+      ]
+    ],
+    [
+      75,
+      "header_bit",
+      "HEADER",
+      0,
+      [
+        "f70b24f72787de7ddb8099d30c5ff509510c3091f362f358ca911a4dc6ac1e58",
+        "3c5504be8f51c2d8c742a6b9ea1a4c6011d67c8240c987797c3d38bfdb986c7c"
+      ]
+    ],
+    [
+      75,
+      "other_run_same_bytes",
+      "CANDIDATE",
+      0,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "3c5504be8f51c2d8c742a6b9ea1a4c6011d67c8240c987797c3d38bfdb986c7c"
+      ]
+    ],
+    [
+      75,
+      "clean",
+      "RECORDED",
+      1,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "3c5504be8f51c2d8c742a6b9ea1a4c6011d67c8240c987797c3d38bfdb986c7c"
+      ]
+    ],
+    [
+      75,
+      "replay",
+      "ALREADY_RECORDED",
+      1,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "3c5504be8f51c2d8c742a6b9ea1a4c6011d67c8240c987797c3d38bfdb986c7c"
+      ]
+    ],
+    [
+      100,
+      "message_20",
+      "MESSAGE",
+      0,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "db6628501f405d71f6871c23fe7cccd288e3ec767f093c239bae5b35b145a137"
+      ]
+    ],
+    [
+      100,
+      "message_35",
+      "MESSAGE",
+      0,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "e6056b91afa4fea84f5a7002f3783abcfca812c0071fe3cf8b2a12b3c94abfcb"
+      ]
+    ],
+    [
+      100,
+      "message_50",
+      "MESSAGE",
+      0,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "d7704993ea4a4f8aa7c025633109e5837e9b8158137181d405a2eea784b2b096"
+      ]
+    ],
+    [
+      100,
+      "message_75",
+      "MESSAGE",
+      0,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "3c5504be8f51c2d8c742a6b9ea1a4c6011d67c8240c987797c3d38bfdb986c7c"
+      ]
+    ],
+    [
+      100,
+      "header_bit",
+      "HEADER",
+      0,
+      [
+        "f70b24f72787de7ddb8099d30c5ff509510c3091f362f358ca911a4dc6ac1e58",
+        "14b5995308565289a05e8b1e27a1507fbdb1fa7538a9967ec0191026adba826e"
+      ]
+    ],
+    [
+      100,
+      "other_run_same_bytes",
+      "CANDIDATE",
+      0,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "14b5995308565289a05e8b1e27a1507fbdb1fa7538a9967ec0191026adba826e"
+      ]
+    ],
+    [
+      100,
+      "short_message",
+      "MESSAGE",
+      0,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "3c6d4c9c8066b970e5eabed9a01cb4503af00d3ad627f7916b422d8a6b6a3b20"
+      ]
+    ],
+    [
+      100,
+      "trailing_byte",
+      "FORMAT",
+      0,
+      null
+    ],
+    [
+      100,
+      "other_target",
+      "SCOPE",
+      0,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "14b5995308565289a05e8b1e27a1507fbdb1fa7538a9967ec0191026adba826e"
+      ]
+    ],
+    [
+      100,
+      "other_nonce",
+      "OWNER",
+      0,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "14b5995308565289a05e8b1e27a1507fbdb1fa7538a9967ec0191026adba826e"
+      ]
+    ],
+    [
+      100,
+      "reissued_token",
+      "CAPABILITY",
+      0,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "14b5995308565289a05e8b1e27a1507fbdb1fa7538a9967ec0191026adba826e"
+      ]
+    ],
+    [
+      100,
+      "damaged_approval",
+      "SIGNATURE",
+      0,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "14b5995308565289a05e8b1e27a1507fbdb1fa7538a9967ec0191026adba826e"
+      ]
+    ],
+    [
+      100,
+      "clean",
+      "RECORDED",
+      1,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "14b5995308565289a05e8b1e27a1507fbdb1fa7538a9967ec0191026adba826e"
+      ]
+    ],
+    [
+      100,
+      "replay",
+      "ALREADY_RECORDED",
+      1,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "14b5995308565289a05e8b1e27a1507fbdb1fa7538a9967ec0191026adba826e"
+      ]
+    ],
+    [
+      20,
+      "expired",
+      "CAP_TIME",
+      0,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "db6628501f405d71f6871c23fe7cccd288e3ec767f093c239bae5b35b145a137"
+      ]
+    ],
+    [
+      20,
+      "advanced_version",
+      "VERSION",
+      0,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "db6628501f405d71f6871c23fe7cccd288e3ec767f093c239bae5b35b145a137"
+      ]
+    ],
+    [
+      20,
+      "advanced_policy",
+      "VERSION",
+      0,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "db6628501f405d71f6871c23fe7cccd288e3ec767f093c239bae5b35b145a137"
+      ]
+    ],
+    [
+      20,
+      "expired_lease",
+      "LEASE",
+      0,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "db6628501f405d71f6871c23fe7cccd288e3ec767f093c239bae5b35b145a137"
+      ]
+    ],
+    [
+      20,
+      "uncertain",
+      "STATE",
+      0,
+      [
+        "51ddb3fb28caae679a82b850f80bed11373ef3a145acb358ef2eb7215e162b74",
+        "db6628501f405d71f6871c23fe7cccd288e3ec767f093c239bae5b35b145a137"
+      ]
+    ]
+  ],
+  "concurrent_pair": {
+    "approved_pct": 20,
+    "results": [
+      "ALREADY_RECORDED",
+      "RECORDED"
+    ],
+    "reopened_receipts": 1
+  }
+}
