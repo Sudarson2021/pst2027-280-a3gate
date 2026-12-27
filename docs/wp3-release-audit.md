@@ -65,9 +65,28 @@ The historical records answer a different question. If an auditor knew the reque
 
 For example, the first request in each holdout and the pilot cap all used requestor 1 and a 20% maximum. The pilot restoration also used requestor 1, with 100%. With IDs and both digests there are 49 pairs, one group of three and one single request. This is expected reuse across recordings. It gives no indication of duplicate execution or a protocol fault.
 
-The [lab replay](experiment-runbook.md#wp3-writer-authority) checks this prediction by extracting IDs from the recorded request and ACK independently and hashing the two request fields. Neither grouping nor an analyst's archive label proves which process had permission to transmit. No historical approval link can be inferred from matching a later synthetic receipt.
+The [laptop replay](../evidence/wp3_writer_authority_laptop_20261223.json) independently extracted IDs from the recorded request and ACK and hashed both request fields. All 102 pairs matched the projected IDs and digests at the correct positions. The operator also matched the original handoff manifest and all five files. Neither grouping nor an analyst's archive label proves which process had permission to transmit. No historical approval link can be inferred from matching a later synthetic receipt.
 
 The [service check](../experiments/wp3_service_roles.py) separately samples the known xApp runner and E2 termination. It compares numeric effective UID sets in the Docker daemon's view. It verifies the project, service, container ID, running state, start time and restart count around sampling. It discards raw IDs. The snapshots are sequential. A short-lived writer may be absent and UID mappings may differ across namespaces. Shared or disjoint account numbers cannot establish who issued a historical request, whether a restricted adapter is installed, or who can use a credential. The tool never requests command lines, environment values or key material.
+
+On 23 December the daemon reported just one effective UID in each service sample, zero in both. Both containers had privileged mode disabled and writable root filesystems. These flags and account numbers describe the sampled processes. They cannot identify an earlier writer or demonstrate shared credentials. The restricted adapter, exclusive writer and credential isolation remain unverified.
+
+### Transport comparison
+
+Can recorded transport fields distinguish the requests without analyst-supplied archive labels? The [follow-up script](../experiments/wp3_transport_scope.py) keeps the 102 existing request and ACK pairs fixed. It rechecks their frame joins, timing, command references and schedule order. It compares the IPv4 addresses and SCTP ports in request order and requires the ACK to reverse them.
+
+For each row it groups the requestor, instance and function IDs alone and then adds the request header and message digests. It repeats both calculations with four different sets of transport fields.
+
+| Transport fields added | Comparison |
+|---|---|
+| Endpoints | Ordered addresses and ports |
+| Request direction | Endpoints and the request verification tag |
+| ACK direction | Endpoints and the ACK verification tag |
+| Both directions | Endpoints and both tags in direction order |
+
+The script assigns a local number to each distinct tuple in order of first appearance. If the same tuple reappears later it retains its number. The counts pool the two holdouts and the pilot. Filenames, timestamps and positions never enter the grouping keys. The report omits raw addresses, ports and tags.
+
+This is a retrospective analysis of previously paired frames. The ACK and its tag are available after dispatch. The analysis cannot establish a unique transport association over time, identify an authorised writer or demonstrate live mediation. A repeated key is an ambiguity for this grouping rule. It does not establish replay. The public tests use synthetic inputs. The historical transport counts require the [original recordings](experiment-runbook.md#wp3-archived-transport-comparison).
 
 ## Evidence required before a live claim
 

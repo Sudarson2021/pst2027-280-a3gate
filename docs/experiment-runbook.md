@@ -14,6 +14,17 @@ python3 -IB experiments/compare_wp2.py "$RUN1" "$RUN2"
 
 The 250 ms ACK-relative observation endpoint is fixed. Measure decision time separately for R4. Preserve both sequences and label any threshold sweep exploratory.
 
+### WP3 archived transport comparison
+
+Run from the original laptop checkout with Python 3 and the existing TShark. The wrapper reads the original 23 December authority review, both WP2 holdouts and the D3 pilot. It requires no new capture, Docker access, running radio, package installation or elevated privileges.
+
+~~~bash
+sha256sum --quiet -c SHA256SUMS
+bash experiments/review_wp3_transport_scope.sh
+~~~
+
+The script checks the original manifest and its five entries, reuses the archived frame joins, checks endpoint reversal and reports counts for all four transport comparisons. It keeps a new `transport.json` and `transport.sha256` outside the checkout. Each span lists the anonymous label and number of consecutive pairs. Labels start at one separately for each comparison. Only equality within a comparison is meaningful. A missing field or failed join stops the analysis. Keep the original files and review the mismatch without dropping rows. [Scope](wp3-release-audit.md#transport-comparison).
+
 ### WP3 writer authority
 
 On the original laptop, first verify the public checkout. The wrapper expects the 23 December handoff directory and the two WP2 and one D3 capture archives in the existing private evidence tree. It uses the installed TShark and pycrate 0.8.1. It creates a fresh output directory and runs no writer or radio command.

@@ -1,0 +1,158 @@
+{
+  "provenance": "Reconstructed from the operator transcript and the published projection. The reconstructed listing matches the reported manifest digest. Only the laptop read the original captures and sampled services.",
+  "commit": "fd230dfc0a2a30dfec0785b1382b9578e1bd403a",
+  "utc": "2026-12-23T11:02:14Z",
+  "public_manifest_sha256": "38d9653a2e9a9a5d9b967062c34c32b0a763e00d6f502b3f0abfaf1116bacbad",
+  "environment": [
+    "fd230dfc0a2a30dfec0785b1382b9578e1bd403a",
+    "2026-12-23T11:02:14Z",
+    "Python 3.12.3",
+    "pycrate 0.8.1",
+    "TShark (Wireshark) 4.4.0."
+  ],
+  "tests": [
+    "test_changed_container (__main__.Roles.test_changed_container) ... ok",
+    "test_disjoint_accounts_cannot_establish_authority (__main__.Roles.test_disjoint_accounts_cannot_establish_authority) ... ok",
+    "test_local_read_only (__main__.Roles.test_local_read_only) ... ok",
+    "test_malformed_process_table (__main__.Roles.test_malformed_process_table) ... ok",
+    "test_matching_accounts_redacted (__main__.Roles.test_matching_accounts_redacted) ... ok",
+    "test_other_project_and_timeout (__main__.Roles.test_other_project_and_timeout) ... ok",
+    "test_groups_and_limits (__main__.Writer.test_groups_and_limits) ... ok",
+    "test_header_message_order (__main__.Writer.test_header_message_order) ... ok",
+    "test_identifier_reassignment (__main__.Writer.test_identifier_reassignment) ... ok",
+    "test_original_five_files (__main__.Writer.test_original_five_files) ... ok",
+    "test_time_change (__main__.Writer.test_time_change) ... ok",
+    "test_wrong_pilot_id_or_missing_row (__main__.Writer.test_wrong_pilot_id_or_missing_row) ... ok",
+    "",
+    "----------------------------------------------------------------------",
+    "Ran 12 tests in 0.132s",
+    "",
+    "OK",
+    "Synthetic decoder check passed for 102 pairs and three negative controls. No lab data."
+  ],
+  "archives": {
+    "source": "Laptop replay of three archived captures with paired request and ACK checks.",
+    "handoff_manifest_sha256": "df3b3c5efee8deada9361095b1d7582ba9a9c03f14d769ed3a68dc6dda104bfc",
+    "fields_manifest_sha256": "5aed50a9da8ef4fa95256dc205f244bd8fe07f23439c5a91d7c038eb8be24f7b",
+    "request_ids": [
+      "ricRequestorID",
+      "ricInstanceID",
+      "RANfunctionID"
+    ],
+    "bytes_compared": [
+      "RICcontrolHeader SHA-256",
+      "RICcontrolMessage SHA-256"
+    ],
+    "archive_labels": [
+      "run1",
+      "run2",
+      "pilot"
+    ],
+    "grouping": {
+      "requests": 102,
+      "bytes_only": {
+        "distinct": 5,
+        "singleton_requests": 0,
+        "requests_in_repeated_groups": 102,
+        "groups_by_size": {
+          "20": 3,
+          "21": 2
+        }
+      },
+      "request_ids": {
+        "distinct": 50,
+        "singleton_requests": 0,
+        "requests_in_repeated_groups": 102,
+        "groups_by_size": {
+          "2": 49,
+          "4": 1
+        }
+      },
+      "request_ids_and_bytes": {
+        "distinct": 51,
+        "singleton_requests": 1,
+        "requests_in_repeated_groups": 101,
+        "groups_by_size": {
+          "1": 1,
+          "2": 49,
+          "3": 1
+        }
+      },
+      "archive_and_request_ids": {
+        "distinct": 101,
+        "singleton_requests": 100,
+        "requests_in_repeated_groups": 2,
+        "groups_by_size": {
+          "1": 100,
+          "2": 1
+        }
+      },
+      "archive_request_ids_and_bytes": {
+        "distinct": 102,
+        "singleton_requests": 102,
+        "requests_in_repeated_groups": 0,
+        "groups_by_size": {
+          "1": 102
+        }
+      }
+    },
+    "wp2_writer": "WP2_DIRECT",
+    "historical_approval_link": "UNESTABLISHED",
+    "restricted_adapter": "UNVERIFIED",
+    "exclusive_writer": "UNVERIFIED",
+    "credential_isolation": "UNVERIFIED",
+    "new_trials": 0,
+    "G2": "OPEN"
+  },
+  "summary": [
+    "Laptop handoff manifest reconstructed. Both reports match the public reference.",
+    "Original handoff manifest and five files matched.",
+    "run1 | ACK 50 | {'VERIFIED': 49, 'UNKNOWN': 1, 'DIVERGED': 0} | longest VERIFIED 33",
+    "Request to ACK (ms) | median 0.8300 | p95 2.983 | max 4.452",
+    "run2 | ACK 50 | {'VERIFIED': 50, 'UNKNOWN': 0, 'DIVERGED': 0} | longest VERIFIED 50",
+    "Request to ACK (ms) | median 0.8165 | p95 1.979 | max 2.674",
+    "Recovery setup SHA-256 at review ca924ce7470dc1baba3df31950fb44eb441bef6683be9d4bdf038d1acb79159b",
+    "Recovery setup SHA-256 at review 40888d321d9618c6581242bec0993cf4f8939094a748243d3250ab8a4fd63055",
+    "All 102 request/ACK pairs checked against the projected IDs and byte digests.",
+    "bytes_only distinct 5 requests sharing a key 102",
+    "request_ids distinct 50 requests sharing a key 102",
+    "request_ids_and_bytes distinct 51 requests sharing a key 101",
+    "archive_and_request_ids distinct 101 requests sharing a key 2",
+    "archive_request_ids_and_bytes distinct 102 requests sharing a key 0",
+    "Historical approval link UNESTABLISHED. Exclusive writer UNVERIFIED. G2 OPEN."
+  ],
+  "service_sample": {
+    "roles": {
+      "runner": {
+        "status": "OBSERVED",
+        "privileged": false,
+        "read_only_root": false,
+        "euid_zero_seen": true,
+        "distinct_euid_count": 1
+      },
+      "termination": {
+        "status": "OBSERVED",
+        "privileged": false,
+        "read_only_root": false,
+        "euid_zero_seen": true,
+        "distinct_euid_count": 1
+      }
+    },
+    "daemon_view_euid_overlap": "YES",
+    "writer_identity": "UNVERIFIED",
+    "restricted_adapter": "UNVERIFIED",
+    "exclusive_writer": "UNVERIFIED",
+    "credential_isolation": "UNVERIFIED"
+  },
+  "original_handoff_files_matched": 5,
+  "tests_passed": 12,
+  "synthetic_negative_controls": 3,
+  "reported_manifest_sha256": "64a235de4be083e17b85f1f403b9e21e7701a7db26406982fd76d75daaf3395a",
+  "reconstructed_entries": {
+    "environment.txt": "7769e3c95c6ed9283c7999fcb4735c34c03020adee8433b05d20a4c1cbaf4a26",
+    "tests.txt": "7860b6d5d95187c1f25aeea615df78b397b11d1916748f32ecf6ab69aeee64cd",
+    "archives.json": "cc40c4cd43cac55173914990f7e23f66e9a5014cb35e5dba7690a807d91691ff",
+    "summary.txt": "e7cd4e8c591dc7c636544542f4a0c7a2a2fd8f3ef814c91dbd52cbc7a180823f",
+    "roles.json": "3d711c8c89331747a676d1a8dd27d147d9c3f69966188a9536a81ea4b706fa84"
+  }
+}

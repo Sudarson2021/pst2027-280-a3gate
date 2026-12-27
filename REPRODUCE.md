@@ -48,6 +48,19 @@ The replay checks the file digest again before isolating the dictionary construc
 
 The [laptop record](evidence/r1_d4_prepack_laptop_20261220.json) identifies the earlier private kit and the reported digest. The public check reconstructs the four-entry manifest from recorded digests and checks the report bytes. Original runtime logs, the DU source digest check and the previous lab archive verification belong to the [lab procedure](docs/experiment-runbook.md#d4-before-message-packing). Repeated inputs on a second host do not expand the sample size.
 
+## Archived transport comparison
+
+The [23 December laptop review](evidence/wp3_writer_authority_laptop_20261223.json) checked the original five handoff files and all 102 historical request and ACK pairs. The public receipt checker reconstructs the five entries in `authority.sha256` from the operator transcript and public records. It compares the manifest digest and all grouping results. It reads no private files by default.
+
+~~~bash
+python3 -IB experiments/wp3_transport_scope.py
+python3 -IB experiments/test_wp3_transport_scope.py -v
+~~~
+
+To check the original review files too, append `--authority /path/to/original/review` to the first command. Its file checks are specific to that execution. A new review with a different timestamp will have a different digest.
+
+The tests use invented transport fields. They check endpoint reversal, direction-specific changes, reuse of earlier tuples, missing or reordered records and redaction. The [private replay](docs/experiment-runbook.md#wp3-archived-transport-comparison) uses the same previously paired requests. The [analysis plan](docs/wp3-release-audit.md#transport-comparison) explains why distinct records cannot prove dispatch authority.
+
 ## Writer authority review
 
 The [laptop record](evidence/wp3_byte_handoff_laptop_20261223.json) preserves the reported environment, names of the nine passing tests, summary and file digests. The two JSON files are identical to the public report. Together these inputs reproduce the reported five-entry manifest. An operator with the original directory can add `--handoff /path/to/folder` to the second command to check those files directly.

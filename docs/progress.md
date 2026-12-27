@@ -345,6 +345,12 @@ The [laptop handoff run](../evidence/wp3_byte_handoff_laptop_20261223.json) at `
 
 The [writer review](wp3-release-audit.md#can-the-fields-identify-the-writer) reconstructs five groupings of 102 historical requests. Request IDs and command digests alone distinguish 51 groups. The public calculation uses existing evidence. The [laptop procedure](experiment-runbook.md#wp3-writer-authority) checks the actual archives and samples current service account overlap separately. Current deployment and exclusive authority remain unverified.
 
+## 27 December 2026
+
+Recorded the [23 December laptop review](../evidence/wp3_writer_authority_laptop_20261223.json) at `fd230df`. All 12 tests and the synthetic decoder exercise passed. The laptop matched the original handoff manifest and all five files. The archived replay confirmed all 102 paired requests and ACKs. IDs and command digests grouped the requests into 49 pairs, one triple and one singleton. Both sampled services showed effective UID 0 in the daemon's view. The public reconstruction matches the reported five-entry authority manifest. No live trial or new writer attribution follows.
+
+Prepared the [archived transport comparison](wp3-release-audit.md#transport-comparison). The ten public tests cover the receipt and synthetic controls. The private transport result remains pending.
+
 ## Next checkpoint
 
 For [8 January](january-review.md), keep the frozen timing rule and establish whether a restricted adapter is deployed and where it records the handoff to the writer. For any authorised dispatch, link the effective value, request, response and independently observed effect. Record decision availability separately from the observation endpoint. Keep rejections and poor coverage separate from divergence. G2 still requires independent confirmation of an acknowledged divergence.
