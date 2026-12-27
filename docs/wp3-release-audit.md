@@ -71,6 +71,28 @@ Each group shares one local reservation. The 35 selected attempts are dependent.
 
 The harness trusts the launcher, its pipe, the public-key registry, the local database and a logical clock. The gate accepts the key reported by the launched worker. No independent authority certifies it as a deployed writer. The processes use the same OS account. These results establish neither key isolation nor exclusive dispatch. The test makes no connection to the RIC and measures no radio effects.
 
+The [laptop run](../evidence/wp3_signed_link_laptop_20261227.json) reproduced the 35 outcomes and verified five newly generated signatures. The saved proof check reuses the same five examples. It adds no transactions.
+
+### Receipt recovery
+
+Can a reviewer recover the worker's signed evidence when the process exits before returning the reply? The [development experiment](../experiments/wp3_receipt_recovery.py) used five quotas, two recording methods and four worker paths. Each of the 40 cases used a fresh worker, keys and a separate SQLite database with DELETE journalling and FULL synchronous mode. The launcher retained the signed assignment and expected input. The same checks on the approval, worker key, frame, current reservation and actual bytes preceded each record.
+
+* **Post-commit** follows the original order. Commit the bytes, sign RECORDED and send the signature in the reply. This method has no local signature store.
+* **Same transaction** inserts the bytes, signs PREPARED and inserts that signature under the same nonce before commit. Only after commit may the worker return it. The statement uses a distinct signing domain. It says the worker prepared this assignment. It cannot by itself demonstrate that a commit occurred.
+
+| Worker path | Cases per method | Reopened records per method | Stored signatures, post-commit | Stored signatures, same transaction | Verified replies per method |
+|---|---:|---:|---:|---:|---:|
+| Exit after inserts before commit | 5 | 0 | 0 | 0 | 0 |
+| Exit immediately after commit | 5 | 5 | 0 | 5 | 0 |
+| Exit with reply ready before sending | 5 | 5 | 0 | 5 | 0 |
+| Return normally | 5 | 5 | 0 | 5 | 5 |
+
+The ten interrupted post-commit cases per method include both rows where the worker exited after committing. The five normal controls also explain why receiving a valid signature and storing one are different observations. This comparison changes both the signing point and local storage. It cannot isolate the effect of signing order alone.
+
+On reopening, the checker verifies the retained approval chain, capability and gate assignment at the original logical tick. It requires the exact committed row and a valid worker signature for that assignment before reporting RECORD_AND_PROOF. A missing signature yields RECORD_ONLY. Orphan, mismatched and damaged evidence fails verification. A second lookup must agree. Neither lookup signs, retries or dispatches. The target stays PENDING even if no record survived.
+
+The [published rows](../evidence/wp3_receipt_recovery_20261227.json) document controlled process exits. They do not establish power-loss durability, real-time feasibility, isolation from a compromised database, live writer authority, E2 delivery or radio effects. The extra signing operation runs under the write lock. Its cost was not measured.
+
 ### Can the fields identify the writer?
 
 The [23 December laptop transcript](../evidence/wp3_byte_handoff_laptop_20261223.json) reproduces the five-entry manifest. The fixed reconstruction and the pinned encoder each yielded the same public JSON as the development run. Count 51 sequential attempts once. The separate two-worker test left one receipt per execution. The digest comparison checks consistency of the supplied evidence. It cannot authenticate a host or person.

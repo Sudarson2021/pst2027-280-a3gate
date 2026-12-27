@@ -45,24 +45,28 @@ def authentic(key, domain, data, signature):
         return False
 
 
-def attempt(db, public, signer, ticket, raw):
+def record_assigned(db, public, signer, ticket, raw, *, stage=None):
     if type(ticket) is not dict or set(ticket) != {"assignment", "signature"}:
-        return "FORMAT", None
+        return "FORMAT"
     job = ticket["assignment"]
     if not authentic(public["gate"], "writer-assignment-v1", job, ticket["signature"]):
-        return "GATE", None
+        return "GATE"
     if type(job) is not dict or job.keys() != {"worker", "frame_sha256"}:
-        return "FORMAT", None
+        return "FORMAT"
     worker = key_id(signer.public_key())
     if job["worker"] != worker:
-        return "WRITER", None
+        return "WRITER"
     if job != assignment(raw, worker):
-        return "FRAME", None
+        return "FRAME"
     try:
         chain, token, header, body = w.parse(raw)
     except (ValueError, RecursionError):
-        return "FORMAT", None
-    result = w.record(db, public, chain, token, header, body, lambda: TICK)
+        return "FORMAT"
+    return w.record(db, public, chain, token, header, body, lambda: TICK, stage=stage)
+
+
+def attempt(db, public, signer, ticket, raw):
+    result = record_assigned(db, public, signer, ticket, raw)
     if result != "RECORDED":
         return result, None
     # record() commits before returning. Loss of this response leaves an evidence gap.

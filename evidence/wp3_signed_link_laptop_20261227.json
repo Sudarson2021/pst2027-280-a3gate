@@ -1,0 +1,25 @@
+{
+  "source": "Operator transcript of the offline laptop run. The laptop checked its own seven files. Fresh keys make the signatures and manifest specific to that execution.",
+  "commit": "e5011523afa5add5eb7fdec96b88cb39970e1cea",
+  "utc": "2026-12-27T17:06:19Z",
+  "public_manifest_sha256": "913ed47b3240f70889bceeae857fdd701248c3720f81f3683fad75df38fb69e8",
+  "reported_manifest_sha256": "bb87c35b512bed1494ff18e284e4aa80e64de449cdd99e28940afa56532ac0b6",
+  "environment": ["Python 3.12.3", "SQLite 3.45.1 cryptography 41.0.7"],
+  "tests_passed": 11,
+  "manifest_entries": 7,
+  "result_table": "wp3_signed_link_20261227/results.json",
+  "result_table_byte_match": true,
+  "attempts": 35,
+  "counts": {
+    "GATE": 5,
+    "WRITER": 5,
+    "FRAME": 10,
+    "CANDIDATE": 5,
+    "RECORDED": 5,
+    "ALREADY_RECORDED": 5
+  },
+  "saved_signatures_verified": 5,
+  "e2_requests": 0,
+  "live_writer": "UNVERIFIED",
+  "G2": "OPEN"
+}

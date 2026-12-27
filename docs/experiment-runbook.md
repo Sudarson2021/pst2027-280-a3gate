@@ -14,6 +14,16 @@ python3 -IB experiments/compare_wp2.py "$RUN1" "$RUN2"
 
 The 250 ms ACK-relative observation endpoint is fixed. Measure decision time separately for R4. Preserve both sequences and label any threshold sweep exploratory.
 
+### WP3 receipt recovery
+
+Set `SIGNED_LINK` to the original laptop directory for the 27 December run at `e501152`. Its manifest digest begins with `bb87c35b`. The check requires those seven files, including the saved public keys and five proofs. A fresh run creates different keys and a different manifest. Keep the original intact.
+
+~~~bash
+bash experiments/review_wp3_receipt_recovery.sh "${SIGNED_LINK:?set the absolute path to the original run}"
+~~~
+
+The wrapper runs unit tests, checks the original signed archive, then compares 40 synthetic process outcomes to the development table. It writes a separate directory and four-entry manifest. No existing service is stopped. To run without the laptop files, follow the [public instructions](../REPRODUCE.md#receipt-recovery).
+
 ### WP3 signed local receipts
 
 Run from the repository root with Python 3.12 and cryptography on Linux. The wrapper expects the existing lab evidence directory and writes a fresh directory. No TShark, Docker, sudo or radio session is required.

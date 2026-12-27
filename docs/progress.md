@@ -355,6 +355,10 @@ The [original laptop check](../evidence/wp3_transport_review_laptop_20261227.jso
 
 A separate [local experiment](wp3-release-audit.md#signed-local-receipts) signed the worker assignment and receipt. Five of 35 attempts produced verifiable receipts, one per quota. All 20 cross-quota receipt swaps failed verification. A failure during signing left a committed record without a signed receipt. The [public examples](../evidence/wp3_signed_link_20261227/) use disposable keys. Live attribution remains open.
 
+The [27 December laptop report](../evidence/wp3_signed_link_laptop_20261227.json) at `e501152` reproduced the outcome table for the same 35 synthetic attempts. All 11 tests passed. The operator checked seven files and verified the five fresh proofs in a new interpreter. The report records the observed manifest digest. The operator retains the run-specific proofs.
+
+In the [recovery comparison](wp3-release-audit.md#receipt-recovery), 40 separate local cases varied quota, signing order and worker exit. Both methods preserved the byte record in all ten post-commit interruptions per method. Only the variant storing the signed preparation in the transaction preserved a signature in those cases. Each reserved target stayed PENDING.
+
 ## Next checkpoint
 
 For [8 January](january-review.md), keep the frozen timing rule and establish whether a restricted adapter is deployed and where it records the handoff to the writer. For any authorised dispatch, link the effective value, request, response and independently observed effect. Record decision availability separately from the observation endpoint. Keep rejections and poor coverage separate from divergence. G2 still requires independent confirmation of an acknowledged divergence.

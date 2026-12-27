@@ -302,22 +302,24 @@ Full offline monitor & 0/24 & 0/8\\
 \end{tabular}
 \end{table}
 
-When the request ID stayed fixed, B3 and B4 admitted all four changes with the old approval. The monitor rejected each and accepted all four with renewed approval. The model without graph checks retained exact approval binding but admitted three evidence timing violations and five violations involving roles, claims, objections or parent links. Supplying fresh VERIFIED state to the monitor instead of the recorded status and validity admitted four additional cases (PENDING, UNKNOWN, DIVERGED and an expired lease). This tests dependence on supplied state. Live observation and containment require separate evaluation.
+With a fixed request ID, B3 and B4 accepted all four changes under the old approval. The monitor required renewed approval for each. Removing graph checks preserved approval binding but admitted three timing violations and five role, claim, objection or parent violations. Substituting fresh VERIFIED state admitted four more cases (PENDING, UNKNOWN, DIVERGED and expired lease). Live containment remains untested.
 
-The laptop reproduced all 256 decisions and reason codes in ten identical reports. We count each case once.
+Ten laptop runs reproduced all 256 decisions and reasons. We count each case once.
 
 \subsection{Local release and boundary tests}
 SQLite retained consumed nonces and checked active ownership, versions, validity and signatures under a write lock. Two workers left one receipt. Former owners could not record again. All 14 cases matched in ten runs.
 
-A separate worker checked signatures, ownership and both buffers against the reserved header and message. Five of 51 attempts added receipts. All 20 quota swaps and five cross-run substitutions with identical bytes failed. Two workers sharing one request left one receipt. Both hosts matched using fixed bytes and the pinned encoder. We trusted the database and keys.
+A worker checked signatures, ownership and reserved bytes. Five of 51 attempts added receipts. All 20 quota swaps and five cross-run substitutions with identical bytes failed. Two workers sharing one request left one receipt. Both hosts matched with fixed bytes and the pinned encoder.
 
-In a separate offline test the gate signed the worker public key and a digest covering the approval chain, capability and command bytes. Workers signed five receipts in 35 attempts, one per quota, after local commit. We trusted the launcher and key registry. Neither test sent E2 requests.
+The gate signed the worker public key and a digest of the approval chain, capability and command bytes. Both hosts reproduced five signed receipts in 35 offline attempts. We trusted the launcher, database and keys.
 
-In a 19-step test under one account, expiry before reservation left VERIFIED and expiry afterwards left PENDING without a receipt. Termination after committing the reservation or receipt left zero or one receipts, respectively. Recovery set UNKNOWN and blocked replay and fresh requests.
+We varied quota, signing order and exit point in 40 SQLite cases. Exits after commit but before reply preserved all ten records per method. Storing a signed PREPARED statement with the record retained 10/10 signatures versus 0/10 for signing after commit. Recovery required the matching row. The reserved target stayed PENDING. No E2 requests were sent.
 
-For each interruption point, 20 invalid attempts in a 25-step sequence left UNKNOWN unchanged. A signed observation of a preselected 100\% baseline and separate approval restored VERIFIED at version 2 without clearing history. Repeated approval, nonce reuse and the prior version failed. A fresh version-2 request added one receipt. Both tests matched across ten development and three laptop runs each. The harness provided the recovery keys and baseline. Live recovery remains unmeasured.
+In a 19-step test under one account, expiry before reservation left VERIFIED and later expiry left PENDING without a receipt. Exits after reservation or receipt commit left zero or one receipts, respectively. Recovery set UNKNOWN and blocked replay and new requests.
 
-Seven Linux roles under one account shared four disposable markers for issuance, writing, observation and recovery. Sharing all descriptors allowed 28 responses, withholding all allowed none and explicit assignment allowed only the four intended responses. Ten development and three laptop runs matched.
+At each interruption point, 20 invalid attempts in 25 steps left UNKNOWN unchanged. A signed 100\% baseline and separate approval restored VERIFIED at version 2 with history intact. Reused approvals, nonces and old versions failed. One fresh request added a receipt. Both tests matched in ten development and three laptop runs. The harness supplied keys and baseline. Live recovery remains unmeasured.
+
+Seven Linux roles shared one account. For four disposable markers (issue, write, observe, recover), sharing all descriptors gave 28 responses, withholding all gave none and explicit assignment gave only the intended four. Ten development and three laptop runs matched.
 
 On the laptop (Linux 6.8, Landlock ABI 4), all 28 role and file pairs allowed reads and write-only opens at baseline. An empty allowlist denied both modes. Role rules allowed only four designated reads and denied every write-only open. The orchestrator, planner and critic had no access. Three runs matched. We changed no file contents. Live credential isolation remains unverified.
 

@@ -48,6 +48,17 @@ The replay checks the file digest again before isolating the dictionary construc
 
 The [laptop record](evidence/r1_d4_prepack_laptop_20261220.json) identifies the earlier private kit and the reported digest. The public check reconstructs the four-entry manifest from recorded digests and checks the report bytes. Original runtime logs, the DU source digest check and the previous lab archive verification belong to the [lab procedure](docs/experiment-runbook.md#d4-before-message-packing). Repeated inputs on a second host do not expand the sample size.
 
+## Receipt recovery
+
+The [laptop transcript](evidence/wp3_signed_link_laptop_20261227.json) reports a byte match for the 35-attempt outcome table and verification of all five saved signatures. The keys, proofs and seven-entry manifest vary across executions. The public check compares the reported counts with the signed development example. An operator with the original files can also [verify the laptop archive](docs/experiment-runbook.md#wp3-receipt-recovery).
+
+~~~bash
+python3 -IB experiments/test_wp3_receipt_recovery.py -v
+python3 -IB experiments/wp3_receipt_recovery.py
+~~~
+
+The second command runs 40 local cases under temporary directories. Each uses a new worker and database. Only disposable child processes exit at the specified points. Expect ten committed records per method across the two interrupted post-commit conditions. The same-transaction variant retains ten matching signatures. The reply-only variant retains none. Normal runs verify each method's replies separately. All results must match the [published table](evidence/wp3_receipt_recovery_20261227.json) byte for byte. [Interpretation](docs/wp3-release-audit.md#receipt-recovery).
+
 ## Signed local receipts
 
 First verify the checkout against `SHA256SUMS`. The [saved example](evidence/wp3_signed_link_20261227/) contains only synthetic signed events, public keys, assignments, worker signatures and a result table. The first command checks the saved signatures without creating workers. The second runs the tests. The third performs a new local experiment.

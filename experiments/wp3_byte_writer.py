@@ -34,7 +34,7 @@ def fingerprints(header, body):
     return [sha256(part).hexdigest() for part in (header, body)]
 
 
-def record(db, public, chain, token, header, body, clock):
+def record(db, public, chain, token, header, body, clock, *, stage=None):
     """Compare the actual pair of byte strings under the same lock as receipt insertion."""
     db.execute("BEGIN IMMEDIATE")
     try:
@@ -66,6 +66,9 @@ def record(db, public, chain, token, header, body, clock):
         db.execute("INSERT INTO byte_receipt VALUES (?,?,?,?,?,?,?,?,?,?)",
                    (nonce, target, version, policy, candidate, cap["approval"], token.key(),
                     cmd["quota"], header, body))
+        if stage is not None:
+            # Trusted fixture callback. It may insert evidence in this transaction.
+            stage(db, nonce)
         db.commit()
         return "RECORDED"
     except m.Denied as exc:

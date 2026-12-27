@@ -55,6 +55,8 @@ The [final laptop check](../evidence/r1_d4_trace_archive_20261222.json) matched 
 
 **What reviewers can verify.** The [laptop comparison](../evidence/wp3_transport_review_laptop_20261227.json) matched the four original files. A separate [offline test](wp3-release-audit.md#signed-local-receipts) links an approved command to a gate-assigned worker public key and a signed receipt. Five of 35 attempts produced receipts. A simulated interruption after commit left a local record without a signature. A missing receipt alone cannot establish that no action occurred. The launcher selected the process. The experiment leaves open who controls the live writer key and whether every dispatch passes through the gate.
 
+**If a worker stops before replying.** The laptop reproduced the five signed receipts. A separate [40-case development test](wp3-release-audit.md#receipt-recovery) checked whether a reviewer could recover local evidence. In the ten post-commit interruptions per method, both methods kept every record. The original method retained no signature. Storing a signed preparation in the same transaction retained all ten. Recovery checked the committed row with the signature and left the reservation PENDING. No radio response or applied state follows from that check.
+
 **Decision for 8 January.** The [deployment review](../evidence/wp3_deployment_20261218.json) identified a direct writer in both WP2 runs. Restricted mediation remains unverified. Establish which component, if any, checks the approved command at the writer boundary. Review the [handoff evidence](wp3-release-audit.md#linking-approval-to-the-writer) before attributing a live transaction to the gate.
 
 ## What the writer recorded
