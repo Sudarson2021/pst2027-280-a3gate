@@ -169,4 +169,5 @@ if __name__ == "__main__":
     python("experiments/wp3_writer_authority.py")
     python("experiments/wp3_transport_scope.py")
     python("experiments/wp3_transport_review.py")
+    python("experiments/wp3_signed_link.py")
     print("PASS. Public offline checks complete. No private capture replay or live control.")

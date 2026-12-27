@@ -48,6 +48,20 @@ The replay checks the file digest again before isolating the dictionary construc
 
 The [laptop record](evidence/r1_d4_prepack_laptop_20261220.json) identifies the earlier private kit and the reported digest. The public check reconstructs the four-entry manifest from recorded digests and checks the report bytes. Original runtime logs, the DU source digest check and the previous lab archive verification belong to the [lab procedure](docs/experiment-runbook.md#d4-before-message-packing). Repeated inputs on a second host do not expand the sample size.
 
+## Signed local receipts
+
+First verify the checkout against `SHA256SUMS`. The [saved example](evidence/wp3_signed_link_20261227/) contains only synthetic signed events, public keys, assignments, worker signatures and a result table. The first command checks the saved signatures without creating workers. The second runs the tests. The third performs a new local experiment.
+
+~~~bash
+python3 -IB experiments/wp3_signed_link.py --verify evidence/wp3_signed_link_20261227
+python3 -IB experiments/test_wp3_signed_link.py -v
+python3 -IB experiments/wp3_signed_link.py
+~~~
+
+To retain a fresh example, use `--output /path/to/new-directory` on the third command. Verify it later with `--verify /path/to/new-directory`. The new directory must not exist. A repeat generates different keys and signatures. Compare only `results.json` byte for byte. The [laptop wrapper](docs/experiment-runbook.md#wp3-signed-local-receipts) does this and saves a manifest.
+
+The verifier checks the five signed event chains, reconstructs the command bytes, verifies each gate assignment and checks the assigned worker's signature. The operator must trust the source of the public keys. A self-contained example cannot establish a real identity. The recorded refusal counts are checked against the specified outcomes. Run the fresh experiment to exercise those paths. See [controls and limitations](docs/wp3-release-audit.md#signed-local-receipts).
+
 ## Transport receipt and overlaps
 
 The [27 December receipt](evidence/wp3_transport_laptop_20261227.json) reconstructs the four laptop files from the transcript, script output format and public schedule. Their manifest matches the reported SHA-256. The check expands the anonymous spans for all four choices of transport fields and compares the published IDs and command digests across all 102 records.

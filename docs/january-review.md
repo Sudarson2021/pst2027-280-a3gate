@@ -53,6 +53,8 @@ The [final laptop check](../evidence/r1_d4_trace_archive_20261222.json) matched 
 
 **27 December follow-up.** The [transport comparison](wp3-release-audit.md#transport-comparison) distinguished all 102 archived records using request IDs and ordered addresses and ports. Each holdout had a different endpoint tuple and each pilot command had its own. All 55 pairs with equal IDs crossed endpoint tuples. This leaves no repeated endpoint and ID combination on which to assess the added value of verification tags. The records still lack a link to an authorised writer.
 
+**What reviewers can verify.** The [laptop comparison](../evidence/wp3_transport_review_laptop_20261227.json) matched the four original files. A separate [offline test](wp3-release-audit.md#signed-local-receipts) links an approved command to a gate-assigned worker public key and a signed receipt. Five of 35 attempts produced receipts. A simulated interruption after commit left a local record without a signature. A missing receipt alone cannot establish that no action occurred. The launcher selected the process. The experiment leaves open who controls the live writer key and whether every dispatch passes through the gate.
+
 **Decision for 8 January.** The [deployment review](../evidence/wp3_deployment_20261218.json) identified a direct writer in both WP2 runs. Restricted mediation remains unverified. Establish which component, if any, checks the approved command at the writer boundary. Review the [handoff evidence](wp3-release-audit.md#linking-approval-to-the-writer) before attributing a live transaction to the gate.
 
 ## What the writer recorded

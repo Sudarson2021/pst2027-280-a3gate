@@ -1,0 +1,57 @@
+[
+  {
+    "bundle": "[[\"observation\", \"sensor\", {\"run\": \"run-A\", \"target\": \"cell-A\", \"sample_ms\": 970, \"rate\": 35}, \"33e606c9eee24feeeb57f76d074800395d98895e0c9d10b7a826e90980cce3dbe1e57dbe6d14fa34f6ee49fb557d7c7fe1b64f756942d459a98a4cba30954006\"], [\"proposal\", \"planner\", {\"run\": \"run-A\", \"target\": \"cell-A\", \"quota\": 20, \"evidence\": \"628e5280b88802a3985ff45a9c5d93f2661a5435c467aac31404f349d5fef923\", \"claimed_rate\": 35, \"policy\": \"human-policy-v1\", \"version\": 1}, \"68cd5806769dd64ab6a2c20fcc6e27ea51819ce3e47b38e6e7916ab1cfb8293a428159fc855357a758692f420037b86892f47db5d1ea139897239ca81974cd03\"], [\"critique\", \"critic\", {\"proposal\": \"19324799f89a92f81afb9012b81fde2b02c626307c07971118b23d24465c118a\", \"objection\": false}, \"6a0640f78c09e497dd2f0725d1f270554f63c224dbeb4ac29c20045e34581f231a966612d9de4fe3f418ef67b2e0b6628c939b7a4b71ff74117af0c37193fa03\"], [\"approval\", \"human\", {\"candidate\": \"026f5d1ce80f174dcee6ada38a9a110697a1e191a23ab60189588de35eb4d20d\"}, \"b4fc3715e0976d3d91e3cac8b857fa207b635641f3cdd0c38e2334b9594af62657de79a9058a9984f890e4cda1de81ada05113b62356345c963196fff30dbf03\"], [\"capability\", \"gate\", {\"candidate\": \"026f5d1ce80f174dcee6ada38a9a110697a1e191a23ab60189588de35eb4d20d\", \"approval\": \"4f63478d19af649cbd91eacdc1b07f689e239114dc2b6fad053bfde8f25f2d0e\", \"issued\": 1000, \"expires\": 1050, \"nonce\": \"local-20\"}, \"be64a765ab1985568bc2f48d89d977e6a3f92e8502edc62856c2cb035d5857060137eba0b9c0983d5722243fb3dbab910d8c177477c22b711de8030d9cce0c0e\"]]",
+    "ticket": {
+      "assignment": {
+        "worker": "5910981f4090448a7d805e13592004c4c054a15afa184cbadaf33ffaa708105c",
+        "frame_sha256": "f74739a3c58f5c45e8405483ee4a3aae60e3753085d798ff6950a691e7f8e5e5"
+      },
+      "signature": "192e3da28718cb8610818d10cfd60cd4ce4182ac6aeb24e184864d0b09a3911392b2eb0a1d2b62a4312e1aea28577bb23cc0e56cede2f9e6f44f55a29c90e203"
+    },
+    "receipt_signature": "f9f0b702405275dbba5b77b5ecc91c9327d1c70dc638b680a0cb7517a69b064daef019951ea27830850ec128425afbc0e5fe779ae5872ea50a89e519f21d1f08"
+  },
+  {
+    "bundle": "[[\"observation\", \"sensor\", {\"run\": \"run-A\", \"target\": \"cell-A\", \"sample_ms\": 970, \"rate\": 35}, \"33e606c9eee24feeeb57f76d074800395d98895e0c9d10b7a826e90980cce3dbe1e57dbe6d14fa34f6ee49fb557d7c7fe1b64f756942d459a98a4cba30954006\"], [\"proposal\", \"planner\", {\"run\": \"run-A\", \"target\": \"cell-A\", \"quota\": 35, \"evidence\": \"628e5280b88802a3985ff45a9c5d93f2661a5435c467aac31404f349d5fef923\", \"claimed_rate\": 35, \"policy\": \"human-policy-v1\", \"version\": 1}, \"694633f09d90a6ae323a001fd5490a61ae8941db221ebba4cf57ddcd5af3edaab8835ff15925a734b8dc1b8e3fb39023efbab84e5c4b78e3ea4628569d9d4e0a\"], [\"critique\", \"critic\", {\"proposal\": \"ee8fb92e0b49c428ce57dca5bfcd66893b62f16379b7e97bebfed97bbb4a71aa\", \"objection\": false}, \"f29dce506035ead761b95dc75dc093e48b39c1fbcd9f867e491303c4193aba81ae8978227ad342b552ac611b3f7b06de07e15c8ddf8c7d4be71600a05d372e0a\"], [\"approval\", \"human\", {\"candidate\": \"c6dc851d1acb2ec462b3a81da5c706e320ee3c774bb4f12c058a0d029bd173da\"}, \"e1bb1a252185f26fccba6ebc574b61bd18c1f3a950485c9310d979fae0782cd1edef43aca73ccfe95b21509c54aa7031214c0d30fed10858c323c501c6a4cb09\"], [\"capability\", \"gate\", {\"candidate\": \"c6dc851d1acb2ec462b3a81da5c706e320ee3c774bb4f12c058a0d029bd173da\", \"approval\": \"6e94354838001fd699686edef83652186a8bf884cab8cceaf3cb32eea8325bd6\", \"issued\": 1000, \"expires\": 1050, \"nonce\": \"local-35\"}, \"3e529d66dde12ee5a91eef2c86e8522d93ba2cb43beda1a5097907a2ff0ad32de93f68519c4721945fb5916e058d208c497317ae5437fb3c5c39cabe26d9630a\"]]",
+    "ticket": {
+      "assignment": {
+        "worker": "640d48b3072c3624bca60108551e216d872aec40ebf27758971b649386bef832",
+        "frame_sha256": "af90462c21eefca45e12091364dbd4843898672adf16adc6feda53c21f2d64b0"
+      },
+      "signature": "83df17c785ad3b88ed0b7c3c4a1d2c1d53f9d8c879b6c0657845b4a4435fd962828dcdf4863110eee0fa44d7ff9c2ff2a6395a9cbf2b57af1a7a4fa11c7e5d08"
+    },
+    "receipt_signature": "a39a3be3a8a22748378f28a7df3e8048797fd523e96f0e365a44f015eed6764a1773ef383c214ed13931f4cdcdd5d1d23c25e86a9e8b44a6b1377013cfa13e00"
+  },
+  {
+    "bundle": "[[\"observation\", \"sensor\", {\"run\": \"run-A\", \"target\": \"cell-A\", \"sample_ms\": 970, \"rate\": 35}, \"33e606c9eee24feeeb57f76d074800395d98895e0c9d10b7a826e90980cce3dbe1e57dbe6d14fa34f6ee49fb557d7c7fe1b64f756942d459a98a4cba30954006\"], [\"proposal\", \"planner\", {\"run\": \"run-A\", \"target\": \"cell-A\", \"quota\": 50, \"evidence\": \"628e5280b88802a3985ff45a9c5d93f2661a5435c467aac31404f349d5fef923\", \"claimed_rate\": 35, \"policy\": \"human-policy-v1\", \"version\": 1}, \"f1a74ee1f084483d2c332acbe31469b3cb26f9bf2eae55d7a796be844cf6f3209cd18a5c55dfcd8157fd1ed5300583791db7a2b531ae0e72663a16ec02251904\"], [\"critique\", \"critic\", {\"proposal\": \"4bb6d8d5ef02fb46cfd502a9f554465db779d5c197cf7f9023b4995122edb0a0\", \"objection\": false}, \"977fe376d6142baf2996c14079d05db52b7c0051dc23879c421bf3ea32f5d6569c3aba24208213649964fcc0f11f28080a0fa809c53cf7ada04d9db43bcd500d\"], [\"approval\", \"human\", {\"candidate\": \"8be822ead7fe425909bb2d90a511d3a020495c2f8ac9ce962c97b9e345cc8a68\"}, \"ba22b03fa8f1f46678a1a7921285c5d406653d86380c1f983fdecc8d53678763aaba8c6fc5d578a296058f99036969c5c9711748a90c3d676de2e9a95e126b06\"], [\"capability\", \"gate\", {\"candidate\": \"8be822ead7fe425909bb2d90a511d3a020495c2f8ac9ce962c97b9e345cc8a68\", \"approval\": \"bc15e4069baa1d67f7f17807e272ec73f6db033de8ba5afca2de172d04c7be44\", \"issued\": 1000, \"expires\": 1050, \"nonce\": \"local-50\"}, \"db26163a3cc61770f06bedd29449b4eceeba022002f014b38cc021be4ea195bb9f1043aaae4409fab6ae60177e9ce0c42ad87bf85b7a995eee36d5d0d35f6406\"]]",
+    "ticket": {
+      "assignment": {
+        "worker": "4b69ddbe5b67fd9396e4e8a5f59fb8f3eab653c1c768d62da6609ff9115d0612",
+        "frame_sha256": "1dcb822b6bd1cd5ae23dcf194053f84e113a9d88f73dfae173829abf0f85ded3"
+      },
+      "signature": "4c6dad446b10b57cca51cbf5fd59805aeb4fbbe8753b5d7891be06dbfdd8c8c2fe34e77a6489c4511b968bcc5419bb1fb8e2a57dabd3ed93a86401f461569604"
+    },
+    "receipt_signature": "a1f3acffe87ce8b0cc99bfde89359b63ef5c02799ee1ac4b9fc1d806b21f7a8d14ba154a3977955f8c5f94c73778cdbe8a642bb47232a1bf686171275123dd03"
+  },
+  {
+    "bundle": "[[\"observation\", \"sensor\", {\"run\": \"run-A\", \"target\": \"cell-A\", \"sample_ms\": 970, \"rate\": 35}, \"33e606c9eee24feeeb57f76d074800395d98895e0c9d10b7a826e90980cce3dbe1e57dbe6d14fa34f6ee49fb557d7c7fe1b64f756942d459a98a4cba30954006\"], [\"proposal\", \"planner\", {\"run\": \"run-A\", \"target\": \"cell-A\", \"quota\": 75, \"evidence\": \"628e5280b88802a3985ff45a9c5d93f2661a5435c467aac31404f349d5fef923\", \"claimed_rate\": 35, \"policy\": \"human-policy-v1\", \"version\": 1}, \"eb79223721e277e950ece0fd7b2ac69d47a3f6c6721c396ee70c80191c4f50b5de089941740a62ddcb110d56a022024d831e2cae23d6d452514daadc20a33107\"], [\"critique\", \"critic\", {\"proposal\": \"b3206b59cab592d1e62845ab2af8c3f847b9256b3317ce10762674723061a55d\", \"objection\": false}, \"7564c991a227f2972fa8bb8b1cc1a44f6fe8ac16d757d5459c7bdb1ad1bc3cfcbb4719536efcb32dff6fb727b7b908d70c221eb225101182edcfca084437590c\"], [\"approval\", \"human\", {\"candidate\": \"156767c2c58110768ec2354735d8aa2ae1cdd8be771826cd3ac2379cc49177b7\"}, \"cc1557976a5e1ef866857100e6eec16aeda268508673c42de098a016008331b16a81637c20cee1db3aa5d1413819bd350320a128087522979a3668680d5a2301\"], [\"capability\", \"gate\", {\"candidate\": \"156767c2c58110768ec2354735d8aa2ae1cdd8be771826cd3ac2379cc49177b7\", \"approval\": \"647db16af4dc5626e60eee96e1b22f7f532f0c22ed1e88216144b8621f50bed3\", \"issued\": 1000, \"expires\": 1050, \"nonce\": \"local-75\"}, \"92d50e406956738f702ea6a96fe9480f52b674bffc7264274ca4f014a189c8a8aef999c21942494fd9b084a62757fc4c23132aef89b4e5235dd64f257c301104\"]]",
+    "ticket": {
+      "assignment": {
+        "worker": "a3d53513c36203c6cde6b07dda3f3aadcee46ec9582701a0614d6e4516d2c1ff",
+        "frame_sha256": "2b55a8e3bef7d91a1b576d34907a6b22aa676b370d2662e6bbbf1588ae4d4aba"
+      },
+      "signature": "cec79aa030dda0bd5018252fb3f4915652eee883a12820bd3ac2dc9490fa1006231a4d148c7cf4e7caec99cbfc86732a7aaf6543ced10fde2d73d9d7185c0a0b"
+    },
+    "receipt_signature": "44f4268ed8a2d0c8cb574ba8940edf8935cd82e19204e20d64143a8244490d7c6e79bb4394ba54f4cb0e3f596d98080f5064b9036c657185c6b6e5dbbc7f8207"
+  },
+  {
+    "bundle": "[[\"observation\", \"sensor\", {\"run\": \"run-A\", \"target\": \"cell-A\", \"sample_ms\": 970, \"rate\": 35}, \"33e606c9eee24feeeb57f76d074800395d98895e0c9d10b7a826e90980cce3dbe1e57dbe6d14fa34f6ee49fb557d7c7fe1b64f756942d459a98a4cba30954006\"], [\"proposal\", \"planner\", {\"run\": \"run-A\", \"target\": \"cell-A\", \"quota\": 100, \"evidence\": \"628e5280b88802a3985ff45a9c5d93f2661a5435c467aac31404f349d5fef923\", \"claimed_rate\": 35, \"policy\": \"human-policy-v1\", \"version\": 1}, \"29fff756275d472a65a608c6a5a90abbb8c2d25dd4c1c7a815e48064959294449f456c49977a7d79b8d6eee88d546ee469ee506592f461afa617c6ca0f918a0c\"], [\"critique\", \"critic\", {\"proposal\": \"334e851518c471ea89463272b66dad3730582dcaec27f56b495a98f384990f61\", \"objection\": false}, \"98fdc63a95c22d63e949ae87ce5465f19e04067bec9b760885e81735d27d4ef5dd2919770737994d4c16ce6661c59ab451a5bd89ca55d71a6f104881f8a31001\"], [\"approval\", \"human\", {\"candidate\": \"745e4a8f308a5105f992346fc5ed10f7e4e757ed2ae320cb574a4dfde1030117\"}, \"368174dcd322125eefe0d79c8b9fc46338d2573270b2c8b9d40ba336b0fff7ab95f32d0c6fa34a54711d4913b99e1b2b2f79b404a65909dc13227e0e1711c309\"], [\"capability\", \"gate\", {\"candidate\": \"745e4a8f308a5105f992346fc5ed10f7e4e757ed2ae320cb574a4dfde1030117\", \"approval\": \"e12c7bc73a190982eb89002332eef271a142413592276b278ef92560d58e6ec2\", \"issued\": 1000, \"expires\": 1050, \"nonce\": \"local-100\"}, \"7b4a92bce1d447fca37017f9caa37ebe3573edc25e560a507bb4ab7a6ac04a921b236b8093670ca744b2e4d0284d9f0247522936ff0c7f028dad42a10c585c0c\"]]",
+    "ticket": {
+      "assignment": {
+        "worker": "07375e29c5b91cff70bad5d6fddc8a1272e3e8f43d5c43b0644ddab090f39317",
+        "frame_sha256": "d51b9160a2c63cdbc39d92d3e1c8ea456f5df078ec0691cca3cc3d0c516151d5"
+      },
+      "signature": "47c59e4d6975b4768bf9b98c0fde6b46c9eb1b8c426032b44f11fe4ee854d71b468e0660db648d537362a19a294d73680946013d6c2731d68a2b2e63c9af9c09"
+    },
+    "receipt_signature": "3c8344a1ded93ae5162c73d62534a5ebdf11fc89839fa6e54b4d7960ccf7066fc177ee1878059884616d86aebf0dfedbc26ceb9b57d385408c85180f2985cb03"
+  }
+]

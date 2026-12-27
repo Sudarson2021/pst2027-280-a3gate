@@ -1,0 +1,78 @@
+{
+  "scope": "Synthetic local recording with disposable keys and logical time.",
+  "columns": [
+    "quota",
+    "damaged_assignment",
+    "other_worker",
+    "other_quota",
+    "other_bundle",
+    "assigned_other_run",
+    "original",
+    "repeat"
+  ],
+  "rows": [
+    [
+      20,
+      "GATE",
+      "WRITER",
+      "FRAME",
+      "FRAME",
+      "CANDIDATE",
+      "RECORDED",
+      "ALREADY_RECORDED"
+    ],
+    [
+      35,
+      "GATE",
+      "WRITER",
+      "FRAME",
+      "FRAME",
+      "CANDIDATE",
+      "RECORDED",
+      "ALREADY_RECORDED"
+    ],
+    [
+      50,
+      "GATE",
+      "WRITER",
+      "FRAME",
+      "FRAME",
+      "CANDIDATE",
+      "RECORDED",
+      "ALREADY_RECORDED"
+    ],
+    [
+      75,
+      "GATE",
+      "WRITER",
+      "FRAME",
+      "FRAME",
+      "CANDIDATE",
+      "RECORDED",
+      "ALREADY_RECORDED"
+    ],
+    [
+      100,
+      "GATE",
+      "WRITER",
+      "FRAME",
+      "FRAME",
+      "CANDIDATE",
+      "RECORDED",
+      "ALREADY_RECORDED"
+    ]
+  ],
+  "counts": {
+    "GATE": 5,
+    "WRITER": 5,
+    "FRAME": 10,
+    "CANDIDATE": 5,
+    "RECORDED": 5,
+    "ALREADY_RECORDED": 5
+  },
+  "reopened_receipts": 5,
+  "e2_requests": 0,
+  "live_writer": "UNVERIFIED",
+  "live_d4": "OPEN",
+  "G2": "OPEN"
+}

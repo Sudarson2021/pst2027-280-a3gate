@@ -14,6 +14,16 @@ python3 -IB experiments/compare_wp2.py "$RUN1" "$RUN2"
 
 The 250 ms ACK-relative observation endpoint is fixed. Measure decision time separately for R4. Preserve both sequences and label any threshold sweep exploratory.
 
+### WP3 signed local receipts
+
+Run from the repository root with Python 3.12 and cryptography on Linux. The wrapper expects the existing lab evidence directory and writes a fresh directory. No TShark, Docker, sudo or radio session is required.
+
+~~~bash
+bash experiments/review_wp3_signed_link.sh
+~~~
+
+Expect 35 synthetic attempts with five RECORDED outcomes. The wrapper rechecks the saved proofs in a new interpreter, compares the deterministic outcome table with the public reference and records seven file digests. The tests include a separate repeat of the same cases. Count the grid once. Keep the generated manifest with its directory. Only public keys are exported.
+
 ### WP3 transport receipt
 
 Use the original 27 December transport review directory containing `transport.sha256` and its four listed files. Set `TRANSPORT_REVIEW` to that directory. This check uses Python only and leaves the archive intact.

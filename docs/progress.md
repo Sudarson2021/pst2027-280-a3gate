@@ -351,6 +351,10 @@ Recorded the [23 December laptop review](../evidence/wp3_writer_authority_laptop
 
 The [27 December laptop replay](../evidence/wp3_transport_laptop_20261227.json) at `806d445` passed ten tests and checked the earlier authority manifest and five files. Across the same 102 controls, four ordered endpoint tuples accounted for 50, 50, 1 and 1 requests. Of 5,151 unordered comparisons, 55 shared IDs and none shared both IDs and endpoints. The public reconstruction matches the four-entry transport manifest. [The grouping](wp3-release-audit.md#transport-comparison) leaves writer authority unverified.
 
+The [original laptop check](../evidence/wp3_transport_review_laptop_20261227.json) at `b75411b` matched the four reconstructed files and their manifest. All nine tests passed. The same 102 controls reproduced all four groupings. This comparison added no radio observations.
+
+A separate [local experiment](wp3-release-audit.md#signed-local-receipts) signed the worker assignment and receipt. Five of 35 attempts produced verifiable receipts, one per quota. All 20 cross-quota receipt swaps failed verification. A failure during signing left a committed record without a signed receipt. The [public examples](../evidence/wp3_signed_link_20261227/) use disposable keys. Live attribution remains open.
+
 ## Next checkpoint
 
 For [8 January](january-review.md), keep the frozen timing rule and establish whether a restricted adapter is deployed and where it records the handoff to the writer. For any authorised dispatch, link the effective value, request, response and independently observed effect. Record decision availability separately from the observation endpoint. Keep rejections and poor coverage separate from divergence. G2 still requires independent confirmation of an acknowledged divergence.

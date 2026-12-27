@@ -49,6 +49,28 @@ In a separate database, two workers received the same valid 20% request. One rec
 
 The processes share an OS account and trust the local database, public-key registry and logical clock. The fixture has no E2 sender. It cannot establish credential isolation, sole dispatch authority, delivery or exactly-once radio application. A live ACK and independent effect observation remain separate requirements. [Reproduction instructions](../REPRODUCE.md#wp3-approval-to-writer).
 
+### Signed local receipts
+
+The [27 December experiment](../experiments/wp3_signed_link.py) asks whether a reviewer can link a specific approved command to the key that signed its recording receipt. This is a new synthetic test. It does not assign retrospective approvals to the 102 lab controls.
+
+For each quota the harness reserves one approved command in a separate temporary database. The [worker](../experiments/wp3_signed_writer.py) creates a fresh Ed25519 key and announces its public key on a pipe to the launcher. The gate signs an assignment containing that public key and the SHA-256 digest of the entire framed input. That input includes the length fields, five signed events, header and message. The capability binds the approval, candidate, lifetime and nonce. The human approval covers the candidate. Only the gate assigns the worker.
+
+The worker checks the assignment signature, its own key and the complete frame. The existing recorder then rechecks the signed chain, active owner, validity and reserved bytes under the SQLite lock. After commit, the worker signs the assignment including the gate signature, the RECORDED result and logical tick 1001. The harness reopens the database and compares the stored row with the expected transaction. The signed receipt covers the assigned input and claimed outcome. It cannot independently establish database durability.
+
+| Attempt in each database, in order | Result | Attempts | New signed receipts |
+|---|---|---:|---:|
+| Invalid assignment signature | GATE | 5 | 0 |
+| Gate assigns another key | WRITER | 5 | 0 |
+| Substitute the next allowed quota's message | FRAME | 5 | 0 |
+| Substitute a valid bundle for another run, keeping the command bytes | FRAME | 5 | 0 |
+| Gate signs the other run for this worker, keeping the original reservation | CANDIDATE | 5 | 0 |
+| Original assigned request | RECORDED | 5 | 5 |
+| Repeat the original request | ALREADY_RECORDED | 5 | 0 |
+
+Each group shares one local reservation. The 35 selected attempts are dependent. The [proof check](../REPRODUCE.md#signed-local-receipts) reconstructs the frames from the fixed D4 vectors and verifies both signatures and the underlying events. In separate tests all 20 ordered swaps of receipts across distinct quotas failed. A simulated failure at signing left one committed database row and no signed response. Retrying returned ALREADY_RECORDED without a signature. Missing proof therefore leaves the outcome unresolved for an external reviewer.
+
+The harness trusts the launcher, its pipe, the public-key registry, the local database and a logical clock. The gate accepts the key reported by the launched worker. No independent authority certifies it as a deployed writer. The processes use the same OS account. These results establish neither key isolation nor exclusive dispatch. The test makes no connection to the RIC and measures no radio effects.
+
 ### Can the fields identify the writer?
 
 The [23 December laptop transcript](../evidence/wp3_byte_handoff_laptop_20261223.json) reproduces the five-entry manifest. The fixed reconstruction and the pinned encoder each yielded the same public JSON as the development run. Count 51 sequential attempts once. The separate two-worker test left one receipt per execution. The digest comparison checks consistency of the supplied evidence. It cannot authenticate a host or person.

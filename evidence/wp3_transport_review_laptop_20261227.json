@@ -1,0 +1,20 @@
+{
+  "source": "Operator transcript for the original laptop comparison. No separate review manifest was created.",
+  "commit": "b75411bb5ee96a8c6b93819e600455379816d061",
+  "public_manifest_sha256": "7d51c61a6b7179afa7b641f478e3855aef8f47d0af99067e34418a86b0bf9b4a",
+  "receipt": "wp3_transport_laptop_20261227.json",
+  "original_manifest_sha256": "63372136b07276d035b06967ebdd0a3b79e7530e4b882810cc16897f95d6d00d",
+  "original_files_matched": 4,
+  "tests_passed": 9,
+  "context_groupings_reproduced": 4,
+  "controls": 102,
+  "unordered_comparisons": 5151,
+  "same_ids": 55,
+  "same_ids_and_digests": 52,
+  "same_endpoints": 2450,
+  "same_endpoints_and_ids": 0,
+  "new_radio_trials": 0,
+  "writer_authority": "UNVERIFIED",
+  "live_d4": "OPEN",
+  "G2": "OPEN"
+}
