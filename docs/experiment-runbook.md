@@ -14,6 +14,17 @@ python3 -IB experiments/compare_wp2.py "$RUN1" "$RUN2"
 
 The 250 ms ACK-relative observation endpoint is fixed. Measure decision time separately for R4. Preserve both sequences and label any threshold sweep exploratory.
 
+### WP3 final storage check
+
+Set `STORAGE` to the completed 27 December directory from commit `d90ee78`. Its `storage.sha256` digest starts with `d6fff7ba`. The optional check compares that manifest and each of its four files byte for byte. It creates no new evidence directory and starts no experiment.
+
+~~~bash
+sha256sum --quiet -c SHA256SUMS
+python3 -IB experiments/wp3_storage_review.py --archive "${STORAGE:?set the storage directory}"
+~~~
+
+The original laptop run already verified the preceding recovery directory. A new storage run would have a different timestamp and digest. Retain the original for this check.
+
 ### WP3 receipt storage control
 
 Set `RECOVERY` to the original 27 December recovery directory from commit `35a5e74`. Its `recovery.sha256` digest starts with `d613ccd2`. The original directory is read only. Use the repository root.

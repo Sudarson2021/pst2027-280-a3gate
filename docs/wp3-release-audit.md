@@ -97,7 +97,7 @@ The [27 December laptop check](../evidence/wp3_receipt_recovery_laptop_20261227.
 
 ### Receipt storage control
 
-The previous comparison changed both the signing time and whether a signature was saved at all. In this [development control](../experiments/wp3_receipt_storage.py), both methods sign the same type of PREPARED statement inside the first transaction, after inserting the local record. One inserts the signature immediately. The other holds it in memory, commits the record, then opens a second transaction, checks the nonce and inserts the signature. Both read back the signature before replying. Each case uses its own temporary database and fresh keys.
+The previous comparison changed both the signing time and whether a signature was saved at all. In this [replicated control](../experiments/wp3_receipt_storage.py), both methods sign PREPARED inside the first transaction after inserting the local record. One inserts the signature immediately. The other holds it in memory, commits the record, then opens a second transaction, checks the nonce and inserts the signature. Both read back the signature before replying. Each case uses a temporary database and fresh keys.
 
 | Worker path | Records recovered per method | Valid stored signatures with one commit | Valid stored signatures with two commits |
 |---|---:|---:|---:|
@@ -109,6 +109,8 @@ The previous comparison changed both the signing time and whether a signature wa
 Each [paired row](../evidence/wp3_receipt_storage_20261227.json) compares the same quota and worker path. The 20 conditions cover five quotas and four paths. They reuse the one-commit design from the earlier comparison. The checker reruns that method and matches every one of its rows to the original table. The three exit paths returned no reply. All ten normal replies verified.
 
 The sole difference occurs when the two-commit worker has committed the record and still holds the signature in memory. A separate unit test forces an insertion failure in the second transaction and checks that the first record survives alone. These are selected exit points, so their frequencies do not estimate the probability of a failure. No test measures storage latency, power loss, E2 delivery or radio application. A signed PREPARED statement alone cannot prove commitment. The local checker requires the matching committed row. The target remains PENDING.
+
+The [27 December laptop run](../evidence/wp3_receipt_storage_laptop_20261227.json) reproduced all 20 pairs and checked the four original files of the preceding recovery experiment. The [read-only review](../REPRODUCE.md#review-saved-receipts) reconstructs both reported manifests and matches each common one-commit row by quota and exit point, including reply status and reopened state. The [combined table](january-review.md#local-receipt-recovery) shows that shared method once. The two runs of the same design do not supply independent radio trials.
 
 ### Can the fields identify the writer?
 

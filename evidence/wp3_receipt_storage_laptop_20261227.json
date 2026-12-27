@@ -1,0 +1,56 @@
+{
+  "source": "Reconstructed from the reported laptop output, test format and the byte-matched public result table. The four-entry listing reproduces the operator-reported digest. The original files remain on the laptop.",
+  "commit": "d90ee783b6bf8f9588d490dc90f8c4f9a40cbc5a",
+  "utc": "2026-12-27T17:21:01Z",
+  "public_manifest_sha256": "d995b05cce66f0d086d0f7530e0efbd1382e6a11a1edd44eaecfad9e19e0c044",
+  "prior_recovery_manifest_sha256": "d613ccd2b8baa1e17d1a23b58f8120f91f900cf76d92493e483a64015fd340a8",
+  "prior_files_matched": 4,
+  "tests_passed": 10,
+  "environment": [
+    "d90ee783b6bf8f9588d490dc90f8c4f9a40cbc5a",
+    "2026-12-27T17:21:01Z",
+    "Python 3.12.3",
+    "SQLite 3.45.1 cryptography 41.0.7"
+  ],
+  "tests": [
+    "test_cut_swap_same_total (__main__.Storage.test_cut_swap_same_total) ... ok",
+    "test_missing_or_reordered (__main__.Storage.test_missing_or_reordered) ... ok",
+    "test_paired_reference (__main__.Storage.test_paired_reference) ... ok",
+    "test_reconstructed_archive (__main__.Storage.test_reconstructed_archive) ... ok",
+    "test_relabelled_evidence (__main__.Storage.test_relabelled_evidence) ... ok",
+    "test_replaced_test_log (__main__.Storage.test_replaced_test_log) ... ok",
+    "test_reply_type (__main__.Storage.test_reply_type) ... ok",
+    "test_second_commit_refuses_missing_first (__main__.Storage.test_second_commit_refuses_missing_first) ... ok",
+    "test_second_write_fails_after_first_commit (__main__.Storage.test_second_write_fails_after_first_commit) ... ok",
+    "test_worker_paths (__main__.Storage.test_worker_paths) ... ok",
+    "",
+    "----------------------------------------------------------------------",
+    "Ran 10 tests in 1.822s",
+    "",
+    "OK"
+  ],
+  "result_table": "wp3_receipt_storage_20261227.json",
+  "summary": [
+    "Reconstructed laptop recovery manifest matched.",
+    "Original recovery manifest and four files matched.",
+    "Exit point | pairs | stored proofs with one commit | with two commits",
+    "before_commit 5 0 0",
+    "after_commit 5 5 0",
+    "before_reply 5 5 5",
+    "normal 5 5 5",
+    "20 matched conditions. 40 local cases. Target PENDING. No E2 requests. G2 OPEN."
+  ],
+  "reconstructed_entries": {
+    "environment.txt": "fafa34a25ebd60ef5584558eca4cbf33b7a16cb9e74944e86a1ac43ea990f486",
+    "tests.txt": "2068488fdd089267e892f13a9f73e350037aff485a30a83cae5c684ca07ddb70",
+    "results.json": "5d393b583ec795e4146594c2a53f279a28c4c58e4ec3effb6aaee7c239725581",
+    "summary.txt": "e13155a0eb08e713638a373f782b57b988dc45ddbc74130c91db6b1f9636986f"
+  },
+  "reported_manifest_sha256": "d6fff7ba4834604704a6eca1667ea96535fe6ac6dfa9dc04cb43b76ac8b1e8f6",
+  "paired_conditions": 20,
+  "cases": 40,
+  "live_writer": "UNVERIFIED",
+  "target_after": "PENDING",
+  "e2_requests": 0,
+  "G2": "OPEN"
+}

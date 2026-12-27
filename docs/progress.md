@@ -361,7 +361,9 @@ In the [recovery comparison](wp3-release-audit.md#receipt-recovery), 40 separate
 
 The [27 December laptop comparison](../evidence/wp3_receipt_recovery_laptop_20261227.json) at `35a5e74` matched the original seven files and five proofs from the signed handoff. The operator reported 11 passing tests and an exact match to the development recovery table. The four reconstructed entries reproduce the reported manifest. Count the 40 cases once.
 
-A [development control](wp3-release-audit.md#receipt-storage-control) holds signing time fixed. Across 20 paired conditions, only the five exits immediately after the first commit gave different reopened outcomes. Two commits left the record without a signature at that point. Both methods retained both items once storage finished. The reserved target remained PENDING.
+The [storage control](wp3-release-audit.md#receipt-storage-control) held signing time fixed. The [laptop run](../evidence/wp3_receipt_storage_laptop_20261227.json) at `d90ee78` passed all ten tests, matched the original recovery manifest and four files, and reproduced 20 paired conditions. Only the five exits immediately after the record commit gave different results. With deferred storage the record survived without its signature. Once storage finished both methods retained the signature. The reserved target stayed PENDING.
+
+The [combined check](../experiments/wp3_storage_review.py) reproduces both reported four-entry manifests. All 20 shared one-commit conditions agree across the two comparisons. The [January review](january-review.md#local-receipt-recovery) counts this method once. The local comparison is complete. Deployment evidence is still required.
 
 ## Next checkpoint
 

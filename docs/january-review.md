@@ -55,9 +55,22 @@ The [final laptop check](../evidence/r1_d4_trace_archive_20261222.json) matched 
 
 **What reviewers can verify.** The [laptop comparison](../evidence/wp3_transport_review_laptop_20261227.json) matched the four original files. A separate [offline test](wp3-release-audit.md#signed-local-receipts) links an approved command to a gate-assigned worker public key and a signed receipt. Five of 35 attempts produced receipts. A simulated interruption after commit left a local record without a signature. A missing receipt alone cannot establish that no action occurred. The launcher selected the process. The experiment leaves open who controls the live writer key and whether every dispatch passes through the gate.
 
-**If a worker stops before replying.** [Both hosts](../evidence/wp3_receipt_recovery_laptop_20261227.json) reproduced the 40 SQLite cases. In ten post-commit interruptions per method, every record survived. The original worker sent signatures only in its reply and stored none. A worker that saved a signed preparation with the record retained all ten.
+## Local receipt recovery
 
-**Why use one commit?** In a [separate development control](wp3-release-audit.md#receipt-storage-control), both methods prepared the signature before the first commit. On exit immediately after that commit, the record and signature survived together at all five quotas with joint storage. Deferring signature storage to a second transaction left only the record. After both writes completed, the methods agreed. Recovery checks the local record and signature. The reservation stays PENDING until separate evidence establishes the outcome.
+**Recommendation for the local recorder.** Save the signed preparation and command in one transaction. A worker that exits between two commits can leave the command without its signature. Recovery must check both against the retained assignment. Keep the target PENDING until independent evidence establishes the applied state.
+
+The table counts **valid signatures in the reopened database** at five quotas per condition. The reply-only method never stores a signature. Its five normal replies verified, even though the stored count is zero.
+
+| Worker exit point | Reply only | One commit | Two commits |
+|---|---:|---:|---:|
+| Before the record commit | 0/5 | 0/5 | 0/5 |
+| Immediately after the record commit | 0/5 | **5/5** | **0/5** |
+| Storage complete, before reply | 0/5 | 5/5 | 5/5 |
+| Normal reply | 0/5 | 5/5 | 5/5 |
+
+The [first comparison](../evidence/wp3_receipt_recovery_laptop_20261227.json) compared reply-only signing with joint storage. The [second comparison](../evidence/wp3_receipt_storage_laptop_20261227.json) held signing time fixed and compared one commit with two. Both hosts reproduced each table. All 20 common one-commit conditions agreed and appear once here. The rows describe selected process exits. They cannot estimate operational failure rates or demonstrate power-loss durability. [Reproduce this table](../REPRODUCE.md#review-saved-receipts).
+
+**Where the evidence ends.** A signed PREPARED statement attests to preparation under a fixture key. A matching local record adds evidence of local commit. Neither establishes a live E2 transmission, acknowledgement or radio effect. No new radio trial is included.
 
 **Decision for 8 January.** The [deployment review](../evidence/wp3_deployment_20261218.json) identified a direct writer in both WP2 runs. Restricted mediation remains unverified. Establish which component, if any, checks the approved command at the writer boundary. Review the [handoff evidence](wp3-release-audit.md#linking-approval-to-the-writer) before attributing a live transaction to the gate.
 

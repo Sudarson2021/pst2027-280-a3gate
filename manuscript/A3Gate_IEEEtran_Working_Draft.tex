@@ -315,7 +315,7 @@ The gate signed the worker public key and a digest of the approval chain, capabi
 
 Both hosts matched on 40 SQLite recovery cases. During exits after commit and before reply, each method retained ten records. Storing signed PREPARED statements with the records retained ten signatures. Signing after commit for reply only retained none.
 
-A development control signed before commit in both methods. At exit immediately after the record commit, joint storage retained 5/5 signatures and deferred storage 0/5. Once both writes committed, each retained 5/5 before reply. Recovery required a matching row. The target stayed PENDING. No E2 requests were sent.
+In a paired control on both hosts, each worker signed PREPARED before commit. At exit immediately after the record commit, joint storage retained 5/5 signatures and deferred storage 0/5. Once storage finished, each retained 5/5 before reply. Recovery required a matching row. The target stayed PENDING. No E2 requests were sent.
 
 In a 19-step test under one account, expiry before reservation left VERIFIED and later expiry left PENDING without a receipt. Exits after reservation or receipt commit left zero or one receipts, respectively. Recovery set UNKNOWN and blocked replay and new requests.
 

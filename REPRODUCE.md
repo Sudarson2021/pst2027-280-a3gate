@@ -48,6 +48,19 @@ The replay checks the file digest again before isolating the dictionary construc
 
 The [laptop record](evidence/r1_d4_prepack_laptop_20261220.json) identifies the earlier private kit and the reported digest. The public check reconstructs the four-entry manifest from recorded digests and checks the report bytes. Original runtime logs, the DU source digest check and the previous lab archive verification belong to the [lab procedure](docs/experiment-runbook.md#d4-before-message-packing). Repeated inputs on a second host do not expand the sample size.
 
+## Review saved receipts
+
+Use these commands to reproduce the [three-method comparison](docs/january-review.md#local-receipt-recovery) with Python 3.12 and its standard library. They start no workers and require no private files.
+
+~~~bash
+python3 -IB experiments/test_wp3_storage_review.py -v
+python3 -IB experiments/wp3_storage_review.py
+~~~
+
+The checker reconstructs the reported laptop manifests from the [recovery](evidence/wp3_receipt_recovery_laptop_20261227.json) and [storage](evidence/wp3_receipt_storage_laptop_20261227.json) transcripts, the recorded test format and the byte-matched public tables. It checks the overlapping 20 one-commit cases before counting that method once. In the first row after the record commit, expect 0, 5 and 0 stored signatures for reply only, one commit and two commits. Each of the three methods produced five verified replies on normal completion.
+
+The original laptop operator can also [compare the four storage files](docs/experiment-runbook.md#wp3-final-storage-check). Manifest agreement checks file consistency. It does not authenticate a machine or establish deployed authority.
+
 ## Receipt storage control
 
 The [laptop receipt](evidence/wp3_receipt_recovery_laptop_20261227.json) links the completed run at `35a5e74` to the [40 original cases](evidence/wp3_receipt_recovery_20261227.json). The following public commands reconstruct the reported four-entry manifest and compare one commit with two while holding signing time fixed.
