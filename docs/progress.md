@@ -365,6 +365,10 @@ The [storage control](wp3-release-audit.md#receipt-storage-control) held signing
 
 The [combined check](../experiments/wp3_storage_review.py) reproduces both reported four-entry manifests. All 20 shared one-commit conditions agree across the two comparisons. The [January review](january-review.md#local-receipt-recovery) counts this method once. The local comparison is complete. Deployment evidence is still required.
 
+The [final laptop check](../evidence/wp3_storage_final_laptop_20261227.json) at `ec48c53` matched the original storage manifest and all four files. All 20 shared conditions agreed. The target remained PENDING.
+
+The [D4 writer comparison](january-review.md#what-a-schedule-check-establishes) used the shared 50-position schedule once. All 200 changes to another allowed quota required a matching synthetic approval. The writer's separate schedule rule accepted 196. The four remaining changes removed the final restoration. No modified schedule was sent. Live D4 and G2 remain open.
+
 ## Next checkpoint
 
 For [8 January](january-review.md), keep the frozen timing rule and establish whether a restricted adapter is deployed and where it records the handoff to the writer. For any authorised dispatch, link the effective value, request, response and independently observed effect. Record decision availability separately from the observation endpoint. Keep rejections and poor coverage separate from divergence. G2 still requires independent confirmation of an acknowledged divergence.

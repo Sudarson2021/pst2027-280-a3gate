@@ -14,6 +14,16 @@ python3 -IB experiments/compare_wp2.py "$RUN1" "$RUN2"
 
 The 250 ms ACK-relative observation endpoint is fixed. Measure decision time separately for R4. Preserve both sequences and label any threshold sweep exploratory.
 
+### D4 schedule and approval checks
+
+After verifying the checkout, run the following from its root on the original laptop.
+
+~~~bash
+bash experiments/review_r1_d4_writer.sh
+~~~
+
+The wrapper expects the original evidence tree and platform source under `~/Downloads/ric-graded-assurance`. It rechecks the archived WP2 schedules, writer logs and decoded records including the two separate D3 log entries. It checks both pinned WP2 writer copies and the helper source as syntax. Only the common WP2 schedule enters the synthetic comparison. It writes a fresh private directory with four files and `writer-review.sha256`. No sudo, Docker, live writer, traffic or radio session is required. If an input differs, retain the original files and inspect the mismatch.
+
 ### WP3 final storage check
 
 Set `STORAGE` to the completed 27 December directory from commit `d90ee78`. Its `storage.sha256` digest starts with `d6fff7ba`. The optional check compares that manifest and each of its four files byte for byte. It creates no new evidence directory and starts no experiment.

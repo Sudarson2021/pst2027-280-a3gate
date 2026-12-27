@@ -26,6 +26,12 @@ The [D4 archive confirmation](../evidence/r1_d4_trace_archive_20261222.json) clo
 
 **Next evidence to collect.** Identify the adapter revision and the process that owns dispatch. For one authorised, in-range case, preserve the approval and candidate IDs, target and version, reservation owner and the exact header and message digests at validation and writer handoff. Link the same transaction to its E2 association and request identifiers, response and independent observation bins. Retain the raw identifiers privately. If a link is missing, report where the evidence stops.
 
+### Schedule versus individual approval
+
+We checked the original WP2 kit writer and helper source against their pinned digests. The writer's scheduled loop passes the maximum to the quota helper as the fourth positional argument. The helper maps this argument to the maximum ratio and bounds it to 0–100. The writer's schedule check already excludes 101%. The collector checks frozen file hashes before extracting values. The writer also has a separate recovery path outside the scheduled loop.
+
+The [synthetic comparison](january-review.md#what-a-schedule-check-establishes) isolates the writer predicate from the collector. Its 196 accepted changes describe sequences that meet the predicate. Every changed vector differs from the original. No change to a frozen file, live dispatch or deployment of WP3 follows from this count. The next deployment evidence needed is a trusted record linking a single approved candidate and reserved bytes to the authorised writer and corresponding observed request.
+
 ### Recording the received bytes
 
 The [new experiment](../experiments/wp3_byte_handoff.py) tests the local part of that link on five synthetic commands for cell-A. The human approval covers the candidate. The gate checks the typed quota and the exact header and message against the fixed encoding. A SQLite trigger saves both byte strings and the capability ID with the reservation. The transaction also records the owner and sets PENDING. The binding to bytes depends on this trusted transaction. The human does not sign a wire image.

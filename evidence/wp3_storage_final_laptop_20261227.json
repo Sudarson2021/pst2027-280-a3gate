@@ -1,0 +1,22 @@
+{
+  "source": "Operator transcript of the final storage review. No new experiment or manifest was generated.",
+  "commit": "ec48c533ae45ea0b8cc9ac8653216312761e0fdb",
+  "public_manifest_sha256": "4ebb4c5219949a273be78a084b9ea5bc8e4f343ca468d162ef6f5ac1c333554d",
+  "reconstructed_manifests": {
+    "recovery": "d613ccd2b8baa1e17d1a23b58f8120f91f900cf76d92493e483a64015fd340a8",
+    "storage": "d6fff7ba4834604704a6eca1667ea96535fe6ac6dfa9dc04cb43b76ac8b1e8f6"
+  },
+  "original_storage_files_matched": 4,
+  "shared_conditions_matched": 20,
+  "denominator_per_cell": 5,
+  "columns": ["exit_point", "reply_only", "one_commit", "two_commits"],
+  "stored_signatures": [
+    ["before_commit", 0, 0, 0],
+    ["after_commit", 0, 5, 0],
+    ["before_reply", 0, 5, 5],
+    ["normal", 0, 5, 5]
+  ],
+  "reserved_target": "PENDING",
+  "new_radio_trials": 0,
+  "G2": "OPEN"
+}

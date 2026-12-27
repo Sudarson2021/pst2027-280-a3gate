@@ -86,6 +86,18 @@ The [writer audit](../evidence/r1_writer_values_20261222.json) matched all 102 l
 
 These ranges include logging and clock placement. They do not isolate network latency. The pilot remains inconclusive and WP2 run 1 position 34 remains UNKNOWN.
 
+## What a schedule check establishes
+
+Both WP2 runs used the same 50 positions. The collector checked the frozen files before loading the schedule. The direct writer required 50 entries, the set {20, 35, 50, 75, 100} and a final 100%. We evaluated that rule separately from WP3 approval of one synthetic candidate at a time.
+
+| Input at one position | Cases | Schedule rule passed | WP3 issued with original approval | WP3 issued with matching approval |
+|---|---:|---:|---:|---:|
+| Unchanged | 50 | 50 | 50 | 50 |
+| Another allowed quota | 200 | 196 | 0 | 200 |
+| 101% | 50 | 0 | 0 | 0 |
+
+Each quota occurs ten times, so changing one value to another allowed quota preserves the set. Only the four changes at position 50 break the final restoration. A new approval can therefore satisfy WP3 at that position while the schedule still fails. At 101%, policy stops issuance before approval binding. These are [offline comparisons](../evidence/r1_d4_writer_review_20261227.json). No altered schedule was submitted. The 102 historical controls have no demonstrated link to a deployed approval gate.
+
 ## Benign timing control (D5)
 
 The [laptop replay](../evidence/r1_d5_guard_20261222.json) moved the same two 100 ms bins 50 ms earlier. One of 100 verdicts changed. It matters because the milestone counts consecutive verified commands.

@@ -48,6 +48,19 @@ The replay checks the file digest again before isolating the dictionary construc
 
 The [laptop record](evidence/r1_d4_prepack_laptop_20261220.json) identifies the earlier private kit and the reported digest. The public check reconstructs the four-entry manifest from recorded digests and checks the report bytes. Original runtime logs, the DU source digest check and the previous lab archive verification belong to the [lab procedure](docs/experiment-runbook.md#d4-before-message-packing). Repeated inputs on a second host do not expand the sample size.
 
+## Schedule and approval checks
+
+Run from a public checkout with Python 3.12 and cryptography.
+
+~~~bash
+python3 -IB experiments/test_r1_d4_writer_review.py -v
+python3 -IB experiments/r1_d4_writer_review.py
+~~~
+
+The [comparison](experiments/r1_d4_writer_review.py) checks that the two published schedules agree and uses the 50 positions once. Each position has six choices. One reproduces the original quota, four replace it with another allowed quota and one uses 101%. The 50 unchanged controls all use the same schedule. Each synthetic position has its own run label. The program evaluates the writer's length, quota set and restoration rule on the whole vector. It separately calls WP3 issuance twice for the selected command, first with the original approval and then with a matching approval. It checks each position before comparing the [grouped report](evidence/r1_d4_writer_review_20261227.json). Fresh keys and signatures stay in memory.
+
+The public replay uses a transcription of the guard. The [lab check](docs/experiment-runbook.md#d4-schedule-and-approval-checks) additionally verifies the syntax against the pinned writer and the input path to the pinned helper. Neither mode imports the writer or sends a request. The separate collector file check and operational deployment are outside the synthetic comparison.
+
 ## Review saved receipts
 
 Use these commands to reproduce the [three-method comparison](docs/january-review.md#local-receipt-recovery) with Python 3.12 and its standard library. They start no workers and require no private files.

@@ -252,29 +252,31 @@ We then tested each of the 20 directed changes between maximum ratios of 20\%, 3
 \end{figure*}
 
 \subsection{Local admission and recovery}
-We tested local admission with synthetic candidates, fresh Ed25519 keys and SQLite. On two Python installations, all ten approval checks passed. Changing the run, quota (20\% to 35\%) or target required a fresh approval. Damaged signatures failed.
+With fresh Ed25519 keys and SQLite, two Python installations passed ten synthetic approval checks. A changed run, quota (20\% to 35\%) or target required fresh approval. Damaged signatures failed.
 
-One transaction reserved the nonce and candidate digest and marked the target PENDING. All 21 checks passed in each of ten runs. When two connections competed for a candidate, one succeeded, whether they shared a nonce or used distinct nonces. An injected state-update error rolled back the reservation.
+One transaction reserved the nonce and candidate digest and set PENDING. Of two competing connections, one succeeded with either shared or distinct nonces. An injected update error rolled back reservation. All 21 checks passed in ten runs each.
 
-We terminated a worker after the insert, after the state update or immediately after commit, each on a separate database. All 26 checks passed in each of ten runs. Both pre-commit exits left the target VERIFIED and the ledger empty. One retry succeeded. After commit, the reservation and PENDING state survived. Recovery marked the target UNKNOWN. Both states blocked fresh requests and replay failed. Power loss remains untested.
+On separate databases, worker exits after insert or state update left VERIFIED, an empty ledger and one successful retry. After commit, the reservation and PENDING survived. Recovery marked UNKNOWN. Both states blocked new requests and replay failed. All 26 checks passed in ten runs each. Power loss remains untested.
 
-The integrated monitor checked signed observations, proposals, critiques and approvals before local reservation. Of 38 cases, 15 stopped at issuance, 17 at reservation and six reserved successfully. All decisions and database states matched expectations across ten runs of the same suite with a logical clock, one policy and no E2 dispatch.
+The monitor checked signed observations, proposals, critiques and approvals. Of 38 cases, 15 stopped at issuance, 17 at reservation and six reserved. Decisions and database states matched expectations in ten runs with a logical clock, one policy and no E2 dispatch.
 
 Both hosts reproduced 113 signed quota cases and reopened states. Only 20, 35, 50, 75 and 100 reached reservation. The 10 schema and 98 policy rejections preserved state and ledger.
 
-The helper preserved 0--100, mapped $-1$ to 0 and 101 to 100, and rejected 19 but accepted 20 at a minimum of 20. With both companion ratios zero, 103 proposals yielded 101 distinct 79-byte messages in \texttt{asn1tools} 0.167.0. We tested all four combinations of signed and proposed maxima of 100 and 101. On both hosts, the offline monitor issued a capability only when both values were 100.
+The helper preserved 0--100, mapped $-1$ to 0 and 101 to 100, and rejected 19 but accepted 20 at a minimum of 20. With both other ratios zero, 103 proposals yielded 101 distinct 79-byte messages in \texttt{asn1tools} 0.167.0. Of four signed and proposed combinations of 100 and 101, only (100,100) received a capability on both hosts.
 
-Both hosts reproduced the same trace for 46 synthetic cases linking approval to encoding. Of 40 input combinations, 35 stopped at issuance and five reserved locally. The adapter check stopped a change from 100 to 101 before packing, even though both encode identically. It also rejected five substituted output records for other allowed quotas before reservation. No E2 request was sent.
+Both hosts reproduced 46 synthetic approval and encoding cases. Of 40 inputs, 35 stopped at issuance and five reserved locally. The adapter rejected a 100 to 101 change before packing despite identical encodings, and five substituted outputs before reservation.
 
 On both hosts, \texttt{pycrate} 0.8.1 decoded the header and all 103 messages under v5.00 with full consumption and structure agreement. Re-encoding 20\% raised \texttt{IndexError}, even in a fresh process. OCUDU recovered every triplet and reproduced the header bytes. Its messages occupied 76 bytes for two zero maxima and 77 otherwise. Pycrate decoded all 103, while \texttt{asn1tools} raised \texttt{ValueError} on each.
 
 All 208 zero fields occupied one content octet in \texttt{asn1tools} and none in OCUDU. Other segments matched. The distinct messages contain 203 zero and 100 positive integers. The shortest signed representation uses one octet for 0--100~\cite{x691}. Both Python encoders matched all 108 standalone cases on both hosts.
 
-After inspecting the archives we reconstructed one Format~1 tree with separate aligned PER code~\cite{x691}. Message lengths and digests matched 101/101 distinct \texttt{asn1tools} outputs and 0/101 OCUDU outputs on both hosts. This check excludes headers and E2AP and cannot certify a codec.
+Our post hoc Format~1 reconstruction using separate aligned PER code~\cite{x691} matched lengths and digests for 101/101 distinct \texttt{asn1tools} messages and 0/101 OCUDU messages on both hosts. This excludes headers, E2AP and codec certification.
 
 Pycrate matched request and ACK IDs for all 102 controls (100 holdout, two restart). From IEs 22 and 23, \texttt{asn1tools} decoded Style~2, Action~6 and $(0,q,0)$ for every scheduled maximum $q$. Both fields re-encoded identically. All 102 logged maxima matched. Each of the 21 restorations logged 100\% before conversion, although 101 gives identical message bytes in the synthetic test.
 
-Across three archives, requestor, instance and function IDs plus header and message digests formed 51 groups with one singleton. Pairing the IDs with ordered IP addresses and SCTP ports distinguished all 102 records across four endpoint tuples (50, 50, 1 and 1). No repeated endpoint and ID combination remained to test whether verification tags could resolve it. These fields cannot establish writer authority.
+We varied one maximum at a time in the shared holdout schedule offline. The writer checks length, quota set and final restoration. Of 200 changes to another allowed quota, 196 passed this check. All 200 failed WP3 issuance with the original synthetic approval and passed with matching approval. Both checks rejected all 50 changes to 101\%. The collector separately checks frozen files. We sent no altered schedule.
+
+Requestor, instance and function IDs plus header and message digests formed 51 groups with one singleton. IDs and ordered IP addresses and SCTP ports distinguished all 102 records across four endpoint tuples (50, 50, 1, 1), leaving no ties to test verification tags. Writer authority remains unverified.
 
 \subsection{Paired admission pilot}
 We specified 24 cases to block and eight controls to allow before applying eight rules to the same inputs. We scored each decision against that specification, regardless of whether the rule used a capability. Table~\ref{tab:wp3-pairs} reports local decisions. The cases were deliberately selected and do not estimate population error rates.
