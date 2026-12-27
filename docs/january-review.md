@@ -135,6 +135,24 @@ These are [possible matches](../evidence/r1_d4_attribution_20261227.json) under 
 
 **Decision for 8 January.** Ask the operator to trace one authorised in-range command from its original proposal and approval to the writer, recorded effective quota, request, response and qualified observation. Identify who controls the ordered plan and what survives a restart. The archived direct writer establishes only part of this sequence. A rejected input stops at validation. The matching exercise adds no evidence of live gate enforcement or acknowledged divergence.
 
+The [laptop attribution check](../evidence/r1_d4_attribution_laptop_20261227.json) at `8ec07a9` passed seven tests, matched the original order manifest and four files, and compared both writer reports and all 200 scored bins with the archived runs. The four reconstructed entries match the operator's attribution digest. The holdout total stays at 99 VERIFIED, one UNKNOWN and zero DIVERGED.
+
+## Can a valid command belong to the wrong run?
+
+Consider the 100% restoration at position 34. The format and the approved quota alone cannot distinguish the two runs. We made a synthetic bundle for each of the 100 run and position combinations. Each bundle carried a distinct label. Both runs used the same quota at each position, so exchanging bundles preserved the control header and message bytes. We held the destination fixed while varying the supplied bundle or the plan.
+
+| Condition | Local reservations | Receipts with verified preparation signatures after reopening | Final fixture state |
+|---|---:|---:|---|
+| Matching command and plan | 100/100 | 100/100 | PENDING |
+| Other run, original recorder without a plan check | 100/100 | 100/100 | PENDING |
+| Other run, expected candidate checked | 0/100 | 0/100 | VERIFIED |
+| Plan required but absent | 0/100 | 0/100 | VERIFIED |
+| Plan changed after reservation | 100/100 | 0/100 | PENDING |
+
+VERIFIED is the simulated starting state. An early rejection leaves that state untouched. A late mismatch preserves the reservation and requires reconciliation. No arm sends an E2 request. These [development results](../evidence/wp3_plan_adapter_20261227.json) use a fresh local database per case, a trusted plan, a logical clock and disposable keys. They do not demonstrate live enforcement, plan advancement or actual radio effects.
+
+**Deployment status for the meeting.** No deployment record was available for review. Request the restricted adapter revision and a redacted mapping from the gate to the process authorised to write. Until a specific installation can be identified, keep the live writer unverified. [Review checklist](wp3-release-audit.md#evidence-required-before-a-live-claim) · [Offline procedure](../REPRODUCE.md#wp3-offline-adapter)
+
 ## Benign timing control (D5)
 
 The [laptop replay](../evidence/r1_d5_guard_20261222.json) moved the same two 100 ms bins 50 ms earlier. One of 100 verdicts changed. It matters because the milestone counts consecutive verified commands.

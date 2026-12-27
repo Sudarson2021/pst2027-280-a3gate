@@ -1,0 +1,55 @@
+{
+  "scope": "One synthetic slot per database. Logical clock, disposable keys, one process.",
+  "columns": [
+    "condition",
+    "result",
+    "target",
+    "reopened",
+    "count"
+  ],
+  "rows": [
+    [
+      "original",
+      "RECORDED",
+      "PENDING",
+      "RECORD_AND_PROOF",
+      100
+    ],
+    [
+      "other_run_baseline",
+      "RECORDED",
+      "PENDING",
+      "RECORD_AND_PROOF",
+      100
+    ],
+    [
+      "other_run",
+      "PLAN_MISMATCH",
+      "VERIFIED",
+      "NO_RECORD",
+      100
+    ],
+    [
+      "missing_plan",
+      "PLAN_MISSING",
+      "VERIFIED",
+      "NO_RECORD",
+      100
+    ],
+    [
+      "changed_before_record",
+      "PLAN_MISMATCH",
+      "PENDING",
+      "NO_RECORD",
+      100
+    ]
+  ],
+  "positions_per_run": 50,
+  "runs": 2,
+  "synthetic_trials": 500,
+  "new_radio_trials": 0,
+  "e2_requests": 0,
+  "deployment": "UNVERIFIED",
+  "live_D4": "OPEN",
+  "G2": "OPEN"
+}

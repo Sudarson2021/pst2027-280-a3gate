@@ -14,6 +14,16 @@ python3 -IB experiments/compare_wp2.py "$RUN1" "$RUN2"
 
 The 250 ms ACK-relative observation endpoint is fixed. Measure decision time separately for R4. Preserve both sequences and label any threshold sweep exploratory.
 
+### WP3 offline adapter
+
+From the verified checkout, supply the private attribution directory created at `8ec07a9` with digest beginning `ab8c2ba9`.
+
+~~~bash
+bash experiments/review_wp3_plan_adapter.sh "${ATTRIBUTION_ARCHIVE:?set original attribution directory}"
+~~~
+
+The script checks the original four files and their manifest, tests the recording adapter and writes a new private report. The [expected outcomes](january-review.md#can-a-valid-command-belong-to-the-wrong-run) include a retained PENDING reservation when the plan changes between the two transactions. Preserve the original files on any mismatch. There is no deployment step.
+
 ### WP2 command attribution
 
 On the original laptop, set `ORDER_ARCHIVE` to the private order review folder from `a61e074` with manifest digest beginning `b36c3278`. Run from the verified repository root.

@@ -62,6 +62,33 @@ class Attribution(unittest.TestCase):
             with self.assertRaises(ValueError):
                 a.original(root, files)
 
+    def test_attribution_originals(self):
+        files = a.laptop_receipt(json.loads(a.LAPTOP.read_bytes()))
+        with TemporaryDirectory() as work:
+            root = Path(work)
+            for name, raw in files.items():
+                (root/name).write_bytes(raw)
+            a.original(root, files)
+            (root/"results.json").write_bytes(b" " * len(files["results.json"]))
+            with self.assertRaises(ValueError):
+                a.original(root, files)
+
+    def test_attribution_digest(self):
+        for field in ("summary", "tests", "environment"):
+            meta = json.loads(a.LAPTOP.read_bytes())
+            meta[field].append("extra line")
+            with self.assertRaisesRegex(ValueError, "Laptop manifest"):
+                a.laptop_receipt(meta)
+
+    def test_attribution_scope(self):
+        for field, value in (("wp2_runs", 3), ("scored_bins", 199), ("G2", "CLOSED"),
+                             ("verdicts", {"VERIFIED": 100}), ("e2_requests", 1),
+                             ("deployed_approval_link", "ESTABLISHED")):
+            meta = json.loads(a.LAPTOP.read_bytes())
+            meta[field] = value
+            with self.assertRaisesRegex(ValueError, "Attribution scope"):
+                a.laptop_receipt(meta)
+
     def test_both_archives_and_wrong_run(self):
         # Exercise the full results.csv comparison with synthetic frozen files.
         from test_r1_writer_values import seal

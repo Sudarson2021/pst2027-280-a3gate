@@ -19,16 +19,25 @@ REPORT = order.E / "r1_d4_attribution_20261227.json"
 PIN = "b36c3278a8f3fac5be72fbc332ba41e174131e6f7e295a9631451e58efef007d"
 
 
-def receipt(meta):
+LAPTOP = order.E / "r1_d4_attribution_laptop_20261227.json"
+ATTRIBUTION_PIN = "ab8c2ba999a760816f1d37ba71a8853831a71afa0c6c0279aaadfff7cc445070"
+
+
+def reconstruct(meta, table, pin):
     def lines(name):
         return ("\n".join(meta[name])+"\n").encode()
 
     files = {"environment.txt": lines("environment"), "tests.txt": lines("tests"),
-             "results.json": order.REFERENCE.read_bytes(), "summary.txt": lines("summary")}
+             "results.json": table.read_bytes(), "summary.txt": lines("summary")}
     hashes = {k: sha256(v).hexdigest() for k, v in files.items()}
     listing = "".join(f"{h}  {k}\n" for k, h in hashes.items()).encode()
     check(hashes == meta["reconstructed_entries"] and
-          sha256(listing).hexdigest() == meta["reported_manifest_sha256"] == PIN, "Order manifest")
+          sha256(listing).hexdigest() == meta["reported_manifest_sha256"] == pin, "Laptop manifest")
+    return files, listing
+
+
+def receipt(meta):
+    files, listing = reconstruct(meta, order.REFERENCE, PIN)
     check([meta["commit"], meta["utc"]] == meta["environment"][:2] and
           meta["public_manifest_sha256"] ==
           "b6c3de2afaa1763dad3f393c12706a424673206ad2da2de45f6fcf3a6b045ba3" and
@@ -38,6 +47,24 @@ def receipt(meta):
           meta["deployed_approval_link"] == "UNESTABLISHED" and
           meta["live_D4"] == meta["G2"] == "OPEN", "Order scope")
     return {**files, "order.sha256": listing}
+
+
+def laptop_receipt(meta):
+    files, listing = reconstruct(meta, REPORT, ATTRIBUTION_PIN)
+    report = json.loads(files["results.json"])
+    check([meta["commit"], meta["utc"]] == meta["environment"][:2] and
+          meta["public_manifest_sha256"] ==
+          "d890fc3ee7ba1579cdd9b01ec68b06ca9b34387693e5e0fbfa8c3e6dd71b848a" and
+          meta["result_table"] == REPORT.name and meta["tests_passed"] == 7 and
+          meta["wp2_runs"] == 2 and meta["scored_bins"] == 200 and
+          meta["commands"] == report["commands"] == 100 and
+          meta["verdicts"] == {"VERIFIED": 99, "UNKNOWN": 1, "DIVERGED": 0} and
+          report["exceptions"] == [[1, 34, 100, "UNKNOWN"]] and
+          report["order_manifest_sha256"] == PIN and
+          meta["new_radio_trials"] == meta["e2_requests"] == 0 and
+          meta["deployed_approval_link"] == "UNESTABLISHED" and
+          meta["live_D4"] == meta["G2"] == "OPEN", "Attribution scope")
+    return {**files, "attribution.sha256": listing}
 
 
 def archive(base, data, groups):
@@ -98,6 +125,8 @@ def inputs():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--attribution-archive", type=Path,
+                        help="Also compare the original attribution files from 8ec07a9")
     parser.add_argument("--order-archive", type=Path)
     parser.add_argument("--wp2-base", type=Path)
     parser.add_argument("--output", type=Path)
@@ -114,6 +143,10 @@ if __name__ == "__main__":
     report = audit(data)
     raw = (json.dumps(report, indent=2)+"\n").encode()
     check(raw == REPORT.read_bytes(), "Attribution reference")
+    prior = laptop_receipt(json.loads(LAPTOP.read_bytes()))
+    if args.attribution_archive:
+        original(args.attribution_archive, prior)
+        print("Original attribution manifest and four files matched.")
     if args.output:
         with args.output.open("xb") as stream:
             stream.write(raw)

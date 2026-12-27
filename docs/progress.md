@@ -375,6 +375,8 @@ The [order comparison](january-review.md#does-approval-fix-the-order) assessed a
 
 The [order replay on the laptop](../evidence/r1_d4_order_laptop_20261227.json) matched the original writer files and all synthetic outcomes. In the [WP2 attribution review](january-review.md#which-observation-belongs-to-a-command), matching by position and quota left two possible observations for every command. Only position 34 had different verdicts across the runs. Retaining the run ID removed the ambiguity in this archive.
 
+The [attribution replay](../evidence/r1_d4_attribution_laptop_20261227.json) confirmed the two archived writer reports and all 200 bins. The [offline WP3 adapter](january-review.md#can-a-valid-command-belong-to-the-wrong-run) checked a separately stored expectation at reservation and recording in 500 synthetic cases. A late plan change left the target PENDING in all 100 cases. The installation status of any restricted adapter remains unknown.
+
 ## Next checkpoint
 
 For [8 January](january-review.md), keep the frozen timing rule and establish whether a restricted adapter is deployed and where it records the handoff to the writer. For any authorised dispatch, link the effective value, request, response and independently observed effect. Record decision availability separately from the observation endpoint. Keep rejections and poor coverage separate from divergence. G2 still requires independent confirmation of an acknowledged divergence.

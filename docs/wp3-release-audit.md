@@ -34,6 +34,12 @@ The [synthetic comparison](january-review.md#what-a-schedule-check-establishes) 
 
 The [order comparison](january-review.md#does-approval-fix-the-order) adds a separate requirement when the workflow prescribes a sequence. The reviewer must obtain the expected candidate for the current position independently of the presented chain. Authenticating a chain alone establishes its internal bindings. The fixture keeps an ordered reference in memory and assumes trusted selection of the next position. Live plan storage, advancement and recovery remain unverified.
 
+### Expected candidate at reservation and recording
+
+The [offline adapter](../experiments/wp3_plan_adapter.py) gives each synthetic run and position a distinct proposal context. The harness first fixes all 100 expected candidate IDs. Each trial loads one trusted destination in a fresh SQLite database. The offered bundle cannot choose this destination. A trigger checks the candidate before inserting a reservation. Another checks the received candidate before recording a receipt. A mismatch aborts the current transaction. The recorder stores its signed PREPARED statement and received bytes in the same transaction, then the auditor reopens the database and verifies them against the retained assignment.
+
+[Five conditions](january-review.md#can-a-valid-command-belong-to-the-wrong-run) distinguish omitting both checks from requiring a plan and finding none. For a change between transactions the earlier reservation remains committed, so recovery still owes an independent observation. The fixture assumes trusted plan selection and storage. It uses one process and no E2 sender. It does not address plan provenance, concurrent changes to the current position, successive commands in a shared ledger, deployment identity or isolation.
+
 ### Recording the received bytes
 
 The [new experiment](../experiments/wp3_byte_handoff.py) tests the local part of that link on five synthetic commands for cell-A. The human approval covers the candidate. The gate checks the typed quota and the exact header and message against the fixed encoding. A SQLite trigger saves both byte strings and the capability ID with the reservation. The transaction also records the owner and sets PENDING. The binding to bytes depends on this trusted transaction. The human does not sign a wire image.

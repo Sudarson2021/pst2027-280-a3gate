@@ -264,7 +264,7 @@ Both hosts reproduced 113 signed quota cases and reopened states. Only 20, 35, 5
 
 The helper preserved 0--100, mapped $-1$ to 0 and 101 to 100, and rejected 19 but accepted 20 at a minimum of 20. With both other ratios zero, 103 proposals yielded 101 distinct 79-byte messages in \texttt{asn1tools} 0.167.0. Of four signed and proposed combinations of 100 and 101, only (100,100) received a capability on both hosts.
 
-Both hosts reproduced 46 synthetic approval and encoding cases. Of 40 inputs, 35 stopped at issuance and five reserved locally. The adapter rejected a 100 to 101 change before packing despite identical encodings, and five substituted outputs before reservation.
+Of 46 synthetic cases on both hosts, 35 stopped at issuance and five reserved locally. The adapter rejected a change from 100 to 101 before packing despite identical encodings and five output substitutions before reservation.
 
 On both hosts, \texttt{pycrate} 0.8.1 fully decoded the v5.00 header and 103 messages with matching structure. Re-encoding 20\% raised \texttt{IndexError} even in a fresh process. OCUDU matched all triplets and header bytes. Pycrate decoded its 103 messages (two of 76 bytes, 101 of 77). \texttt{asn1tools} raised \texttt{ValueError} on each.
 
@@ -274,14 +274,16 @@ Our separate post hoc Format~1 aligned PER reconstruction~\cite{x691} matched le
 
 Pycrate matched request and ACK IDs for 102 controls (100 holdout, two restart). For each logged and scheduled maximum $q$, \texttt{asn1tools} decoded Style~2, Action~6 and $(0,q,0)$ from IEs 22 and 23 and reproduced both fields byte for byte. All 21 restorations logged 100\% before conversion.
 
-On both hosts, 196/200 single substitutions of another allowed quota preserved schedule length, quota set and final restoration. WP3 issued capabilities for all 200 with matching approval and none with original approval. Both checks rejected all 50 changes to 101\%. The collector checks frozen files separately.
+On both hosts, 196/200 allowed quota substitutions preserved length, quota set and final restoration. WP3 issued 200 capabilities with matching approval and none with original approval. Both checks rejected 50/50 changes to 101\%. The collector separately checks frozen files.
 
-Both hosts tested 1,225 swaps with distinct synthetic run labels per position. Exchanging approvals alone always failed validation, while intact chains passed. A trusted list of candidate IDs rejected all swaps, including 225 with equal quotas, and accepted all 50 in place. We sent no altered schedule.
+In 1,225 synthetic swaps on both hosts, exchanging approvals alone failed validation while intact chains passed. Expected candidate IDs rejected all swaps, including 225 equal-quota pairs, and accepted all 50 original positions. No altered schedule was sent.
+
+The local recorder accepted 100/100 valid bundles from the other run at the same position and quota. A trusted plan blocked all 100 and admitted all 100 originals. Changing the expected ID after reservation blocked all 100 recordings and left the targets PENDING.
 
 Requestor, instance and function IDs plus header and message digests formed 51 groups with one singleton. IDs and ordered IP addresses and SCTP ports distinguished all 102 records across four endpoint tuples (50, 50, 1, 1), leaving no ties to test verification tags. Writer authority remains unverified.
 
 \subsection{Paired admission pilot}
-We specified 24 cases to block and eight controls to allow before applying eight rules to the same inputs. We scored each decision against that specification, regardless of whether the rule used a capability. Table~\ref{tab:wp3-pairs} reports local decisions. The cases were deliberately selected and do not estimate population error rates.
+We scored eight rules against 24 prespecified blocks and eight allowed controls, regardless of capability use (Table~\ref{tab:wp3-pairs}). These selected local cases cannot estimate population error rates.
 
 \begin{table}[t]
 \centering
@@ -384,7 +386,7 @@ Run & ACKs & VERIFIED & Median & p95 & Max.\\
 \end{tabular}
 \end{table}
 
-All 200 bins reached their reference peaks. We verified 80/80 caps and 19/20 restorations with no DIVERGED verdict. Matching by position and quota alone gave two observations per command. Only position~34 differed in verdict. Both runs restored 100\% and reached 48~PRBs twice. Run~1 had 48 and 55 slots (UNKNOWN), run~2 had 94 and 97 (VERIFIED). Detection sensitivity and online latency remain unmeasured.
+All 200 peaks matched their references. We verified 80/80 caps and 19/20 restorations with no DIVERGED verdict. Both hosts found two matches per position and quota. Only position~34 differed in verdict. Both runs restored 100\% and reached 48~PRBs twice. Run~1 had 48 and 55 slots (UNKNOWN), run~2 had 94 and 97 (VERIFIED). Sensitivity and online latency remain unmeasured.
 
 For the 49 jointly verified pairs, the median absolute UE rate difference over 200~ms was 0.288~Mbit/s. The largest occurred at position~50 despite equal 48-PRB peaks (343 versus 535 datagrams, 16.464 versus 25.680~Mbit/s).
 

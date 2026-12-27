@@ -82,6 +82,14 @@ Run `python3 -IB experiments/test_r1_d4_attribution.py -v` and `python3 -IB expe
 
 For a matching group of size *n*, there are *n* × (*n* − 1) directed links to other records. With a single UNKNOWN in the entire table, only the group containing that record contributes different verdicts, in 2 × (*n* − 1) directions. The [result](evidence/r1_d4_attribution_20261227.json) counts possible associations under the chosen fields. The experiment reuses the original 100 observations.
 
+The public check also reconstructs the [attribution manifest](evidence/r1_d4_attribution_laptop_20261227.json). To compare the original four files, pass `--attribution-archive` with the private directory generated at `8ec07a9`.
+
+## WP3 offline adapter
+
+Run `python3 -IB experiments/test_wp3_plan_adapter.py -v` and `python3 -IB experiments/wp3_plan_adapter.py`. The [five conditions](docs/january-review.md#can-a-valid-command-belong-to-the-wrong-run) use 100 synthetic commands each and the fixed quota order of the two holdouts. Each command has its own temporary database. The experiment compares reopened local records with the retained signed assignments and checks the resulting [counts](evidence/wp3_plan_adapter_20261227.json) byte for byte. Keys and temporary databases are discarded.
+
+The original [laptop procedure](docs/experiment-runbook.md#wp3-offline-adapter) also compares the prior attribution files. No lab services, credentials or live radio are required.
+
 ## Review saved receipts
 
 Use these commands to reproduce the [three-method comparison](docs/january-review.md#local-receipt-recovery) with Python 3.12 and its standard library. They start no workers and require no private files.
