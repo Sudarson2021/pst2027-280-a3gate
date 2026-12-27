@@ -86,7 +86,20 @@ For each row it groups the requestor, instance and function IDs alone and then a
 
 The script assigns a local number to each distinct tuple in order of first appearance. If the same tuple reappears later it retains its number. The counts pool the two holdouts and the pilot. Filenames, timestamps and positions never enter the grouping keys. The report omits raw addresses, ports and tags.
 
-This is a retrospective analysis of previously paired frames. The ACK and its tag are available after dispatch. The analysis cannot establish a unique transport association over time, identify an authorised writer or demonstrate live mediation. A repeated key is an ambiguity for this grouping rule. It does not establish replay. The public tests use synthetic inputs. The historical transport counts require the [original recordings](experiment-runbook.md#wp3-archived-transport-comparison).
+On 27 December, the [laptop replay](../evidence/wp3_transport_laptop_20261227.json) found the same grouping for all four choices. Each holdout accounted for 50 records on its own endpoint tuple. The pilot cap and restoration each occupied another tuple. IDs distinguished every record within its tuple. Combining IDs and endpoints therefore yielded 102 singletons, with or without command digests.
+
+The [public check](../experiments/wp3_transport_review.py) compares every two different records once. These 5,151 comparisons reuse the same 102 controls. They are dependent and the rows below overlap.
+
+| Fields equal in the two records | Unordered pairs |
+|---|---:|
+| Requestor, instance and function IDs | 55 |
+| IDs and both command digests | 52 |
+| Ordered endpoint tuple | 2,450 |
+| Ordered endpoint tuple and IDs | 0 |
+
+The 49 two-record ID groups contribute one comparison each. The four requests with requestor 1 contribute six more. Comparing the pilot restoration with each of the three 20% requests accounts for the three differences in command digests among the 55 comparisons. All 55 cross endpoint tuples. No repeated combination of endpoints and IDs remained to test whether a verification tag could distinguish it.
+
+The ACK tag becomes available after dispatch. A unique record in this sample cannot establish a durable association identity, writer authority or live mediation. A repeated key alone cannot show replay. Reviewers can [reproduce the arithmetic](../REPRODUCE.md#transport-receipt-and-overlaps) from the anonymised spans. Checking the underlying transport fields requires the [original recordings](experiment-runbook.md#wp3-archived-transport-comparison).
 
 ## Evidence required before a live claim
 

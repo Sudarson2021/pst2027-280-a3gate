@@ -48,6 +48,17 @@ The replay checks the file digest again before isolating the dictionary construc
 
 The [laptop record](evidence/r1_d4_prepack_laptop_20261220.json) identifies the earlier private kit and the reported digest. The public check reconstructs the four-entry manifest from recorded digests and checks the report bytes. Original runtime logs, the DU source digest check and the previous lab archive verification belong to the [lab procedure](docs/experiment-runbook.md#d4-before-message-packing). Repeated inputs on a second host do not expand the sample size.
 
+## Transport receipt and overlaps
+
+The [27 December receipt](evidence/wp3_transport_laptop_20261227.json) reconstructs the four laptop files from the transcript, script output format and public schedule. Their manifest matches the reported SHA-256. The check expands the anonymous spans for all four choices of transport fields and compares the published IDs and command digests across all 102 records.
+
+~~~bash
+python3 -IB experiments/test_wp3_transport_review.py -v
+python3 -IB experiments/wp3_transport_review.py
+~~~
+
+Of 5,151 unordered comparisons, 55 share IDs and 52 share both IDs and digests. There are 2,450 comparisons within endpoint tuples. None of those share IDs. See [interpretation and limits](docs/wp3-release-audit.md#transport-comparison). The public check takes the reported spans as input. It cannot recover addresses or verify the private captures. The [optional file check](docs/experiment-runbook.md#wp3-transport-receipt) compares the original laptop files with the reconstruction.
+
 ## Archived transport comparison
 
 The [23 December laptop review](evidence/wp3_writer_authority_laptop_20261223.json) checked the original five handoff files and all 102 historical request and ACK pairs. The public receipt checker reconstructs the five entries in `authority.sha256` from the operator transcript and public records. It compares the manifest digest and all grouping results. It reads no private files by default.

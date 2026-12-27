@@ -1,0 +1,246 @@
+{
+  "provenance": "Reconstructed from the operator transcript, published request schedule and 27 December script. The reconstructed four-entry listing matches the laptop digest. The original captures and files remain on the laptop.",
+  "commit": "806d445999c140847e22cd8eb6c2d3a10f74a573",
+  "utc": "2026-12-27T16:47:55Z",
+  "public_manifest_sha256": "6d5c339554a25ec1e94676ea3afbc5be97cd73e95141969bbb23b32a5215835f",
+  "environment": [
+    "806d445999c140847e22cd8eb6c2d3a10f74a573",
+    "2026-12-27T16:47:55Z",
+    "Python 3.12.3",
+    "TShark (Wireshark) 4.4.0."
+  ],
+  "tests": [
+    "test_callback_and_scheduled_order (__main__.Transport.test_callback_and_scheduled_order) ... ok",
+    "test_cannot_promote_authority (__main__.Transport.test_cannot_promote_authority) ... ok",
+    "test_links_and_options (__main__.Transport.test_links_and_options) ... ok",
+    "test_missing_data (__main__.Transport.test_missing_data) ... ok",
+    "test_no_filename_or_position_in_group (__main__.Transport.test_no_filename_or_position_in_group) ... ok",
+    "test_only_reverse_tag_changes (__main__.Transport.test_only_reverse_tag_changes) ... ok",
+    "test_receipt_and_replacement (__main__.Transport.test_receipt_and_replacement) ... ok",
+    "test_reused_tuple_and_redaction (__main__.Transport.test_reused_tuple_and_redaction) ... ok",
+    "test_reversal (__main__.Transport.test_reversal) ... ok",
+    "test_truncated_or_ambiguous (__main__.Transport.test_truncated_or_ambiguous) ... ok",
+    "",
+    "----------------------------------------------------------------------",
+    "Ran 10 tests in 0.171s",
+    "",
+    "OK"
+  ],
+  "report": {
+    "scope": "Retrospective grouping of paired frames. No new dispatch or live identity claim.",
+    "order": [
+      "run1 (50)",
+      "run2 (50)",
+      "pilot (2)"
+    ],
+    "prior_manifest_sha256": "64a235de4be083e17b85f1f403b9e21e7701a7db26406982fd76d75daaf3395a",
+    "grouping": {
+      "ids_only": {
+        "distinct": 50,
+        "singleton_requests": 0,
+        "requests_in_repeated_groups": 102,
+        "groups_by_size": {
+          "2": 49,
+          "4": 1
+        }
+      },
+      "ids_and_bytes": {
+        "distinct": 51,
+        "singleton_requests": 1,
+        "requests_in_repeated_groups": 101,
+        "groups_by_size": {
+          "1": 1,
+          "2": 49,
+          "3": 1
+        }
+      },
+      "endpoints": {
+        "context_count": 4,
+        "spans": [
+          [
+            1,
+            50
+          ],
+          [
+            2,
+            50
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "with_ids": {
+          "distinct": 102,
+          "singleton_requests": 102,
+          "requests_in_repeated_groups": 0,
+          "groups_by_size": {
+            "1": 102
+          }
+        },
+        "with_ids_and_bytes": {
+          "distinct": 102,
+          "singleton_requests": 102,
+          "requests_in_repeated_groups": 0,
+          "groups_by_size": {
+            "1": 102
+          }
+        }
+      },
+      "request_direction": {
+        "context_count": 4,
+        "spans": [
+          [
+            1,
+            50
+          ],
+          [
+            2,
+            50
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "with_ids": {
+          "distinct": 102,
+          "singleton_requests": 102,
+          "requests_in_repeated_groups": 0,
+          "groups_by_size": {
+            "1": 102
+          }
+        },
+        "with_ids_and_bytes": {
+          "distinct": 102,
+          "singleton_requests": 102,
+          "requests_in_repeated_groups": 0,
+          "groups_by_size": {
+            "1": 102
+          }
+        }
+      },
+      "ack_direction": {
+        "context_count": 4,
+        "spans": [
+          [
+            1,
+            50
+          ],
+          [
+            2,
+            50
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "with_ids": {
+          "distinct": 102,
+          "singleton_requests": 102,
+          "requests_in_repeated_groups": 0,
+          "groups_by_size": {
+            "1": 102
+          }
+        },
+        "with_ids_and_bytes": {
+          "distinct": 102,
+          "singleton_requests": 102,
+          "requests_in_repeated_groups": 0,
+          "groups_by_size": {
+            "1": 102
+          }
+        }
+      },
+      "both_directions": {
+        "context_count": 4,
+        "spans": [
+          [
+            1,
+            50
+          ],
+          [
+            2,
+            50
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "with_ids": {
+          "distinct": 102,
+          "singleton_requests": 102,
+          "requests_in_repeated_groups": 0,
+          "groups_by_size": {
+            "1": 102
+          }
+        },
+        "with_ids_and_bytes": {
+          "distinct": 102,
+          "singleton_requests": 102,
+          "requests_in_repeated_groups": 0,
+          "groups_by_size": {
+            "1": 102
+          }
+        }
+      }
+    },
+    "writer_authority": "UNVERIFIED",
+    "G2": "OPEN"
+  },
+  "summary": [
+    "Writer manifest reconstructed. All five grouping results match the laptop review.",
+    "Original authority manifest and five files matched.",
+    "run1 | ACK 50 | {'VERIFIED': 49, 'UNKNOWN': 1, 'DIVERGED': 0} | longest VERIFIED 33",
+    "Request to ACK (ms) | median 0.8300 | p95 2.983 | max 4.452",
+    "run2 | ACK 50 | {'VERIFIED': 50, 'UNKNOWN': 0, 'DIVERGED': 0} | longest VERIFIED 50",
+    "Request to ACK (ms) | median 0.8165 | p95 1.979 | max 2.674",
+    "Recovery setup SHA-256 at review ca924ce7470dc1baba3df31950fb44eb441bef6683be9d4bdf038d1acb79159b",
+    "Recovery setup SHA-256 at review 40888d321d9618c6581242bec0993cf4f8939094a748243d3250ab8a4fd63055",
+    "102 paired controls in order run1, run2, pilot. Context spans [label, count].",
+    "ids_only {\"distinct\": 50, \"singleton_requests\": 0, \"requests_in_repeated_groups\": 102, \"groups_by_size\": {\"2\": 49, \"4\": 1}}",
+    "ids_and_bytes {\"distinct\": 51, \"singleton_requests\": 1, \"requests_in_repeated_groups\": 101, \"groups_by_size\": {\"1\": 1, \"2\": 49, \"3\": 1}}",
+    "endpoints contexts 4 spans [[1, 50], [2, 50], [3, 1], [4, 1]]",
+    "  with_ids {\"distinct\": 102, \"singleton_requests\": 102, \"requests_in_repeated_groups\": 0, \"groups_by_size\": {\"1\": 102}}",
+    "  with_ids_and_bytes {\"distinct\": 102, \"singleton_requests\": 102, \"requests_in_repeated_groups\": 0, \"groups_by_size\": {\"1\": 102}}",
+    "request_direction contexts 4 spans [[1, 50], [2, 50], [3, 1], [4, 1]]",
+    "  with_ids {\"distinct\": 102, \"singleton_requests\": 102, \"requests_in_repeated_groups\": 0, \"groups_by_size\": {\"1\": 102}}",
+    "  with_ids_and_bytes {\"distinct\": 102, \"singleton_requests\": 102, \"requests_in_repeated_groups\": 0, \"groups_by_size\": {\"1\": 102}}",
+    "ack_direction contexts 4 spans [[1, 50], [2, 50], [3, 1], [4, 1]]",
+    "  with_ids {\"distinct\": 102, \"singleton_requests\": 102, \"requests_in_repeated_groups\": 0, \"groups_by_size\": {\"1\": 102}}",
+    "  with_ids_and_bytes {\"distinct\": 102, \"singleton_requests\": 102, \"requests_in_repeated_groups\": 0, \"groups_by_size\": {\"1\": 102}}",
+    "both_directions contexts 4 spans [[1, 50], [2, 50], [3, 1], [4, 1]]",
+    "  with_ids {\"distinct\": 102, \"singleton_requests\": 102, \"requests_in_repeated_groups\": 0, \"groups_by_size\": {\"1\": 102}}",
+    "  with_ids_and_bytes {\"distinct\": 102, \"singleton_requests\": 102, \"requests_in_repeated_groups\": 0, \"groups_by_size\": {\"1\": 102}}",
+    "Frame grouping only. Writer authority UNVERIFIED. Live D4 and G2 OPEN."
+  ],
+  "tests_passed": 10,
+  "prior_authority_files_matched": 5,
+  "reconstructed_entries": {
+    "environment.txt": "315e2df0b7b8651d7795dc59c72ca1fd1b3171cf870dcae64aa074b64af8c47c",
+    "tests.txt": "5919cad848a6ff47758acf2643c700d9a176beb3d19b1c3520550e569b3534e0",
+    "transport.json": "0e6bf2ba15dacee750073a12735fb370fdb294f41c5b77e14d3ad53cfea2ee85",
+    "summary.txt": "c7ee91e433b53622f79eb217553b8b6ed4322638c70b1253d2720e3f851c93a6"
+  },
+  "reported_manifest_sha256": "63372136b07276d035b06967ebdd0a3b79e7530e4b882810cc16897f95d6d00d",
+  "new_trials": 0,
+  "live_d4": "OPEN"
+}

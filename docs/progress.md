@@ -349,7 +349,7 @@ The [writer review](wp3-release-audit.md#can-the-fields-identify-the-writer) rec
 
 Recorded the [23 December laptop review](../evidence/wp3_writer_authority_laptop_20261223.json) at `fd230df`. All 12 tests and the synthetic decoder exercise passed. The laptop matched the original handoff manifest and all five files. The archived replay confirmed all 102 paired requests and ACKs. IDs and command digests grouped the requests into 49 pairs, one triple and one singleton. Both sampled services showed effective UID 0 in the daemon's view. The public reconstruction matches the reported five-entry authority manifest. No live trial or new writer attribution follows.
 
-Prepared the [archived transport comparison](wp3-release-audit.md#transport-comparison). The ten public tests cover the receipt and synthetic controls. The private transport result remains pending.
+The [27 December laptop replay](../evidence/wp3_transport_laptop_20261227.json) at `806d445` passed ten tests and checked the earlier authority manifest and five files. Across the same 102 controls, four ordered endpoint tuples accounted for 50, 50, 1 and 1 requests. Of 5,151 unordered comparisons, 55 shared IDs and none shared both IDs and endpoints. The public reconstruction matches the four-entry transport manifest. [The grouping](wp3-release-audit.md#transport-comparison) leaves writer authority unverified.
 
 ## Next checkpoint
 

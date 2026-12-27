@@ -14,6 +14,18 @@ python3 -IB experiments/compare_wp2.py "$RUN1" "$RUN2"
 
 The 250 ms ACK-relative observation endpoint is fixed. Measure decision time separately for R4. Preserve both sequences and label any threshold sweep exploratory.
 
+### WP3 transport receipt
+
+Use the original 27 December transport review directory containing `transport.sha256` and its four listed files. Set `TRANSPORT_REVIEW` to that directory. This check uses Python only and leaves the archive intact.
+
+~~~bash
+sha256sum --quiet -c SHA256SUMS
+python3 -IB experiments/test_wp3_transport_review.py -v
+python3 -IB experiments/wp3_transport_review.py --archive "${TRANSPORT_REVIEW:?set the original directory}"
+~~~
+
+Expect a match for all four files and zero pairs sharing endpoints and IDs. A new run of the capture wrapper records a different timestamp. Keep the original receipt for comparison.
+
 ### WP3 archived transport comparison
 
 Run from the original laptop checkout with Python 3 and the existing TShark. The wrapper reads the original 23 December authority review, both WP2 holdouts and the D3 pilot. It requires no new capture, Docker access, running radio, package installation or elevated privileges.

@@ -274,7 +274,7 @@ After inspecting the archives we reconstructed one Format~1 tree with separate a
 
 Pycrate matched request and ACK IDs for all 102 controls (100 holdout, two restart). From IEs 22 and 23, \texttt{asn1tools} decoded Style~2, Action~6 and $(0,q,0)$ for every scheduled maximum $q$. Both fields re-encoded identically. All 102 logged maxima matched. Each of the 21 restorations logged 100\% before conversion, although 101 gives identical message bytes in the synthetic test.
 
-Across the three archives, requestor, instance and function IDs together with the header and message digests formed 51 groups. Only one request was unique. Adding the archive label distinguished all 102 records. Neither grouping establishes approval.
+Across three archives, requestor, instance and function IDs plus header and message digests formed 51 groups with one singleton. Pairing the IDs with ordered IP addresses and SCTP ports distinguished all 102 records across four endpoint tuples (50, 50, 1 and 1). No repeated endpoint and ID combination remained to test whether verification tags could resolve it. These fields cannot establish writer authority.
 
 \subsection{Paired admission pilot}
 We specified 24 cases to block and eight controls to allow before applying eight rules to the same inputs. We scored each decision against that specification, regardless of whether the rule used a capability. Table~\ref{tab:wp3-pairs} reports local decisions. The cases were deliberately selected and do not estimate population error rates.
