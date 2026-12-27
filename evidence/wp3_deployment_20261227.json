@@ -1,0 +1,41 @@
+{
+  "source": "Redacted comparison of operator-reported snapshots. Each sample covers two services at the time of inspection.",
+  "commit": "667658a7526253e8c60649b28ad49b291efaa08c",
+  "utc": "2026-12-27T23:00:58Z",
+  "public_manifest_sha256": "9eee73feb1db5f2d6be9a407f823096eb710e370e2fed3ecb631691ae5d2f011",
+  "reported_review_manifest_sha256": "223c31f4df04f8e2571b5d1793b5b004e01d58f407c38450572074cc52d718cd",
+  "verification": "The laptop reported that all three local files matched the manifest. The digest is transcribed. The private files were unavailable for independent reconstruction.",
+  "wp2_runs": [
+    {
+      "run": 1,
+      "status": "VERIFIED_SUBSET",
+      "writer": "WP2_DIRECT"
+    },
+    {
+      "run": 2,
+      "status": "VERIFIED_SUBSET",
+      "writer": "WP2_DIRECT"
+    }
+  ],
+  "comparison_20261218": {
+    "reference": "wp3_deployment_20261218.json",
+    "matched_archive_subsets": 2,
+    "running_services": 2,
+    "per_service_image_matches_across_both_archives_and_snapshot": 2,
+    "reported_configuration_categories": "CONSISTENT"
+  },
+  "comparison_20261223": {
+    "reference": "wp3_writer_authority_laptop_20261223.json",
+    "observed_roles": 2,
+    "reported_role_categories": "CONSISTENT"
+  },
+  "writer_identity": "UNVERIFIED",
+  "restricted_adapter": "UNVERIFIED",
+  "exclusive_writer": "UNVERIFIED",
+  "credential_isolation": "UNVERIFIED",
+  "new_radio_trials": 0,
+  "e2_requests_by_review": 0,
+  "live_D4": "OPEN",
+  "G2": "OPEN",
+  "limits": "Matching service images cannot identify mounted code, the active writer or the approval path. The two archived writer classifications concern the original holdouts only."
+}

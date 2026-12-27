@@ -6,6 +6,20 @@ The [22 December laptop review](../evidence/r1_january_laptop_20261222.json) pas
 
 **Recommendation for 8 January.** Prioritise D4. Review whether the adapter can retain the original proposal, its approval and the validated effective quota in a single record. A rejected proposal ends at validation. For any separately authorised in-range dispatch, require a link to the E2 response and independent read-back. This review does not initiate a live trial.
 
+## Which process can dispatch a command?
+
+The [27 December review](../evidence/wp3_deployment_20261227.json) confirmed the direct scheduled writer in both WP2 archive subsets. The two observed services were running. Each matched its own archived image, consistent with the [18 December review](../evidence/wp3_deployment_20261218.json). The sampled role categories agreed with the [23 December check](../evidence/wp3_writer_authority_laptop_20261223.json). The laptop verified the three private files locally. The public record preserves the reported manifest digest.
+
+These snapshots cannot identify a writer loaded at runtime or establish whether the gate controls all dispatches. The inspection sent no E2 requests. **Deployment, writer authority and credential isolation remain unverified. Live D4 and G2 remain open.**
+
+| Decision for 8 January | Evidence needed |
+|---|---|
+| Is a restricted adapter installed? | Ask the bench owner for the deployed revision and a redacted mapping of the gate, adapter and dispatch process. If the record is unavailable, retain the offline scope. |
+| Did the gate mediate an authorised command? | For one existing in-range transaction, link the original proposal, approval, reservation and effective value to the writer input, E2 request and response, then the independent observation. Identify the run, position and attempt. Document the first missing link. |
+| Does every dispatch require the gate? | Review the permitted writer paths, including recovery, and the evidence that rejected commands stop before dispatch. A single successful transaction cannot establish exclusivity. |
+
+An independently confirmed acknowledged divergence is still required for G2. A rejection before dispatch, a missing record or sparse observations cannot meet that criterion.
+
 ## What the two runs establish
 
 The [laptop comparison](../evidence/wp2_pair_review_laptop_20261222.json) checked all five original files and the published [50-row table](../evidence/wp2_paired_20261222/paired.csv). Both runs reached the reference peak in every scored bin. At position 34 the first run had only 48 populated slots in one bin against a minimum of 50, so its verdict remains UNKNOWN. The second run verified. Among the 49 jointly verified pairs, 42 differed in UE payload count. Peak agreement therefore leaves room for different delivery rates. This replay adds zero trials.

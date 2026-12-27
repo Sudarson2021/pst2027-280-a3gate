@@ -379,6 +379,8 @@ The [attribution replay](../evidence/r1_d4_attribution_laptop_20261227.json) con
 
 The [adapter laptop verification](../evidence/wp3_plan_adapter_laptop_20261227.json) at `3759add` matched all five published outcomes. Seven tests passed. The [receipt tests](../experiments/test_wp3_plan_adapter_receipt.py) check the transcript, original attribution digest, aggregate counts and scope. The 500 cases were repeated on a second host. No new radio trial took place.
 
+The [27 December deployment review](january-review.md#which-process-can-dispatch-a-command) matched the earlier archive and service observations. The two historical WP2 runs used the direct writer. No current deployment record linked an approved proposal to the dispatch process. The reported laptop manifest covers three private files. This inspection added no radio observations.
+
 ## Next checkpoint
 
 For [8 January](january-review.md), keep the frozen timing rule and establish whether a restricted adapter is deployed and where it records the handoff to the writer. For any authorised dispatch, link the effective value, request, response and independently observed effect. Record decision availability separately from the observation endpoint. Keep rejections and poor coverage separate from divergence. G2 still requires independent confirmation of an acknowledged divergence.
