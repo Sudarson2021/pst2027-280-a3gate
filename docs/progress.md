@@ -369,6 +369,10 @@ The [final laptop check](../evidence/wp3_storage_final_laptop_20261227.json) at 
 
 The [D4 writer comparison](january-review.md#what-a-schedule-check-establishes) used the shared 50-position schedule once. All 200 changes to another allowed quota required a matching synthetic approval. The writer's separate schedule rule accepted 196. The four remaining changes removed the final restoration. No modified schedule was sent. Live D4 and G2 remain open.
 
+The [laptop writer review](../evidence/r1_d4_writer_review_laptop_20261227.json) at `eb31038` reproduced all 300 synthetic inputs and 102 archive comparisons. The reported four-entry manifest was reconstructed from the transcript and public results.
+
+The [order comparison](january-review.md#does-approval-fix-the-order) assessed all 1,225 exchanges of two synthetic records. All intact chains retained valid approval. A separate position check detected every exchange and passed all 50 controls. The check assumes a trusted order and makes no deployment claim.
+
 ## Next checkpoint
 
 For [8 January](january-review.md), keep the frozen timing rule and establish whether a restricted adapter is deployed and where it records the handoff to the writer. For any authorised dispatch, link the effective value, request, response and independently observed effect. Record decision availability separately from the observation endpoint. Keep rejections and poor coverage separate from divergence. G2 still requires independent confirmation of an acknowledged divergence.

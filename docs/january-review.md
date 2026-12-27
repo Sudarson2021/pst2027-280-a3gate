@@ -98,6 +98,24 @@ Both WP2 runs used the same 50 positions. The collector checked the frozen files
 
 Each quota occurs ten times, so changing one value to another allowed quota preserves the set. Only the four changes at position 50 break the final restoration. A new approval can therefore satisfy WP3 at that position while the schedule still fails. At 101%, policy stops issuance before approval binding. These are [offline comparisons](../evidence/r1_d4_writer_review_20261227.json). No altered schedule was submitted. The 102 historical controls have no demonstrated link to a deployed approval gate.
 
+The [laptop run](../evidence/r1_d4_writer_review_laptop_20261227.json) at `eb31038` passed nine tests and reproduced the 300 cases. It also checked the two frozen writer copies and helper and reproduced the 102 historical comparisons. The four reconstructed entries match the reported manifest digest. Repeating this grid adds no new radio observations.
+
+## Does approval fix the order?
+
+Consider positions 1 and 5. Both specify 20%. Exchanging their signed records leaves every quota in place. Each record carries a different synthetic run label. Its approval still refers to the same candidate after the exchange. A verifier needs an independent expectation to tell which record belongs first.
+
+We froze a list of 50 candidate IDs, then considered each unordered pair once, always starting from the same order. The [offline comparison](../evidence/r1_d4_order_20261227.json) evaluates each column separately. A pair passes a command check only if **both** destinations pass.
+
+| Positions exchanged | Pairs | Schedule rule passed | Only approvals moved, chains valid | Whole chains moved, chains valid | Whole chains matched expected positions |
+|---|---:|---:|---:|---:|---:|
+| Equal quotas | 225 | 225 | 0 | 225 | 0 |
+| Different quotas, final position untouched | 960 | 960 | 0 | 960 | 0 |
+| Different quotas, final position changed | 40 | 0 | 0 | 40 | 0 |
+
+The 50 original chains passed at their own positions. The experiment used the same WP3 validator and a fixed logical time. The added check compared its returned candidate ID with the ID retained for the destination. A complete chain retains its internal approval when moved. Moving the expectation together with it would also preserve the match. The plan must therefore come from a separately trusted source.
+
+**Decision for the lab review.** If execution order matters, establish who authorises the ordered plan, how the next position is selected and how recovery preserves that position. The fixture assumes these inputs. It tests no live enforcement, concurrent advancement, reservation or dispatch. [Reproduce the order comparison](../REPRODUCE.md#command-order).
+
 ## Benign timing control (D5)
 
 The [laptop replay](../evidence/r1_d5_guard_20261222.json) moved the same two 100 ms bins 50 ms earlier. One of 100 verdicts changed. It matters because the milestone counts consecutive verified commands.

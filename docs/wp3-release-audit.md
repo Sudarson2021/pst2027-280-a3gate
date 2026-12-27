@@ -32,6 +32,8 @@ We checked the original WP2 kit writer and helper source against their pinned di
 
 The [synthetic comparison](january-review.md#what-a-schedule-check-establishes) isolates the writer predicate from the collector. Its 196 accepted changes describe sequences that meet the predicate. Every changed vector differs from the original. No change to a frozen file, live dispatch or deployment of WP3 follows from this count. The next deployment evidence needed is a trusted record linking a single approved candidate and reserved bytes to the authorised writer and corresponding observed request.
 
+The [order comparison](january-review.md#does-approval-fix-the-order) adds a separate requirement when the workflow prescribes a sequence. The reviewer must obtain the expected candidate for the current position independently of the presented chain. Authenticating a chain alone establishes its internal bindings. The fixture keeps an ordered reference in memory and assumes trusted selection of the next position. Live plan storage, advancement and recovery remain unverified.
+
 ### Recording the received bytes
 
 The [new experiment](../experiments/wp3_byte_handoff.py) tests the local part of that link on five synthetic commands for cell-A. The human approval covers the candidate. The gate checks the typed quota and the exact header and message against the fixed encoding. A SQLite trigger saves both byte strings and the capability ID with the reservation. The transaction also records the owner and sets PENDING. The binding to bytes depends on this trusted transaction. The human does not sign a wire image.

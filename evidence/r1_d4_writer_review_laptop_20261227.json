@@ -1,0 +1,53 @@
+{
+  "scope": "Laptop transcript and public result table. Reconstructed entries checked against the operator's reported manifest digest.",
+  "commit": "eb31038f7c74371b444ce52334403ed53976bb33",
+  "utc": "2026-12-27T22:18:54Z",
+  "environment": [
+    "eb31038f7c74371b444ce52334403ed53976bb33",
+    "2026-12-27T22:18:54Z",
+    "Python 3.12.3",
+    "cryptography 41.0.7"
+  ],
+  "tests": [
+    "test_archive_disagreement (__main__.Schedule.test_archive_disagreement) ... ok",
+    "test_changed_guard (__main__.Schedule.test_changed_guard) ... ok",
+    "test_final_storage_record (__main__.Schedule.test_final_storage_record) ... ok",
+    "test_guard_shape (__main__.Schedule.test_guard_shape) ... ok",
+    "test_only_final_position (__main__.Schedule.test_only_final_position) ... ok",
+    "test_policy_first (__main__.Schedule.test_policy_first) ... ok",
+    "test_reassignment_and_missing (__main__.Schedule.test_reassignment_and_missing) ... ok",
+    "test_reference (__main__.Schedule.test_reference) ... ok",
+    "test_wrong_writer_pin (__main__.Schedule.test_wrong_writer_pin) ... ok",
+    "",
+    "----------------------------------------------------------------------",
+    "Ran 9 tests in 0.800s",
+    "",
+    "OK"
+  ],
+  "tests_passed": 9,
+  "summary": [
+    "Two frozen writers and the helper matched. All 102 archived writer comparisons reproduced.",
+    "case writer_shape_pass original_approval matching_approval count",
+    "other_allowed False APPROVAL_BINDING ISSUED 4",
+    "other_allowed True APPROVAL_BINDING ISSUED 196",
+    "outside_101 False POLICY POLICY 50",
+    "unchanged True ISSUED ISSUED 50",
+    "Offline checks only. No writer executed. Deployed approval link UNESTABLISHED. Live D4 and G2 OPEN."
+  ],
+  "result_table": "r1_d4_writer_review_20261227.json",
+  "reconstructed_entries": {
+    "environment.txt": "1a2786b8e1cd44a52a3444a7f2e50a0b151b4395fb448e2c1db912ee57045d16",
+    "tests.txt": "37fb5945c6b36d52d9890acd24cd25387ec7b7e1ccfe39847d7b1e43530abf7a",
+    "results.json": "ad6cb74ffa9098eb553eb2ae6b96c1975cb6b1d3b4f2519d32718e5630665fac",
+    "summary.txt": "4c6d9b89fe1dff8622a52990975501ad0931005cee29bb5706b1da12dcbc090d"
+  },
+  "reported_manifest_sha256": "e733e011a4ab1f9fb548df6d96001ed818ef0820c880e33c1f1f5926a4531809",
+  "public_manifest_sha256": "5f53b77284bd3cfe2fcacf8fa36b05a2cd96c33eb3a0f87ed2591949c0c427bb",
+  "archived_writer_comparisons": 102,
+  "synthetic_cases": 300,
+  "writer_executed": false,
+  "new_radio_trials": 0,
+  "deployed_approval_link": "UNESTABLISHED",
+  "live_D4": "OPEN",
+  "G2": "OPEN"
+}

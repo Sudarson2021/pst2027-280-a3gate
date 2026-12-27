@@ -14,6 +14,16 @@ python3 -IB experiments/compare_wp2.py "$RUN1" "$RUN2"
 
 The 250 ms ACK-relative observation endpoint is fixed. Measure decision time separately for R4. Preserve both sequences and label any threshold sweep exploratory.
 
+### D4 command order
+
+Set `WRITER_REVIEW` to the original laptop directory at `eb31038` with manifest digest beginning `e733e011`. Run from the repository root.
+
+~~~bash
+bash experiments/review_r1_d4_order.sh "${WRITER_REVIEW:?set original D4 writer review directory}"
+~~~
+
+The wrapper reads the original four files and manifest, runs the synthetic [order comparison](january-review.md#does-approval-fix-the-order), and writes a fresh private directory with four files and `order.sha256`. It needs no lab services, privileges, capture processing or radio access. Preserve the original directory on any mismatch.
+
 ### D4 schedule and approval checks
 
 After verifying the checkout, run the following from its root on the original laptop.

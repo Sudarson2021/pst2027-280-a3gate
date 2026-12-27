@@ -61,6 +61,21 @@ The [comparison](experiments/r1_d4_writer_review.py) checks that the two publish
 
 The public replay uses a transcription of the guard. The [lab check](docs/experiment-runbook.md#d4-schedule-and-approval-checks) additionally verifies the syntax against the pinned writer and the input path to the pinned helper. Neither mode imports the writer or sends a request. The separate collector file check and operational deployment are outside the synthetic comparison.
 
+## Command order
+
+Use Python 3.12 with cryptography. Both commands run offline using public inputs.
+
+~~~bash
+python3 -IB experiments/test_r1_d4_order.py -v
+python3 -IB experiments/r1_d4_order.py
+~~~
+
+The [program](experiments/r1_d4_order.py) reconstructs the preceding writer review manifest using the [reported transcript](evidence/r1_d4_writer_review_laptop_20261227.json) and public results. Only the [laptop option](docs/experiment-runbook.md#d4-command-order) reads the original four files. It then creates 50 synthetic chains with fresh keys and one run label per position. The expected IDs are fixed before any swaps. The program calls WP3 validation directly. It has no reservation ledger or dispatch path.
+
+There are 50 × 49 / 2 = 1,225 unordered pairs. Equal quotas account for 5 × (10 × 9 / 2) = 225. Of the 1,000 other pairs, 40 move a different quota to the last position. All pairs preserve quota frequencies. These comparisons share the same 50 records. The [table](docs/january-review.md#does-approval-fix-the-order) reports counts across this finite set.
+
+The [reference](evidence/r1_d4_order_20261227.json) includes a SHA-256 digest of ordered rows. Each row is a compact JSON array followed by LF, with one-based indices i and j in increasing lexicographic order, quota-vector equality, schedule result, then results at i and j. Each result triple covers approval alone, whole chain and whole chain with the fixed expectation. The program checks each row and compares the full report byte for byte.
+
 ## Review saved receipts
 
 Use these commands to reproduce the [three-method comparison](docs/january-review.md#local-receipt-recovery) with Python 3.12 and its standard library. They start no workers and require no private files.

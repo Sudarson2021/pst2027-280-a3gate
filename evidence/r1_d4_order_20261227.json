@@ -1,0 +1,45 @@
+{
+  "scope": "Synthetic exchanges of two positions. Both destinations must pass.",
+  "prior_manifest_sha256": "e733e011a4ab1f9fb548df6d96001ed818ef0820c880e33c1f1f5926a4531809",
+  "in_place_controls_passed": 50,
+  "columns": [
+    "exchange",
+    "pairs",
+    "schedule_pass",
+    "approval_only_pass",
+    "intact_chain_pass",
+    "intact_with_plan_pass"
+  ],
+  "groups": [
+    [
+      "equal",
+      225,
+      225,
+      0,
+      225,
+      0
+    ],
+    [
+      "changed_interior",
+      960,
+      960,
+      0,
+      960,
+      0
+    ],
+    [
+      "changed_final",
+      40,
+      0,
+      0,
+      40,
+      0
+    ]
+  ],
+  "ordered_rows_sha256": "82a38fb9ab1f00391429a233e84537c6aab4835652f44c3c73159fbe47dccd91",
+  "new_radio_trials": 0,
+  "e2_requests": 0,
+  "deployed_approval_link": "UNESTABLISHED",
+  "live_D4": "OPEN",
+  "G2": "OPEN"
+}
