@@ -377,6 +377,8 @@ The [order replay on the laptop](../evidence/r1_d4_order_laptop_20261227.json) m
 
 The [attribution replay](../evidence/r1_d4_attribution_laptop_20261227.json) confirmed the two archived writer reports and all 200 bins. The [offline WP3 adapter](january-review.md#can-a-valid-command-belong-to-the-wrong-run) checked a separately stored expectation at reservation and recording in 500 synthetic cases. A late plan change left the target PENDING in all 100 cases. The installation status of any restricted adapter remains unknown.
 
+The [adapter laptop verification](../evidence/wp3_plan_adapter_laptop_20261227.json) at `3759add` matched all five published outcomes. Seven tests passed. The [receipt tests](../experiments/test_wp3_plan_adapter_receipt.py) check the transcript, original attribution digest, aggregate counts and scope. The 500 cases were repeated on a second host. No new radio trial took place.
+
 ## Next checkpoint
 
 For [8 January](january-review.md), keep the frozen timing rule and establish whether a restricted adapter is deployed and where it records the handoff to the writer. For any authorised dispatch, link the effective value, request, response and independently observed effect. Record decision availability separately from the observation endpoint. Keep rejections and poor coverage separate from divergence. G2 still requires independent confirmation of an acknowledged divergence.

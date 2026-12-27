@@ -151,7 +151,11 @@ Consider the 100% restoration at position 34. The format and the approved quota 
 
 VERIFIED is the simulated starting state. An early rejection leaves that state untouched. A late mismatch preserves the reservation and requires reconciliation. No arm sends an E2 request. These [development results](../evidence/wp3_plan_adapter_20261227.json) use a fresh local database per case, a trusted plan, a logical clock and disposable keys. They do not demonstrate live enforcement, plan advancement or actual radio effects.
 
-**Deployment status for the meeting.** No deployment record was available for review. Request the restricted adapter revision and a redacted mapping from the gate to the process authorised to write. Until a specific installation can be identified, keep the live writer unverified. [Review checklist](wp3-release-audit.md#evidence-required-before-a-live-claim) · [Offline procedure](../REPRODUCE.md#wp3-offline-adapter)
+**Laptop confirmation, 27 December.** The [operator's run](../evidence/wp3_plan_adapter_laptop_20261227.json) at `3759add` passed all seven tests. The laptop matched the original attribution manifest and its four files, then reproduced the adapter table byte for byte. The reported adapter manifest digest matches the reconstruction from the transcript and public table. Both hosts ran the same 500 synthetic cases. The 100 late changes left reservations pending with no receipt. A pending reservation alone cannot tell an operator whether an external action occurred.
+
+**Next decision for 8 January.** Establish whether a restricted adapter is installed. If there is a deployment record, identify its revision and check which process owns dispatch. For one authorised transaction, trace the approval, reservation, exact writer input, E2 response and independent read-back. If there is no record, document the gap and agree who can supply it before planning a live trial. Keep the existing 99 VERIFIED, one UNKNOWN and zero DIVERGED WP2 outcomes separate from this replay.
+
+**Deployment status for the meeting.** No deployment record was available for review. Writer authority remains unverified. Live D4 and G2 remain open. [Review checklist](wp3-release-audit.md#evidence-required-before-a-live-claim) · [Offline procedure](../REPRODUCE.md#wp3-offline-adapter)
 
 ## Benign timing control (D5)
 

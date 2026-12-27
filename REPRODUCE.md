@@ -90,6 +90,8 @@ Run `python3 -IB experiments/test_wp3_plan_adapter.py -v` and `python3 -IB exper
 
 The original [laptop procedure](docs/experiment-runbook.md#wp3-offline-adapter) also compares the prior attribution files. No lab services, credentials or live radio are required.
 
+The [laptop verification record](evidence/wp3_plan_adapter_laptop_20261227.json) includes the transcript lines and hashes needed to reconstruct the four-entry manifest. Run `python3 -IB experiments/test_wp3_plan_adapter_receipt.py -v` to check the reported digest, prior evidence link, outcomes and experimental scope. The tests use the public reference table. Only the operator had access to the original laptop files.
+
 ## Review saved receipts
 
 Use these commands to reproduce the [three-method comparison](docs/january-review.md#local-receipt-recovery) with Python 3.12 and its standard library. They start no workers and require no private files.
