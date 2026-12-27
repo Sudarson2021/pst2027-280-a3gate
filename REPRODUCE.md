@@ -76,6 +76,12 @@ There are 50 × 49 / 2 = 1,225 unordered pairs. Equal quotas account for 5 × (1
 
 The [reference](evidence/r1_d4_order_20261227.json) includes a SHA-256 digest of ordered rows. Each row is a compact JSON array followed by LF, with one-based indices i and j in increasing lexicographic order, quota-vector equality, schedule result, then results at i and j. Each result triple covers approval alone, whole chain and whole chain with the fixed expectation. The program checks each row and compares the full report byte for byte.
 
+## WP2 command attribution
+
+Run `python3 -IB experiments/test_r1_d4_attribution.py -v` and `python3 -IB experiments/r1_d4_attribution.py`. The reader reconstructs the order manifest, verifies the paired CSV and recomputes verdicts from its two bins per command. The [laptop procedure](docs/experiment-runbook.md#wp2-command-attribution) also checks the original order files and both archived WP2 runs.
+
+For a matching group of size *n*, there are *n* × (*n* − 1) directed links to other records. With a single UNKNOWN in the entire table, only the group containing that record contributes different verdicts, in 2 × (*n* − 1) directions. The [result](evidence/r1_d4_attribution_20261227.json) counts possible associations under the chosen fields. The experiment reuses the original 100 observations.
+
 ## Review saved receipts
 
 Use these commands to reproduce the [three-method comparison](docs/january-review.md#local-receipt-recovery) with Python 3.12 and its standard library. They start no workers and require no private files.

@@ -1,0 +1,54 @@
+{
+  "scope": "Reconstructed from the laptop transcript and public JSON. The operator checked the earlier writer manifest and four original files on the laptop.",
+  "commit": "a61e074498b2f5c9a58d0b8a4ad0e0fc23206a6f",
+  "utc": "2026-12-27T22:33:51Z",
+  "public_manifest_sha256": "b6c3de2afaa1763dad3f393c12706a424673206ad2da2de45f6fcf3a6b045ba3",
+  "environment": [
+    "a61e074498b2f5c9a58d0b8a4ad0e0fc23206a6f",
+    "2026-12-27T22:33:51Z",
+    "Python 3.12.3",
+    "cryptography 41.0.7"
+  ],
+  "tests": [
+    "test_equal_quota_different_position (__main__.Order.test_equal_quota_different_position) ... ok",
+    "test_full_experiment (__main__.Order.test_full_experiment) ... ok",
+    "test_missing_or_reversed_pair (__main__.Order.test_missing_or_reversed_pair) ... ok",
+    "test_moving_expectation_loses_order_check (__main__.Order.test_moving_expectation_loses_order_check) ... ok",
+    "test_one_direction_changed (__main__.Order.test_one_direction_changed) ... ok",
+    "test_original_files (__main__.Order.test_original_files) ... ok",
+    "test_receipt_and_limits (__main__.Order.test_receipt_and_limits) ... ok",
+    "test_schedule_reassignment (__main__.Order.test_schedule_reassignment) ... ok",
+    "test_signature_checked_before_plan (__main__.Order.test_signature_checked_before_plan) ... ok",
+    "",
+    "----------------------------------------------------------------------",
+    "Ran 9 tests in 8.155s",
+    "",
+    "OK"
+  ],
+  "summary": [
+    "Reconstructed D4 writer manifest matched.",
+    "Original writer manifest and all four files matched.",
+    "In-place controls 50 of 50",
+    "exchange pairs schedule_pass approval_only_pass intact_chain_pass intact_with_plan_pass",
+    "equal 225 225 0 225 0",
+    "changed_interior 960 960 0 960 0",
+    "changed_final 40 0 0 40 0",
+    "Both destinations checked. Offline validation only. No dispatch. Live D4 and G2 OPEN."
+  ],
+  "result_table": "r1_d4_order_20261227.json",
+  "reconstructed_entries": {
+    "environment.txt": "bc6a29458c6d956ef851606d9124689608db04149feaa7a4f1cd54df45ad874b",
+    "tests.txt": "da8d35f6ab0b1109f941d5100fd8bdf8575afa68cbb4024ffcde53baebcfc10f",
+    "results.json": "285e118c74c00712700cba48fd093f4a49f7a3584ed6862cae4e2efe59244805",
+    "summary.txt": "cf9118a90a34ec848d2fd002632d537bfd6e10f217c6ae5c7e7e811083773d8a"
+  },
+  "reported_manifest_sha256": "b36c3278a8f3fac5be72fbc332ba41e174131e6f7e295a9631451e58efef007d",
+  "tests_passed": 9,
+  "synthetic_pairs": 1225,
+  "in_place_controls": 50,
+  "new_radio_trials": 0,
+  "e2_requests": 0,
+  "deployed_approval_link": "UNESTABLISHED",
+  "live_D4": "OPEN",
+  "G2": "OPEN"
+}

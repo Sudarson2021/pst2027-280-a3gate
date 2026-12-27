@@ -373,6 +373,8 @@ The [laptop writer review](../evidence/r1_d4_writer_review_laptop_20261227.json)
 
 The [order comparison](january-review.md#does-approval-fix-the-order) assessed all 1,225 exchanges of two synthetic records. All intact chains retained valid approval. A separate position check detected every exchange and passed all 50 controls. The check assumes a trusted order and makes no deployment claim.
 
+The [order replay on the laptop](../evidence/r1_d4_order_laptop_20261227.json) matched the original writer files and all synthetic outcomes. In the [WP2 attribution review](january-review.md#which-observation-belongs-to-a-command), matching by position and quota left two possible observations for every command. Only position 34 had different verdicts across the runs. Retaining the run ID removed the ambiguity in this archive.
+
 ## Next checkpoint
 
 For [8 January](january-review.md), keep the frozen timing rule and establish whether a restricted adapter is deployed and where it records the handoff to the writer. For any authorised dispatch, link the effective value, request, response and independently observed effect. Record decision availability separately from the observation endpoint. Keep rejections and poor coverage separate from divergence. G2 still requires independent confirmation of an acknowledged divergence.

@@ -116,6 +116,25 @@ The 50 original chains passed at their own positions. The experiment used the sa
 
 **Decision for the lab review.** If execution order matters, establish who authorises the ordered plan, how the next position is selected and how recovery preserves that position. The fixture assumes these inputs. It tests no live enforcement, concurrent advancement, reservation or dispatch. [Reproduce the order comparison](../REPRODUCE.md#command-order).
 
+The [laptop order check](../evidence/r1_d4_order_laptop_20261227.json) at `a61e074` passed all nine tests. The laptop matched the earlier writer manifest and all four original files. The reconstructed order manifest matches the digest printed by the laptop. The two hosts tested the same 1,225 pairs.
+
+## Which observation belongs to a command?
+
+**Keep the run ID with the command position.** Both runs restored 100% at position 34. Both reached 48 PRBs twice. Run 1 recorded 48 and 55 populated slots, so its first bin fell short of the 50-slot minimum. Run 2 recorded 94 and 97 slots. Using run 2's observation for run 1 would turn UNKNOWN into VERIFIED. The reverse would turn VERIFIED into UNKNOWN. The published records retain their own verdicts.
+
+We used the [paired table](../evidence/wp2_paired_20261222/paired.csv) to ask how many observations could be assigned to each of the 100 acknowledged WP2 commands under four matching rules. An extra link pairs a command with another command's observation. We counted both directions and excluded the correct match. The D3 pilot is outside this comparison.
+
+| Fields compared | Distinct groups | Commands with several matches | Extra links | Extra links with a different verdict |
+|---|---:|---:|---:|---:|
+| Quota | 5 | 100 | 1,900 | 38 |
+| Run and quota | 10 | 100 | 900 | 18 |
+| Position and quota | 50 | 100 | 100 | 2 |
+| Run, position and quota | 100 | 0 | 0 | 0 |
+
+These are [possible matches](../evidence/r1_d4_attribution_20261227.json) under incomplete records. We observed no actual misassignment. Run and position already identify a unique row here. Checking the quota adds a consistency check. A repeated attempt would need its own identity. [Reproduce the counts](../REPRODUCE.md#wp2-command-attribution).
+
+**Decision for 8 January.** Ask the operator to trace one authorised in-range command from its original proposal and approval to the writer, recorded effective quota, request, response and qualified observation. Identify who controls the ordered plan and what survives a restart. The archived direct writer establishes only part of this sequence. A rejected input stops at validation. The matching exercise adds no evidence of live gate enforcement or acknowledged divergence.
+
 ## Benign timing control (D5)
 
 The [laptop replay](../evidence/r1_d5_guard_20261222.json) moved the same two 100 ms bins 50 ms earlier. One of 100 verdicts changed. It matters because the milestone counts consecutive verified commands.

@@ -14,6 +14,16 @@ python3 -IB experiments/compare_wp2.py "$RUN1" "$RUN2"
 
 The 250 ms ACK-relative observation endpoint is fixed. Measure decision time separately for R4. Preserve both sequences and label any threshold sweep exploratory.
 
+### WP2 command attribution
+
+On the original laptop, set `ORDER_ARCHIVE` to the private order review folder from `a61e074` with manifest digest beginning `b36c3278`. Run from the verified repository root.
+
+~~~bash
+bash experiments/review_r1_d4_attribution.sh "${ORDER_ARCHIVE:?set original order directory}"
+~~~
+
+The reader checks the earlier manifest and four files. It reads the two frozen WP2 archives, checks the schedule and writer records against the saved request and ACK times, then compares each scored bin with the public paired table. It creates a new private directory and leaves both holdouts unchanged. No service access or packet transmission occurs. On a mismatch retain the originals and report the first error.
+
 ### D4 command order
 
 Set `WRITER_REVIEW` to the original laptop directory at `eb31038` with manifest digest beginning `e733e011`. Run from the repository root.
