@@ -359,6 +359,10 @@ The [27 December laptop report](../evidence/wp3_signed_link_laptop_20261227.json
 
 In the [recovery comparison](wp3-release-audit.md#receipt-recovery), 40 separate local cases varied quota, signing order and worker exit. Both methods preserved the byte record in all ten post-commit interruptions per method. Only the variant storing the signed preparation in the transaction preserved a signature in those cases. Each reserved target stayed PENDING.
 
+The [27 December laptop comparison](../evidence/wp3_receipt_recovery_laptop_20261227.json) at `35a5e74` matched the original seven files and five proofs from the signed handoff. The operator reported 11 passing tests and an exact match to the development recovery table. The four reconstructed entries reproduce the reported manifest. Count the 40 cases once.
+
+A [development control](wp3-release-audit.md#receipt-storage-control) holds signing time fixed. Across 20 paired conditions, only the five exits immediately after the first commit gave different reopened outcomes. Two commits left the record without a signature at that point. Both methods retained both items once storage finished. The reserved target remained PENDING.
+
 ## Next checkpoint
 
 For [8 January](january-review.md), keep the frozen timing rule and establish whether a restricted adapter is deployed and where it records the handoff to the writer. For any authorised dispatch, link the effective value, request, response and independently observed effect. Record decision availability separately from the observation endpoint. Keep rejections and poor coverage separate from divergence. G2 still requires independent confirmation of an acknowledged divergence.

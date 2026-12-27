@@ -14,6 +14,16 @@ python3 -IB experiments/compare_wp2.py "$RUN1" "$RUN2"
 
 The 250 ms ACK-relative observation endpoint is fixed. Measure decision time separately for R4. Preserve both sequences and label any threshold sweep exploratory.
 
+### WP3 receipt storage control
+
+Set `RECOVERY` to the original 27 December recovery directory from commit `35a5e74`. Its `recovery.sha256` digest starts with `d613ccd2`. The original directory is read only. Use the repository root.
+
+~~~bash
+bash experiments/review_wp3_receipt_storage.sh "${RECOVERY:?set the path to the original recovery run}"
+~~~
+
+The wrapper checks the four original files and manifest against the public reconstruction. It runs both storage methods on new temporary databases, compares the 20 pairs with the published results, and saves a fresh directory with `storage.sha256`. The controlled exits affect only the test's own child processes. No service access or sudo is needed. Use the [public commands](../REPRODUCE.md#receipt-storage-control) to run without the original files.
+
 ### WP3 receipt recovery
 
 Set `SIGNED_LINK` to the original laptop directory for the 27 December run at `e501152`. Its manifest digest begins with `bb87c35b`. The check requires those seven files, including the saved public keys and five proofs. A fresh run creates different keys and a different manifest. Keep the original intact.

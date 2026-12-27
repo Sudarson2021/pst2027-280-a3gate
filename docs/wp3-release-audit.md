@@ -93,6 +93,23 @@ On reopening, the checker verifies the retained approval chain, capability and g
 
 The [published rows](../evidence/wp3_receipt_recovery_20261227.json) document controlled process exits. They do not establish power-loss durability, real-time feasibility, isolation from a compromised database, live writer authority, E2 delivery or radio effects. The extra signing operation runs under the write lock. Its cost was not measured.
 
+The [27 December laptop check](../evidence/wp3_receipt_recovery_laptop_20261227.json) matched the 40 published rows byte for byte. It also checked the previous seven files and five signed examples. The reconstructed manifest matches the digest in the operator transcript. The original laptop files remain private.
+
+### Receipt storage control
+
+The previous comparison changed both the signing time and whether a signature was saved at all. In this [development control](../experiments/wp3_receipt_storage.py), both methods sign the same type of PREPARED statement inside the first transaction, after inserting the local record. One inserts the signature immediately. The other holds it in memory, commits the record, then opens a second transaction, checks the nonce and inserts the signature. Both read back the signature before replying. Each case uses its own temporary database and fresh keys.
+
+| Worker path | Records recovered per method | Valid stored signatures with one commit | Valid stored signatures with two commits |
+|---|---:|---:|---:|
+| Exit before the first commit | 0/5 | 0/5 | 0/5 |
+| Exit immediately after the first commit | 5/5 | 5/5 | 0/5 |
+| Exit after storage, before replying | 5/5 | 5/5 | 5/5 |
+| Normal reply | 5/5 | 5/5 | 5/5 |
+
+Each [paired row](../evidence/wp3_receipt_storage_20261227.json) compares the same quota and worker path. The 20 conditions cover five quotas and four paths. They reuse the one-commit design from the earlier comparison. The checker reruns that method and matches every one of its rows to the original table. The three exit paths returned no reply. All ten normal replies verified.
+
+The sole difference occurs when the two-commit worker has committed the record and still holds the signature in memory. A separate unit test forces an insertion failure in the second transaction and checks that the first record survives alone. These are selected exit points, so their frequencies do not estimate the probability of a failure. No test measures storage latency, power loss, E2 delivery or radio application. A signed PREPARED statement alone cannot prove commitment. The local checker requires the matching committed row. The target remains PENDING.
+
 ### Can the fields identify the writer?
 
 The [23 December laptop transcript](../evidence/wp3_byte_handoff_laptop_20261223.json) reproduces the five-entry manifest. The fixed reconstruction and the pinned encoder each yielded the same public JSON as the development run. Count 51 sequential attempts once. The separate two-worker test left one receipt per execution. The digest comparison checks consistency of the supplied evidence. It cannot authenticate a host or person.

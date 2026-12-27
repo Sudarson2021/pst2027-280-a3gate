@@ -313,7 +313,9 @@ A worker checked signatures, ownership and reserved bytes. Five of 51 attempts a
 
 The gate signed the worker public key and a digest of the approval chain, capability and command bytes. Both hosts reproduced five signed receipts in 35 offline attempts. We trusted the launcher, database and keys.
 
-We varied quota, signing order and exit point in 40 SQLite cases. Exits after commit but before reply preserved all ten records per method. Storing a signed PREPARED statement with the record retained 10/10 signatures versus 0/10 for signing after commit. Recovery required the matching row. The reserved target stayed PENDING. No E2 requests were sent.
+Both hosts matched on 40 SQLite recovery cases. During exits after commit and before reply, each method retained ten records. Storing signed PREPARED statements with the records retained ten signatures. Signing after commit for reply only retained none.
+
+A development control signed before commit in both methods. At exit immediately after the record commit, joint storage retained 5/5 signatures and deferred storage 0/5. Once both writes committed, each retained 5/5 before reply. Recovery required a matching row. The target stayed PENDING. No E2 requests were sent.
 
 In a 19-step test under one account, expiry before reservation left VERIFIED and later expiry left PENDING without a receipt. Exits after reservation or receipt commit left zero or one receipts, respectively. Recovery set UNKNOWN and blocked replay and new requests.
 
@@ -321,7 +323,7 @@ At each interruption point, 20 invalid attempts in 25 steps left UNKNOWN unchang
 
 Seven Linux roles shared one account. For four disposable markers (issue, write, observe, recover), sharing all descriptors gave 28 responses, withholding all gave none and explicit assignment gave only the intended four. Ten development and three laptop runs matched.
 
-On the laptop (Linux 6.8, Landlock ABI 4), all 28 role and file pairs allowed reads and write-only opens at baseline. An empty allowlist denied both modes. Role rules allowed only four designated reads and denied every write-only open. The orchestrator, planner and critic had no access. Three runs matched. We changed no file contents. Live credential isolation remains unverified.
+Across three laptop runs (Linux 6.8, Landlock ABI 4), all 28 role and file pairs allowed reads and write-only opens at baseline. An empty allowlist denied both. Role rules allowed only four designated reads and no writes. Live credential isolation remains unverified.
 
 We switched ten monitor comparisons individually between strict and inclusive bounds. A changed decision or persistent state counted as detection. The 38 integrated checks and 32 paired Full cases each detected four changes and jointly detected five. Adding 26 tests for the two string limits, two integer limits and zero-age boundary raised detection to 10/10 on these comparisons. The laptop matched both boundary reports and all ten receipt reports byte for byte.
 

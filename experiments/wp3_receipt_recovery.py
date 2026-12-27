@@ -24,6 +24,8 @@ FILES = ("environment.txt", "tests.txt", "run/public_keys.json", "run/proofs.jso
 MODES = ("post_commit", "same_transaction")
 CUTS = {"before_commit": 81, "after_commit": 82, "before_reply": 83, "normal": 0}
 DOMAIN = "writer-prepared-v1"
+# Separate storage control. Keep the two original modes and their 40 rows unchanged.
+SPLIT = "second_transaction"
 
 
 def prior(folder=None):
@@ -55,10 +57,26 @@ def prepared(ticket):
     return {"ticket": ticket, "phase": "PREPARED", "logical_ms": sw.TICK}
 
 
-def stage(db, nonce, signer, ticket):
+def sign_preparation(db, nonce, signer, ticket):
     check(db.in_transaction, "Outside transaction")
-    sig = signer.sign(sw.signed_input(DOMAIN, prepared(ticket))).hex()
-    db.execute("INSERT INTO local_proof VALUES (?,?)", (nonce, sig))
+    return nonce, signer.sign(sw.signed_input(DOMAIN, prepared(ticket))).hex()
+
+
+def stage(db, nonce, signer, ticket):
+    db.execute("INSERT INTO local_proof VALUES (?,?)", sign_preparation(db, nonce, signer, ticket))
+
+
+def store_separately(db, pending):
+    check(not db.in_transaction and pending is not None, "Expected a completed first transaction")
+    db.execute("BEGIN IMMEDIATE")
+    try:
+        check(db.execute("SELECT nonce FROM byte_receipt").fetchall() == [(pending[0],)],
+              "Missing first commit")
+        db.execute("INSERT INTO local_proof VALUES (?,?)", pending)
+        db.commit()
+    finally:
+        if db.in_transaction:
+            db.rollback()
 
 
 def worker(mode, cut):
@@ -70,9 +88,14 @@ def worker(mode, cut):
     ticket, frame = json.loads(sys.stdin.buffer.read(65536), object_pairs_hook=h.handoff.unique)
     raw = bytes.fromhex(frame)
 
+    held = None
+
     def before_commit(db, nonce):
+        nonlocal held
         if mode == "same_transaction":
             stage(db, nonce, signer, ticket)
+        elif mode == SPLIT:
+            held = sign_preparation(db, nonce, signer, ticket)
         if cut == "before_commit":
             os._exit(CUTS[cut])
 
@@ -83,6 +106,8 @@ def worker(mode, cut):
         check(result == "RECORDED" and not db.in_transaction, "Commit")
         if cut == "after_commit":
             os._exit(CUTS[cut])
+        if mode == SPLIT:
+            store_separately(db, held)
         if mode == "post_commit":
             reply = signer.sign(sw.signed_input("writer-receipt-v1", sw.statement(ticket))).hex()
         else:
@@ -159,7 +184,7 @@ def trial(folder, q, pair, mode, cut):
     with closing(m.pilot.open_db(path)) as db:
         outcome, stored = recover(db, actors[1], events, pair, ticket)
     if reply:
-        if mode == "same_transaction":
+        if mode in ("same_transaction", SPLIT):
             check(reply == stored, "Response differs from stored signature")
         else:
             key = sw.Ed25519PublicKey.from_public_bytes(bytes.fromhex(ticket["assignment"]["worker"]))
@@ -195,7 +220,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.worker:
         mode, cut = args.worker
-        check(mode in MODES and cut in CUTS, "Worker case")
+        check(mode in (*MODES, SPLIT) and cut in CUTS, "Worker case")
         worker(mode, cut)
     else:
         prior(args.archive)

@@ -1,0 +1,59 @@
+{
+  "source": "Reconstructed from the completed laptop transcript and public results.json. The four-entry manifest matches the reported digest. The interrupted paste adds no run.",
+  "commit": "35a5e7471ca75c496f7f415de32c92c46390b8e2",
+  "utc": "2026-12-27T17:12:37Z",
+  "public_manifest_sha256": "dba85e00ae2a2a0817355dcfd0d23c0621c7ab6e0e663546f1bc1e2c39a7732b",
+  "prior_signed_link_manifest_sha256": "bb87c35b512bed1494ff18e284e4aa80e64de449cdd99e28940afa56532ac0b6",
+  "prior_files_matched": 7,
+  "prior_proofs_verified": 5,
+  "tests_passed": 11,
+  "environment": [
+    "35a5e7471ca75c496f7f415de32c92c46390b8e2",
+    "2026-12-27T17:12:37Z",
+    "Python 3.12.3",
+    "SQLite 3.45.1 cryptography 41.0.7"
+  ],
+  "tests": [
+    "test_assignment_changed (__main__.Recovery.test_assignment_changed) ... ok",
+    "test_complete_grid (__main__.Recovery.test_complete_grid) ... ok",
+    "test_insert_error_rolls_back_both (__main__.Recovery.test_insert_error_rolls_back_both) ... ok",
+    "test_orphan_rejected (__main__.Recovery.test_orphan_rejected) ... ok",
+    "test_post_commit_statement_cannot_replace_prepared (__main__.Recovery.test_post_commit_statement_cannot_replace_prepared) ... ok",
+    "test_prior_files (__main__.Recovery.test_prior_files) ... ok",
+    "test_real_worker_exit (__main__.Recovery.test_real_worker_exit) ... ok",
+    "test_retained_and_repeated (__main__.Recovery.test_retained_and_repeated) ... ok",
+    "test_signature_missing (__main__.Recovery.test_signature_missing) ... ok",
+    "test_wrong_nonce (__main__.Recovery.test_wrong_nonce) ... ok",
+    "test_wrong_record (__main__.Recovery.test_wrong_record) ... ok",
+    "",
+    "----------------------------------------------------------------------",
+    "Ran 11 tests in 2.321s",
+    "",
+    "OK"
+  ],
+  "result_table": "wp3_receipt_recovery_20261227.json",
+  "summary": [
+    "Original laptop manifest, seven files and five signed proofs matched.",
+    "Mode | exit point | cases | verified replies | records | stored proofs",
+    "post_commit before_commit 5 0 0 0",
+    "post_commit after_commit 5 0 5 0",
+    "post_commit before_reply 5 0 5 0",
+    "post_commit normal 5 5 5 0",
+    "same_transaction before_commit 5 0 0 0",
+    "same_transaction after_commit 5 0 5 5",
+    "same_transaction before_reply 5 0 5 5",
+    "same_transaction normal 5 5 5 5",
+    "40 cases matched. All reservations PENDING. No E2 requests. G2 OPEN."
+  ],
+  "reconstructed_entries": {
+    "environment.txt": "a49044d3a6eefe78e8f076d80a3e932c5f167fd517a614885c1a5a9e4e3820dd",
+    "tests.txt": "75f3ffe2c93b781d5c7514b329b870c615e72b05581d1eb6bfdf3e00166ff2d4",
+    "results.json": "2130d2fac26c9782026ea8e7da4044dd47d46e30e024f2bfddbcdae2c327595a",
+    "summary.txt": "b9b4409c6d91c0703e8ca801abbfca955389deb05e233b936dc2970937c7746b"
+  },
+  "reported_manifest_sha256": "d613ccd2b8baa1e17d1a23b58f8120f91f900cf76d92493e483a64015fd340a8",
+  "cases": 40,
+  "live_writer": "UNVERIFIED",
+  "e2_requests": 0,
+  "G2": "OPEN"
+}

@@ -48,6 +48,17 @@ The replay checks the file digest again before isolating the dictionary construc
 
 The [laptop record](evidence/r1_d4_prepack_laptop_20261220.json) identifies the earlier private kit and the reported digest. The public check reconstructs the four-entry manifest from recorded digests and checks the report bytes. Original runtime logs, the DU source digest check and the previous lab archive verification belong to the [lab procedure](docs/experiment-runbook.md#d4-before-message-packing). Repeated inputs on a second host do not expand the sample size.
 
+## Receipt storage control
+
+The [laptop receipt](evidence/wp3_receipt_recovery_laptop_20261227.json) links the completed run at `35a5e74` to the [40 original cases](evidence/wp3_receipt_recovery_20261227.json). The following public commands reconstruct the reported four-entry manifest and compare one commit with two while holding signing time fixed.
+
+~~~bash
+python3 -IB experiments/test_wp3_receipt_storage.py -v
+python3 -IB experiments/wp3_receipt_storage.py
+~~~
+
+The second command launches 40 disposable workers for 20 matched conditions. Compare the stored signatures immediately after the first commit (5 and 0) and just before the reply (5 and 5). The [result table](evidence/wp3_receipt_storage_20261227.json) stores both outcomes in each row. The public run needs no laptop files. See the [original-file comparison](docs/experiment-runbook.md#wp3-receipt-storage-control) and [interpretation](docs/wp3-release-audit.md#receipt-storage-control).
+
 ## Receipt recovery
 
 The [laptop transcript](evidence/wp3_signed_link_laptop_20261227.json) reports a byte match for the 35-attempt outcome table and verification of all five saved signatures. The keys, proofs and seven-entry manifest vary across executions. The public check compares the reported counts with the signed development example. An operator with the original files can also [verify the laptop archive](docs/experiment-runbook.md#wp3-receipt-recovery).
