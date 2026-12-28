@@ -53,35 +53,96 @@ def classify_names(names):
                 generic_python=sum(bool(re.fullmatch(r"python[0-9.]*", n)) for n in names))
 
 
-def runtime():
+QUERY_ERRORS = (OSError, ValueError, subprocess.SubprocessError)
+
+
+def executable_names(output):
+    """Validate the PID column required by Docker top, then discard IDs."""
+    lines = output.splitlines()
+    if len(lines) < 2 or lines[0].split() not in (["PID", "COMMAND"], ["PID", "COMM"], ["PID", "CMD"]):
+        raise ValueError("Unexpected top header or empty sample")
+    seen, names = set(), []
+    for line in lines[1:]:
+        pid, name = line.strip().split(maxsplit=1)
+        if not re.fullmatch("[1-9][0-9]{0,9}", pid) or pid in seen:
+            raise ValueError("Invalid process row")
+        seen.add(pid)
+        names.append(name)
+    return names
+
+
+def legacy_format(cid):
+    """Diagnostic only. Compare the earlier query without exposing daemon output."""
+    try:
+        lines = roles.query("top", cid, "-eo", "comm").splitlines()
+    except subprocess.CalledProcessError as exc:
+        if "pid field" in str(exc.stderr).lower():
+            return "PID_REQUIRED"
+        return "QUERY_FAILED"
+    except QUERY_ERRORS:
+        return "QUERY_FAILED"
+    if len(lines) < 2 or lines[0].strip() not in ("COMMAND", "COMM", "CMD"):
+        return "UNEXPECTED_OUTPUT"
+    return "ACCEPTED"
+
+
+def runtime(compare=False):
     snapshot = services.snapshot()
     candidates = [s for s in snapshot["services"] if MARK.search(s["service"])]
-    report = dict(project=snapshot["status"], runner="UNAVAILABLE", authority="UNVERIFIED")
+    report = dict(project=snapshot["status"], runner="UNAVAILABLE", authority="UNVERIFIED",
+                  process_sample="NOT_SAMPLED", revision_label="NOT_SAMPLED")
     if snapshot["status"] == "OBSERVED":
+        runners = [s for s in snapshot["services"] if s["service"] == roles.ROLES["runner"][1]]
         report.update(candidate_service_instances=sum(s["count"] for s in candidates),
-                      candidate_running=sum(s["count"] for s in candidates if s["state"] == "running"))
+                      candidate_running=sum(s["count"] for s in candidates if s["state"] == "running"),
+                      runner_service_instances=sum(s["count"] for s in runners),
+                      runner_service_running=sum(s["count"] for s in runners if s["state"] == "running"))
     private = {"candidate_services": candidates}
     try:
         before = roles.inspect("runner")
-        if before is None:
-            return report, private
-        names = roles.query("top", before[0], "-eo", "comm").splitlines()
-        if len(names)<2 or names[0].strip() not in ("COMMAND", "COMM", "CMD"):
-            return report, private
-        names = [n.strip() for n in names[1:]]
-        # Only a revision label. No environment, arguments, credentials or mounts.
+    except QUERY_ERRORS:
+        report["inspection"] = "QUERY_FAILED"
+        return report, private
+    if before is None:
+        report["inspection"] = "RUNNING_ROLE_UNCONFIRMED"
+        return report, private
+
+    # Hold results until the same container, start and restart count are confirmed.
+    sample = {}
+    if compare:
+        sample["previous_top_format"] = legacy_format(before[0])
+    try:
+        output = roles.query("top", before[0], "-eo", "pid,comm")
+    except QUERY_ERRORS:
+        sample["process_sample"] = "QUERY_FAILED"
+    else:
+        try:
+            names = executable_names(output)
+            sample.update(process_sample="OBSERVED", **classify_names(names))
+        except ValueError:
+            sample["process_sample"] = "UNEXPECTED_OUTPUT"
+    try:
         rev = roles.query("inspect", "--format",
                           '{{index .Config.Labels "org.opencontainers.image.revision"}}', before[0])
-        if roles.inspect("runner") != before:
-            report["runner"] = "CHANGED_DURING_SAMPLE"
-            return report, private
-        private["marked_executables"] = [n for n in names if MARK.search(n)]
+    except QUERY_ERRORS:
+        sample["revision_label"] = "QUERY_FAILED"
+    else:
         if re.fullmatch("[0-9a-f]{7,64}", rev):
-            private["runner_image_revision"] = rev
-        report.update(runner="OBSERVED", **classify_names(names),
-                      runner_image_revision_present="runner_image_revision" in private)
-    except (OSError, ValueError, subprocess.SubprocessError):
-        pass
+            sample["revision_label"] = "HEX_REFERENCE"
+        else:
+            sample["revision_label"] = "ABSENT" if rev in ("", "<no value>") else "OTHER"
+    try:
+        after = roles.inspect("runner")
+    except QUERY_ERRORS:
+        report["inspection"] = "RECHECK_FAILED"
+        return report, private
+    if after != before:
+        report.update(runner="CHANGED_DURING_SAMPLE", inspection="RECHECK_MISMATCH")
+        return report, private
+    if sample["revision_label"] == "HEX_REFERENCE":
+        private["runner_image_revision"] = rev
+    report.update(runner="OBSERVED", inspection="STABLE", **sample,
+                  runner_image_revision_present="runner_image_revision" in private)
     return report, private
 
 
@@ -203,7 +264,15 @@ def main():
     p.add_argument("--lab",type=Path)
     p.add_argument("--previous",type=Path)
     p.add_argument("--output",type=Path)
+    p.add_argument("--runner-only", action="store_true",
+                   help="Compare local process query formats and print only categories and counts")
     args=p.parse_args()
+    if args.runner_only:
+        if args.lab or args.previous or args.output:
+            p.error("--runner-only cannot be combined with archive options")
+        print("Runner indicators:", json.dumps(runtime(compare=True)[0], sort_keys=True))
+        print("Deployment and dispatch authority remain unverified. No E2 request sent.")
+        return
     check(bool(args.lab)==bool(args.previous)==bool(args.output),"Supply all three lab options together")
     report, data, groups = public()
     print("Published reconstruction only. IDs are requestor, instance, function.")

@@ -53,7 +53,7 @@ class DispatchReview(unittest.TestCase):
         snapshot=dict(status="OBSERVED",services=[dict(service="wp3_adapter",state="running",count=1)])
         with patch.object(d.services,"snapshot",return_value=snapshot), \
              patch.object(d.roles,"inspect",return_value=("id","time","0","false","false")), \
-             patch.object(d.roles,"query",side_effect=["COMMAND\npython3\nwp3_worker", "a"*40]) as cli:
+             patch.object(d.roles,"query",side_effect=["PID COMMAND\n101 python3\n102 wp3_worker", "a"*40]) as cli:
             state, private = d.runtime()
         self.assertEqual(state["authority"],"UNVERIFIED")
         self.assertEqual(state["named_adapter"],1)
@@ -61,14 +61,74 @@ class DispatchReview(unittest.TestCase):
         self.assertEqual(state["generic_python"],1)
         self.assertNotIn("a"*40,json.dumps(state))
         self.assertEqual(private["runner_image_revision"],"a"*40)
-        self.assertEqual(cli.call_args_list[0].args,("top","id","-eo","comm"))
+        self.assertEqual(cli.call_args_list[0].args,("top","id","-eo","pid,comm"))
 
     def test_race_and_no_docker(self):
         with patch.object(d.services,"snapshot",return_value={"status":"UNAVAILABLE","services":[]}), \
              patch.object(d.roles,"inspect",side_effect=[("first",),("second",),OSError()]), \
-             patch.object(d.roles,"query",side_effect=["COMMAND\npython3", ""]):
+             patch.object(d.roles,"query",side_effect=["PID COMMAND\n101 python3", ""]):
             self.assertEqual(d.runtime()[0]["runner"],"CHANGED_DURING_SAMPLE")
             self.assertEqual(d.runtime()[0]["runner"],"UNAVAILABLE")
+
+    def test_process_columns(self):
+        self.assertEqual(d.executable_names("  PID  COMM\n 12 python3\n 13 worker thread"),
+                         ["python3", "worker thread"])
+        for raw in ("", "PID COMMAND", "COMMAND\npython3", "PID ARGS\n1 python3",
+                    "PID COMMAND\n0 x", "PID COMMAND\n1 x\n1 y", "PID COMMAND\n7",
+                    "PID COMMAND\nx python3"):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                d.executable_names(raw)
+
+    def test_runner_only_compares_formats_and_redacts(self):
+        err = d.subprocess.CalledProcessError(1, "top", stderr="hidden: Couldn't find PID field in ps output")
+        snapshot = d.services.summarize(["python_xapp_runner|running", "hidden|running"])
+        with (patch.object(d.services, "snapshot", return_value=snapshot),
+              patch.object(d.roles, "inspect", return_value=("hidden",)),
+              patch.object(d.roles, "query", side_effect=[
+                  err, "PID COMMAND\n34567 wp3_hidden\n34568 python3", "a"*40]) as query,
+              patch.object(d, "public", side_effect=AssertionError),
+              patch.object(sys, "argv", ["review", "--runner-only"]),
+              d.redirect_stdout(d.StringIO()) as out):
+            d.main()
+        self.assertEqual([c.args[-1] for c in query.call_args_list[:2]], ["comm", "pid,comm"])
+        text = out.getvalue()
+        for value in ("hidden", "34567", "34568", "a"*40, "python3"):
+            self.assertNotIn(value, text)
+        row = json.loads(text.splitlines()[0].removeprefix("Runner indicators: "))
+        self.assertEqual(row["previous_top_format"], "PID_REQUIRED")
+        self.assertEqual(row["process_sample"], "OBSERVED")
+        self.assertEqual(row["runner_service_running"], 1)
+        self.assertEqual(row["authority"], "UNVERIFIED")
+
+    def test_independent_checks(self):
+        for top, revision, process_status, label in (
+                ("PID CMD\n1 python3", OSError(), "OBSERVED", "QUERY_FAILED"),
+                ("PID CMD\n1 python3", "", "OBSERVED", "ABSENT"),
+                (OSError(), "a"*40, "QUERY_FAILED", "HEX_REFERENCE"),
+                ("bad output", "release", "UNEXPECTED_OUTPUT", "OTHER")):
+            with (patch.object(d.services, "snapshot", return_value=d.services.summarize([])),
+                  patch.object(d.roles, "inspect", return_value=("id",)),
+                  patch.object(d.roles, "query", side_effect=[top, revision])):
+                state, private = d.runtime()
+            self.assertEqual(state["runner"], "OBSERVED")
+            self.assertEqual((state["process_sample"], state["revision_label"]), (process_status, label))
+            self.assertEqual("generic_python" in state, process_status == "OBSERVED")
+            self.assertEqual("runner_image_revision" in private, label == "HEX_REFERENCE")
+
+    def test_stopped_service_and_failed_recheck(self):
+        snapshot = d.services.summarize(["python_xapp_runner|exited"])
+        with (patch.object(d.services, "snapshot", return_value=snapshot),
+              patch.object(d.roles, "inspect", side_effect=[None, ("id",), OSError()]),
+              patch.object(d.roles, "query", side_effect=["PID COMM\n12 python", "a"*40]) as query):
+            state, _ = d.runtime()
+            query.assert_not_called()
+            self.assertEqual(state["runner_service_instances"], 1)
+            self.assertEqual(state["runner_service_running"], 0)
+            self.assertEqual(state["inspection"], "RUNNING_ROLE_UNCONFIRMED")
+            state, private = d.runtime()
+            self.assertEqual(state["inspection"], "RECHECK_FAILED")
+            self.assertNotIn("generic_python", state)
+            self.assertNotIn("runner_image_revision", private)
 
     def test_join_and_reopened_trace(self):
         # Mock only the archive inputs and previously tested replay routines.
